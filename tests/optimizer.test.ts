@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { finalPrice, type Package, type Quota } from '../src/lib/catalog';
-import { optimize } from '../src/lib/optimizer';
+import { bestUnderBudget, optimize } from '../src/lib/optimizer';
 import type { Request } from '../src/lib/optimizer/types';
 import { calendarText } from '../src/lib/share';
 import { isoDay } from '../src/lib/format';
@@ -118,6 +118,14 @@ describe('temporal purchase optimizer', () => {
     ], profile);
     expect(response.plans.map(item => item.kind)).toEqual(['economy', 'convenience', 'balanced']);
     expect(new Set(response.plans.map(item => item.plan.purchases.length)).size).toBe(3);
+  });
+
+  it('derives the upper purchasing-power bound from actual package prices', () => {
+    const outcome = bestUnderBudget([pack('small-budget', 3, 30, 100)], {
+      ...profile, days: 30, budgetToman: 100,
+    });
+    expect(outcome?.requiredMb).toBe(3072);
+    expect(outcome?.costToman).toBe(100);
   });
 
   it('rejects impossible dates and emits a valid folded all-day ICS', () => {

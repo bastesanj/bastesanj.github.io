@@ -1,6 +1,6 @@
-import type { Package } from '../catalog';
+import { finalPrice, totalMb, type Package } from '../catalog';
 import { makeDemand, validRequest } from './demand';
-import { offersFor, receipts, search, uniformBaseline, type SearchState } from './search';
+import { offersFor, receipts, search, singleSkuPlans, type SearchState } from './search';
 import type { Plan, Preference, Request, Result } from './types';
 
 function planFor(state: SearchState, start: number, requiredMb: number, days: number,
@@ -38,20 +38,18 @@ export function optimize(packages: Package[], request: Request, beam?: number): 
   const demand = makeDemand(request, items);
   const groups = request.mixLines ? [items] : request.lines.map(line => items.filter(p => p.operator === line.operator));
   const width = beam ?? (request.days > 180 ? 4 : request.days > 60 ? 8 : 14);
-  const solutions = groups.map(group => {
-    const offers = offersFor(group);
+  const offers = groups.map(offersFor);
+  const solutions = offers.map(offers => {
     return offers.length ? search(offers, demand.slots, request.budgetToman, width)
       : { done: [], examined: 0, pruned: false };
   });
-  const allStates = solutions.flatMap(solution => solution.done);
+  const eligibleBaselines = offers.flatMap(offers => singleSkuPlans(offers, demand.slots));
+  const feasibleSingleSku = eligibleBaselines.filter(({ state }) => state.spend <= (request.budgetToman ?? Infinity));
+  const allStates = [...solutions.flatMap(solution => solution.done), ...feasibleSingleSku.map(({ state }) => state)];
   const examined = solutions.reduce((sum, solution) => sum + solution.examined, 0);
   const pruned = solutions.some(solution => solution.pruned);
   const globals = { examined, pruned, requiredMb: demand.total, days: request.days };
   if (!allStates.length) return { ...globals, plans: [] };
-  const eligibleBaselines = groups.flatMap(group => {
-    const baseline = uniformBaseline(offersFor(group), demand.slots);
-    return baseline ? [baseline] : [];
-  });
   const singlePurchase = eligibleBaselines.filter(baseline => baseline.state.count === 1);
   const baseline = (singlePurchase.length ? singlePurchase : eligibleBaselines)
     .sort((a, b) => a.state.spend - b.state.spend)[0];
@@ -83,8 +81,17 @@ export const resultLabels: Record<Preference, string> = {
 
 export function bestUnderBudget(packages: Package[], request: Request) {
   if (!request.budgetToman) throw new RangeError('A budget is required');
+  const budget = request.budgetToman;
+  const bestRate = Math.min(...packages.flatMap(item => {
+    const price = finalPrice(item);
+    const volume = totalMb(item);
+    return price === null || !volume ? [] : [price * 1024 / volume];
+  }));
   let min = 0;
-  let max = Math.min(10000, request.budgetToman / 100);
+  let max = Math.min(10000, Math.floor(10 * budget / bestRate + 1e-9) / 10);
+  if (max < 0.1) return undefined;
+  const upper = optimize(packages, { ...request, monthlyGb: max }, 6).plans[0];
+  if (upper) return upper.plan;
   let best: Plan | undefined;
   for (let i = 0; i < 12; i++) {
     const guess = Math.round((min + max) / 2 * 10) / 10;

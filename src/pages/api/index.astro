@@ -19,6 +19,6 @@ const { packages } = await res.json();
 const publicPlans = packages.filter(p => p.status === 'active' && p.kind === 'regular');`}</code></pre>
     <h2>واحدها و تازگی داده</h2>
     <p>قیمت‌ها به تومان‌اند. برای قیمت نهایی، <code>taxStatus</code> و <code>taxBasisPoints</code> را بررسی کن. زمان‌های API به UTC و حجم‌ها به مگابایت‌اند. وضعیت و زمان بررسی از <code>metadata.json</code> قابل دریافت است.</p>
-    <p>برای کاربرد خارج از سایت، فایل‌ها را از محیطی با دسترسی HTTP دریافت کن. پشتیبانی CORS را از تنظیمات میزبان بررسی کن. <a href="https://github.com/gigyar/gigyar.github.io/blob/main/docs/data-policy.md">شرایط استفاده از داده‌ها</a></p>
+    <p>GitHub Pages برای این مسیرها دسترسی CORS عمومی می‌دهد، پس می‌توانی JSON را از یک سایت دیگر هم دریافت کنی. <a href="https://github.com/gigyar/gigyar.github.io/blob/main/docs/data-policy.md">شرایط استفاده از داده‌ها</a></p>
   </section>
 </Base>

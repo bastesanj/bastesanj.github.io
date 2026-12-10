@@ -213,7 +213,7 @@ export function search(offers: Offer[], slots: Slot[], budget = Infinity, beam =
 
 export type SearchState = State;
 
-export function uniformBaseline(offers: Offer[], slots: Slot[]) {
+export function singleSkuPlans(offers: Offer[], slots: Slot[]) {
   const plans: { state: State; label: string }[] = [];
   for (const offer of offers.filter(row => row.item.kind === 'regular'
     && row.item.status === 'active' && row.item.quotas.every(quota => !quota.hours))) {
@@ -225,8 +225,7 @@ export function uniformBaseline(offers: Offer[], slots: Slot[]) {
     }
     if (state.slot === slots.length) plans.push({ state, label: offer.item.name });
   }
-  const singles = plans.filter(({ state }) => state.count === 1);
-  return (singles.length ? singles : plans).sort((a, b) => finalists(a.state, b.state))[0];
+  return plans;
 }
 
 export function receipts(state: State) {
