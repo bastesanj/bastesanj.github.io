@@ -53,7 +53,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 ## English
 
-GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell and Rightel. It models package expiry, traffic windows and the timing of purchases in a browser worker. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. Rightel has no independently verified rows in the initial snapshot.
+GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell and Rightel. It models package expiry, traffic windows and the timing of purchases in a browser worker. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. The reviewed Rightel snapshot covers prepaid offers confirmed in the official purchase portal and MyRightel.
 
 Use `npm ci && npm run dev` to start locally. See the [architecture](docs/architecture.md), [collection runbook](docs/catalog.md), and [contributing guide](CONTRIBUTING.md).
 

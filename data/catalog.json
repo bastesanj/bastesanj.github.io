@@ -2758,6 +2758,1509 @@
       "buyUrl": "https://mci.ir/internet-plans",
       "ussd": "*100*352#",
       "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "rightel-15d-15360mb-0200-0700",
+      "name": "15 روزه 15 گیگابایت · ۲ تا ۷ صبح",
+      "operator": "rightel",
+      "kind": "timed",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 16900,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-1d-1024mb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 16450,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-30d-15360mb-0600-1200",
+      "name": "1 ماهه 15 گیگابایت · ۶ صبح تا ۱۲ ظهر",
+      "operator": "rightel",
+      "kind": "timed",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 29700,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": [
+            360,
+            720
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-3d-500mb",
+      "name": "3 روزه 500 مگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 13700,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535117267110",
+      "name": "1 روزه 300 مگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 9700,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 300,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535117267110"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535117267118",
+      "name": "1 روزه 500 مگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 12200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535117267118"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535117267139",
+      "name": "1 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 25170,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535117267139"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535120267143",
+      "name": "3 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 21600,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535120267143"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535120267145",
+      "name": "3 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 31510,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535120267145"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535121267153",
+      "name": "7 روزه 500 مگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 18200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535121267153"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535121267155",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 25100,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535121267155"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535121267158",
+      "name": "7 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 36860,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535121267158"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535121267166",
+      "name": "7 روزه 6 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 50140,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 6144,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535121267166"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535122267172",
+      "name": "15 روزه 1.5 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 29100,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535122267172"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535122267176",
+      "name": "15 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 42200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535122267176"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535122267178",
+      "name": "15 روزه 5 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 47370,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535122267178"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535122267182",
+      "name": "15 روزه 15 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 126000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535122267182"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267185",
+      "name": "1 ماهه 1 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 26100,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267185",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267186",
+      "name": "1 ماهه 2 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 35670,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267186",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267187",
+      "name": "1 ماهه 3 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 47200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267187",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267188",
+      "name": "1 ماهه 4 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 52720,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267188",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267189",
+      "name": "1 ماهه 5 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 58070,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267189",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267190",
+      "name": "1 ماهه 7 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 73220,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 7168,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267190",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267191",
+      "name": "1 ماهه 8 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 81760,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 8192,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267191",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267192",
+      "name": "1 ماهه 10 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 97860,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267192",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267193",
+      "name": "1 ماهه 15 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 139860,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267193",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267194",
+      "name": "1 ماهه 25 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 211400,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 25600,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267194",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535125267195",
+      "name": "1 ماهه 50 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 406000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535125267195",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535126267196",
+      "name": "2 ماهه 15 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 60,
+      "priceToman": 163800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535126267196",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535126267197",
+      "name": "2 ماهه 35 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 60,
+      "priceToman": 372400,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 35840,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535126267197",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535127267198",
+      "name": "3 ماهه 45 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 466200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 46080,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535127267198",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535127267199",
+      "name": "3 ماهه 60 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 604800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 61440,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535127267199",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535128267200",
+      "name": "6 ماهه 50 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 490000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535128267200",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535128267201",
+      "name": "6 ماهه 80 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 742000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 81920,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535128267201",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535129267202",
+      "name": "1 ساله 150 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 1239000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 153600,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535129267202",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535129267203",
+      "name": "1 ساله 300 گیگابایت",
+      "operator": "rightel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 2366000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 307200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "کد تأییدیه سازمان تنظیم مقررات: 535129267203",
+        "اعتبار اعلام‌شده بر حسب ماه یا سال است و در برنامه به روز تبدیل می‌شود."
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535140267329",
+      "name": "رایتا 10",
+      "operator": "rightel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 111200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل ۱۰ گیگابایت، ۱۰۰ دقیقه مکالمه و ۱۰۰ پیامک درون و برون شبکه.",
+        "کد تأییدیه سازمان تنظیم مقررات: 535140267329"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
+    },
+    {
+      "id": "rightel-535140267331",
+      "name": "رایتا 15",
+      "operator": "rightel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 148400,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": null,
+        "renewal": "unknown",
+        "overlap": "unknown",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل ۱۵ گیگابایت، ۱۵۰ دقیقه مکالمه و ۱۵۰ پیامک درون و برون شبکه.",
+        "کد تأییدیه سازمان تنظیم مقررات: 535140267331"
+      ],
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "buyUrl": "https://package.rightel.ir/auth",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:57:08Z",
+      "sourceScope": "reviewed"
     }
   ],
   "history": [
@@ -3928,6 +5431,614 @@
         "status": "active",
         "quotaMb": 2560
       }
+    },
+    {
+      "id": "rightel-535117267110",
+      "name": "1 روزه 300 مگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 9700,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 300
+      }
+    },
+    {
+      "id": "rightel-535117267118",
+      "name": "1 روزه 500 مگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 12200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "rightel-1d-1024mb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 16450,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "rightel-535117267139",
+      "name": "1 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 25170,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "rightel-3d-500mb",
+      "name": "3 روزه 500 مگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 13700,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "rightel-535120267143",
+      "name": "3 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 21600,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "rightel-535120267145",
+      "name": "3 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 31510,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "rightel-535121267153",
+      "name": "7 روزه 500 مگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 18200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "rightel-535121267155",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 25100,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "rightel-535121267158",
+      "name": "7 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 36860,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "rightel-535121267166",
+      "name": "7 روزه 6 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 50140,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 6144
+      }
+    },
+    {
+      "id": "rightel-535122267172",
+      "name": "15 روزه 1.5 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 29100,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "rightel-535122267176",
+      "name": "15 روزه 3 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 42200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "rightel-535122267178",
+      "name": "15 روزه 5 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 47370,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "rightel-535122267182",
+      "name": "15 روزه 15 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 126000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "rightel-15d-15360mb-0200-0700",
+      "name": "15 روزه 15 گیگابایت · ۲ تا ۷ صبح",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 16900,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "rightel-535125267185",
+      "name": "1 ماهه 1 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 26100,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "rightel-535125267186",
+      "name": "1 ماهه 2 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 35670,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "rightel-535125267187",
+      "name": "1 ماهه 3 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 47200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "rightel-535125267188",
+      "name": "1 ماهه 4 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 52720,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "rightel-535125267189",
+      "name": "1 ماهه 5 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 58070,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "rightel-535125267190",
+      "name": "1 ماهه 7 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 73220,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 7168
+      }
+    },
+    {
+      "id": "rightel-535125267191",
+      "name": "1 ماهه 8 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 81760,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 8192
+      }
+    },
+    {
+      "id": "rightel-535125267192",
+      "name": "1 ماهه 10 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 97860,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "rightel-535125267193",
+      "name": "1 ماهه 15 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 139860,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "rightel-535125267194",
+      "name": "1 ماهه 25 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 211400,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 25600
+      }
+    },
+    {
+      "id": "rightel-535125267195",
+      "name": "1 ماهه 50 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 406000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "rightel-30d-15360mb-0600-1200",
+      "name": "1 ماهه 15 گیگابایت · ۶ صبح تا ۱۲ ظهر",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 29700,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "rightel-535126267196",
+      "name": "2 ماهه 15 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 163800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 60,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "rightel-535126267197",
+      "name": "2 ماهه 35 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 372400,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 60,
+        "status": "active",
+        "quotaMb": 35840
+      }
+    },
+    {
+      "id": "rightel-535127267198",
+      "name": "3 ماهه 45 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 466200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 46080
+      }
+    },
+    {
+      "id": "rightel-535127267199",
+      "name": "3 ماهه 60 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 604800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 61440
+      }
+    },
+    {
+      "id": "rightel-535128267200",
+      "name": "6 ماهه 50 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 490000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "rightel-535128267201",
+      "name": "6 ماهه 80 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 742000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 81920
+      }
+    },
+    {
+      "id": "rightel-535129267202",
+      "name": "1 ساله 150 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 1239000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 153600
+      }
+    },
+    {
+      "id": "rightel-535129267203",
+      "name": "1 ساله 300 گیگابایت",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 2366000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 307200
+      }
+    },
+    {
+      "id": "rightel-535140267329",
+      "name": "رایتا 10",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 111200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "rightel-535140267331",
+      "name": "رایتا 15",
+      "operator": "rightel",
+      "type": "added",
+      "at": "2026-12-10T09:58:20Z",
+      "before": null,
+      "after": {
+        "priceToman": 148400,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 15360
+      }
     }
   ],
   "operators": {
@@ -3944,10 +6055,10 @@
       "status": "ok"
     },
     "rightel": {
-      "sourceUrl": "https://package.rightel.ir/packagesList",
-      "lastAttempt": "2026-12-10T09:42:16Z",
-      "lastSuccess": null,
-      "status": "unavailable"
+      "sourceUrl": "https://package.rightel.ir/select-product",
+      "lastAttempt": "2026-12-10T09:57:08Z",
+      "lastSuccess": "2026-12-10T09:57:08Z",
+      "status": "partial"
     }
   },
   "pendingRemovals": {}

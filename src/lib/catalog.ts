@@ -1,7 +1,7 @@
 export const operators = {
   mci: { name: 'همراه اول', color: '#0c77ae', short: 'همراه', source: 'https://mci.ir/internet-plans' },
   irancell: { name: 'ایرانسل', color: '#a36100', short: 'ایرانسل', source: 'https://irancell.ir/o/1001/mobile-internet-packages' },
-  rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/packagesList' },
+  rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/auth' },
 } as const;
 
 export type Operator = keyof typeof operators;
