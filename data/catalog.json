@@ -1,0 +1,3954 @@
+{
+  "version": 1,
+  "packages": [
+    {
+      "id": "irancell-5e4d28caaaad7323c7877109",
+      "name": "۱ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 27870,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d2a50aaad7323c787710f",
+      "name": "۲ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 37180,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d2b25aaad7323c7877111",
+      "name": "۳ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 50450,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d2c8baaad7323c7877116",
+      "name": "۴ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 56570,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d2d5faaad7304ae9fb7c1",
+      "name": "۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 62660,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d2ed3aaad7304ae9fb7c6",
+      "name": "6 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "unverified",
+      "durationDays": 30,
+      "priceToman": 73340,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 6144,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "جزئیات حجم یا اعتبار در داده رسمی نیازمند تطبیق است."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*3#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d383baaad7304ae9fb7df",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 23890,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*13#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d38c0aaad7304ae9fb7e2",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 30530,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*13#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d392baaad7304ae9fb7e4",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 38500,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*13#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d3989aaad7304ae9fb7e6",
+      "name": "۳.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 43820,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3584,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*13#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d41b8aaad7304ae9fb7fe",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 22030,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d42f0aaad7304ae9fb803",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 28930,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d434daaad7304ae9fb805",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 34520,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d4b9eaaad7304ae9fb830",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 15120,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*1#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d4f3aaaad7304ae9fb83a",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 19640,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*1#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4d93cfaaad737097887ac0",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 23890,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*12#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-5e4e2284aaad7358b762249a",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 29200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": "*555*5*12#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-658eaf1372785621e3231bcc",
+      "name": "750 مگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 17780,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-65914fb1dd740a2381cdaeb6",
+      "name": "4 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 42610,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-699cc51a1918a5e43e353331",
+      "name": "50 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 536900,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-699cc5951918a5e43e353333",
+      "name": "45 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 484120,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 46080,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-699cc6001918a5e43e353335",
+      "name": "60 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 644700,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 61440,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-699cc6581918a5e43e353337",
+      "name": "80 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 858900,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 81920,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-699f4e461918a5e43e35333b",
+      "name": "100 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 120,
+      "priceToman": 1057000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 102400,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a45401baa86fe459055cb7a",
+      "name": "۵۰۰ مگابایت و ۱ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 16800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        },
+        {
+          "mb": 1024,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a454066aa86fe459055cb7c",
+      "name": "۲گیگابایت و ۴ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 43400,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        },
+        {
+          "mb": 4096,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a4540c6aa86fe459055cb7e",
+      "name": "۴گیگابایت و ۸ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 68600,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        },
+        {
+          "mb": 8192,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a6f25d5aa86fe459055cbb7",
+      "name": "۶گیگابایت(۲تا۷صبح) و ۶۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 14000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 6144,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "عرضه ویژه جمعه؛ شرایط خرید و تکرار خرید نیازمند تأیید است."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a6f2790aa86fe459055cbba",
+      "name": "۲۰گیگابایت(۲تا۷صبح) و ۱۲۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 34300,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "عرضه ویژه جمعه؛ شرایط خرید و تکرار خرید نیازمند تأیید است."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a6f2811aa86fe459055cbbc",
+      "name": "۹۰گیگابایت(۲تا۷صبح) و ۲۴۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 103600,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 92160,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "عرضه ویژه جمعه؛ شرایط خرید و تکرار خرید نیازمند تأیید است."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a6f287eaa86fe459055cbbe",
+      "name": "۱۵۰گیگابایت(۲تا۷صبح) و ۳۰۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 154000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 153600,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "عرضه ویژه جمعه؛ شرایط خرید و تکرار خرید نیازمند تأیید است."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a8edaa3aa86fe459055cbce",
+      "name": "تعرفه آزاد ۱4۰۰ت هرگیگ",
+      "operator": "irancell",
+      "kind": "metered",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 21000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "( ۲ تا ۱۱ صبح)",
+        "اشتراک تعرفه آزاد؛ هزینه مصرف به مبلغ اشتراک اضافه می‌شود."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a8edc42aa86fe459055cbd0",
+      "name": "تعرفه آزاد 840ت هرگیگ",
+      "operator": "irancell",
+      "kind": "metered",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 28000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "( ۲ تا ۷ صبح)",
+        "اشتراک تعرفه آزاد؛ هزینه مصرف به مبلغ اشتراک اضافه می‌شود."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6a8edca1aa86fe459055cbd2",
+      "name": "تعرفه آزاد ۲8۰۰ت هرگیگ",
+      "operator": "irancell",
+      "kind": "metered",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 14000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "( ۶ تا ۱۱ صبح)",
+        "اشتراک تعرفه آزاد؛ هزینه مصرف به مبلغ اشتراک اضافه می‌شود."
+      ],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6ada82fae24dbf468d5ef6ea",
+      "name": "500 مگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 12990,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6ada8394e24dbf468d5ef6eb",
+      "name": "2.5 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 27250,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6ada83f6e24dbf468d5ef6ec",
+      "name": "30 گیگابایت",
+      "operator": "irancell",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 359100,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 30720,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6ada9fdde24dbf468d5ef6ee",
+      "name": "200گیگابایت (2تا7صبح)",
+      "operator": "irancell",
+      "kind": "timed",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 420000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 204800,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 0
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6adaa42fe24dbf468d5ef6f0",
+      "name": "ترکیب برنده 30گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 348600,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 30720,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6adaa470e24dbf468d5ef6f2",
+      "name": "ترکیب برنده 40گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 464800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 40960,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6adaa4a9e24dbf468d5ef6f4",
+      "name": "ترکیب برنده 50گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 581000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "irancell-6adaa4e5e24dbf468d5ef6f6",
+      "name": "ترکیب برنده 60گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 697200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 61440,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "all",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "buyUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "ussd": null,
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-1001015",
+      "name": "4 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 42470,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*33#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-1001112",
+      "name": "2 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 37180,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502140",
+      "name": "750 مگابایت سه‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 17780,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*32#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502141",
+      "name": "1.5 گیگابایت سه‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 23890,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*32#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502142",
+      "name": "750 مگابایت پانزده‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 23890,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*34#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502143",
+      "name": "1.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 30530,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*34#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502144",
+      "name": "2.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 38500,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*34#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502145",
+      "name": "3.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 43820,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3584,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*34#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502146",
+      "name": "50 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 536900,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502147",
+      "name": "2 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 27590,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "ویژه خطوطی که حداکثر ۳۰ روز از فعال‌سازی آن‌ها گذشته باشد."
+      ],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*10*329#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502148",
+      "name": "3 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 32870,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "ویژه خطوطی که حداکثر ۳۰ روز از فعال‌سازی آن‌ها گذشته باشد."
+      ],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*10*329#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502149",
+      "name": "5 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 40880,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "ویژه خطوطی که حداکثر ۳۰ روز از فعال‌سازی آن‌ها گذشته باشد."
+      ],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*10*329#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502150",
+      "name": "7 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 48860,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 7168,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": null,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "ویژه خطوطی که حداکثر ۳۰ روز از فعال‌سازی آن‌ها گذشته باشد."
+      ],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*10*329#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502151",
+      "name": "45 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 484120,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 46080,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*4#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502152",
+      "name": "60 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 644700,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 61440,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*4#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502153",
+      "name": "80 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 858900,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 81920,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*4#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502154",
+      "name": "100 گیگابایت چهارماهه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 120,
+      "priceToman": 1057000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 102400,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*4#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502156",
+      "name": "2.5 گیگابایت سه‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 29200,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*32#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502157",
+      "name": "30 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 359100,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 30720,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502162",
+      "name": "6 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 73340,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 6144,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502174",
+      "name": "1 گیگابایت یک‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 16980,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*31#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502175",
+      "name": "750 مگابایت هفت‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 22000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 750,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*33#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502176",
+      "name": "1.5 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 28930,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1536,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*33#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502177",
+      "name": "2.5 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 34520,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2560,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*33#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502196",
+      "name": "500 مگابایت یک‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 12990,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*31#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-502244",
+      "name": "2 گیگابایت یک‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 22300,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "timed",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*31#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-504026",
+      "name": "1 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 27870,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-704150",
+      "name": "3 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 50450,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-704151",
+      "name": "4 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 56560,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-704152",
+      "name": "5 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 62660,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 500
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": true,
+        "overlap": "timed",
+        "renewal": "auto",
+        "priority": 10
+      },
+      "conditions": [],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*2#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    },
+    {
+      "id": "mci-night-unlimited-100-352",
+      "name": "2 بامداد تا 7 صبح سی‌روزه نامحدود",
+      "operator": "mci",
+      "kind": "unlimited",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 52800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 81920,
+          "hours": [
+            120,
+            420
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": {
+        "mb": 81920,
+        "after": "throttle",
+        "speedKbps": null
+      },
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": false,
+        "overlap": "regular",
+        "renewal": "manual",
+        "priority": 0
+      },
+      "conditions": [
+        "پس از سقف مصرف منصفانه سرعت کاهش می‌یابد و سرعت بعد از سقف مشخص نیست."
+      ],
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "buyUrl": "https://mci.ir/internet-plans",
+      "ussd": "*100*352#",
+      "verifiedAt": "2026-12-10T09:13:51Z"
+    }
+  ],
+  "history": [
+    {
+      "id": "mci-502196",
+      "name": "500 مگابایت یک‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 12990,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "mci-502174",
+      "name": "1 گیگابایت یک‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 16980,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "mci-502244",
+      "name": "2 گیگابایت یک‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 22300,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "mci-502140",
+      "name": "750 مگابایت سه‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 17780,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "mci-502141",
+      "name": "1.5 گیگابایت سه‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 23890,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "mci-502156",
+      "name": "2.5 گیگابایت سه‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 29200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "mci-502175",
+      "name": "750 مگابایت هفت‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 22000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "mci-502176",
+      "name": "1.5 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 28930,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "mci-502177",
+      "name": "2.5 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 34520,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "mci-1001015",
+      "name": "4 گیگابایت هفت‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 42470,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "mci-502142",
+      "name": "750 مگابایت پانزده‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 23890,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "mci-502143",
+      "name": "1.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 30530,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "mci-502144",
+      "name": "2.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 38500,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "mci-502145",
+      "name": "3.5 گیگابایت پانزده‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 43820,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 3584
+      }
+    },
+    {
+      "id": "mci-504026",
+      "name": "1 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 27870,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "mci-1001112",
+      "name": "2 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 37180,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "mci-704150",
+      "name": "3 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 50450,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "mci-704151",
+      "name": "4 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 56560,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "mci-704152",
+      "name": "5 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 62660,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "mci-502162",
+      "name": "6 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 73340,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 6144
+      }
+    },
+    {
+      "id": "mci-502157",
+      "name": "30 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 359100,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 30720
+      }
+    },
+    {
+      "id": "mci-502146",
+      "name": "50 گیگابایت سی‌روزه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 536900,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "mci-502147",
+      "name": "2 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 27590,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "mci-502148",
+      "name": "3 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 32870,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "mci-502149",
+      "name": "5 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 40880,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "mci-502150",
+      "name": "7 گیگابایت سی‌روزه (ویژه مشترکین جدید)",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 48860,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 7168
+      }
+    },
+    {
+      "id": "mci-night-unlimited-100-352",
+      "name": "2 بامداد تا 7 صبح سی‌روزه نامحدود",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 52800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 81920
+      }
+    },
+    {
+      "id": "mci-502151",
+      "name": "45 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 484120,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 46080
+      }
+    },
+    {
+      "id": "mci-502152",
+      "name": "60 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 644700,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 61440
+      }
+    },
+    {
+      "id": "mci-502153",
+      "name": "80 گیگابایت سه‌ماهه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 858900,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 81920
+      }
+    },
+    {
+      "id": "mci-502154",
+      "name": "100 گیگابایت چهارماهه",
+      "operator": "mci",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 1057000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 120,
+        "status": "active",
+        "quotaMb": 102400
+      }
+    },
+    {
+      "id": "irancell-6a45401baa86fe459055cb7a",
+      "name": "۵۰۰ مگابایت و ۱ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 16800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1524
+      }
+    },
+    {
+      "id": "irancell-6a454066aa86fe459055cb7c",
+      "name": "۲گیگابایت و ۴ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 43400,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 6144
+      }
+    },
+    {
+      "id": "irancell-6a4540c6aa86fe459055cb7e",
+      "name": "۴گیگابایت و ۸ گیگابایت(۲ تا ۷ صبح)",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 68600,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 12288
+      }
+    },
+    {
+      "id": "irancell-6ada9fdde24dbf468d5ef6ee",
+      "name": "200گیگابایت (2تا7صبح)",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 420000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 204800
+      }
+    },
+    {
+      "id": "irancell-6ada82fae24dbf468d5ef6ea",
+      "name": "500 مگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 12990,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "irancell-658eaf1372785621e3231bcc",
+      "name": "750 مگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 17780,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "irancell-699cc51a1918a5e43e353331",
+      "name": "50 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 536900,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "irancell-699cc6001918a5e43e353335",
+      "name": "60 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 644700,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 61440
+      }
+    },
+    {
+      "id": "irancell-699cc6581918a5e43e353337",
+      "name": "80 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 858900,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 81920
+      }
+    },
+    {
+      "id": "irancell-699f4e461918a5e43e35333b",
+      "name": "100 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 1057000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 120,
+        "status": "active",
+        "quotaMb": 102400
+      }
+    },
+    {
+      "id": "irancell-6ada8394e24dbf468d5ef6eb",
+      "name": "2.5 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 27250,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "irancell-65914fb1dd740a2381cdaeb6",
+      "name": "4 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 42610,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "irancell-6ada83f6e24dbf468d5ef6ec",
+      "name": "30 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 359100,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 30720
+      }
+    },
+    {
+      "id": "irancell-699cc5951918a5e43e353333",
+      "name": "45 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 484120,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 46080
+      }
+    },
+    {
+      "id": "irancell-6a6f25d5aa86fe459055cbb7",
+      "name": "۶گیگابایت(۲تا۷صبح) و ۶۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 14000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 6144
+      }
+    },
+    {
+      "id": "irancell-6a6f2790aa86fe459055cbba",
+      "name": "۲۰گیگابایت(۲تا۷صبح) و ۱۲۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 34300,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "irancell-6a6f2811aa86fe459055cbbc",
+      "name": "۹۰گیگابایت(۲تا۷صبح) و ۲۴۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 103600,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 92160
+      }
+    },
+    {
+      "id": "irancell-6a6f287eaa86fe459055cbbe",
+      "name": "۱۵۰گیگابایت(۲تا۷صبح) و ۳۰۰ دقیقه مکالمه داخل شبکه",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 154000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 153600
+      }
+    },
+    {
+      "id": "irancell-6a8edca1aa86fe459055cbd2",
+      "name": "تعرفه آزاد ۲8۰۰ت هرگیگ",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 14000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 0
+      }
+    },
+    {
+      "id": "irancell-6a8edc42aa86fe459055cbd0",
+      "name": "تعرفه آزاد 840ت هرگیگ",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 28000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 0
+      }
+    },
+    {
+      "id": "irancell-6a8edaa3aa86fe459055cbce",
+      "name": "تعرفه آزاد ۱4۰۰ت هرگیگ",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 21000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 0
+      }
+    },
+    {
+      "id": "irancell-6adaa42fe24dbf468d5ef6f0",
+      "name": "ترکیب برنده 30گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 348600,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 30720
+      }
+    },
+    {
+      "id": "irancell-6adaa470e24dbf468d5ef6f2",
+      "name": "ترکیب برنده 40گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 464800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 40960
+      }
+    },
+    {
+      "id": "irancell-6adaa4a9e24dbf468d5ef6f4",
+      "name": "ترکیب برنده 50گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 581000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "irancell-6adaa4e5e24dbf468d5ef6f6",
+      "name": "ترکیب برنده 60گیگ اینترنت + 24 ساعت مکالمه درون شبکه + 15000 پیامک ایرانسلی",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 697200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 61440
+      }
+    },
+    {
+      "id": "irancell-5e4d28caaaad7323c7877109",
+      "name": "۱ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 27870,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "irancell-5e4d2a50aaad7323c787710f",
+      "name": "۲ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 37180,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "irancell-5e4d2b25aaad7323c7877111",
+      "name": "۳ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 50450,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "irancell-5e4d2c8baaad7323c7877116",
+      "name": "۴ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 56570,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "irancell-5e4d2d5faaad7304ae9fb7c1",
+      "name": "۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 62660,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "irancell-5e4d2ed3aaad7304ae9fb7c6",
+      "name": "6 گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 73340,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "unverified",
+        "quotaMb": 6144
+      }
+    },
+    {
+      "id": "irancell-5e4d383baaad7304ae9fb7df",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 23890,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "irancell-5e4d38c0aaad7304ae9fb7e2",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 30530,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "irancell-5e4d392baaad7304ae9fb7e4",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 38500,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "irancell-5e4d3989aaad7304ae9fb7e6",
+      "name": "۳.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 43820,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 3584
+      }
+    },
+    {
+      "id": "irancell-5e4d41b8aaad7304ae9fb7fe",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 22030,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "irancell-5e4d42f0aaad7304ae9fb803",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 28930,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "irancell-5e4d434daaad7304ae9fb805",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 34520,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    },
+    {
+      "id": "irancell-5e4d4b9eaaad7304ae9fb830",
+      "name": "۷۵۰ مگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 15120,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 750
+      }
+    },
+    {
+      "id": "irancell-5e4d4f3aaaad7304ae9fb83a",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 19640,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "irancell-5e4d93cfaaad737097887ac0",
+      "name": "۱.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 23890,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 1536
+      }
+    },
+    {
+      "id": "irancell-5e4e2284aaad7358b762249a",
+      "name": "۲.۵ گیگابایت",
+      "operator": "irancell",
+      "type": "added",
+      "at": "2026-12-10T09:00:03Z",
+      "before": null,
+      "after": {
+        "priceToman": 29200,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 2560
+      }
+    }
+  ],
+  "operators": {
+    "mci": {
+      "sourceUrl": "https://mci.ir/internet-plans",
+      "lastAttempt": "2026-12-10T09:13:51Z",
+      "lastSuccess": "2026-12-10T09:13:51Z",
+      "status": "ok"
+    },
+    "irancell": {
+      "sourceUrl": "https://irancell.ir/o/1001/mobile-internet-packages",
+      "lastAttempt": "2026-12-10T09:13:51Z",
+      "lastSuccess": "2026-12-10T09:13:51Z",
+      "status": "ok"
+    },
+    "rightel": {
+      "sourceUrl": "https://package.rightel.ir/packagesList",
+      "lastAttempt": "2026-12-10T09:00:03Z",
+      "lastSuccess": null,
+      "status": "unavailable"
+    }
+  },
+  "pendingRemovals": {}
+}

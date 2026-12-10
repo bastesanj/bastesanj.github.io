@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+const endpoints = [
+  ['packages', 'همه رکوردهای بسته‌ها'], ['mci', 'بسته‌ها و وضعیت داده همراه اول'],
+  ['irancell', 'بسته‌ها و وضعیت داده ایرانسل'], ['rightel', 'بسته‌ها و وضعیت داده رایتل'],
+  ['statistics', 'آمار بسته‌های عادی'], ['history', 'رویدادهای ثبت و تغییر'], ['metadata', 'تازگی داده‌ها و برنامه‌های اختصاصی'],
+  ['catalog.schema', 'طرح JSON Schema مجموعه داده'],
+];
+---
+<Base title="API رایگان قیمت بسته اینترنت موبایل | گیگ‌یار" description="مستندات Static JSON API بسته‌های اینترنت موبایل همراه اول، ایرانسل و رایتل با مثال استفاده." breadcrumb="API داده‌ها">
+  <PageHead title="API داده‌های گیگ‌یار" description="داده نسخه ۱ از مسیرهای ثابت JSON در دسترس است. همان داده‌ای که سایت با آن ساخته می‌شود." />
+  <section class="wrap prose">
+    <ul>{endpoints.map(([id, label]) => <li><a href={`/api/v1/${id}.json`} dir="ltr">/api/v1/{id}.json</a> · {label}</li>)}</ul>
+    <h2>نمونه با جاوااسکریپت</h2>
+    <pre><code>{`const res = await fetch('https://gigyar.github.io/api/v1/packages.json');
+if (!res.ok) throw new Error('Catalog unavailable');
+const { packages } = await res.json();
+const publicPlans = packages.filter(p => p.status === 'active' && p.kind === 'regular');`}</code></pre>
+    <h2>واحدها و تازگی داده</h2>
+    <p>قیمت‌ها به تومان‌اند. برای قیمت نهایی، <code>taxStatus</code> و <code>taxBasisPoints</code> را بررسی کن. زمان‌های API به UTC و حجم‌ها به مگابایت‌اند. وضعیت و زمان بررسی از <code>metadata.json</code> قابل دریافت است.</p>
+    <p>برای کاربرد خارج از سایت، فایل‌ها را از محیطی با دسترسی HTTP دریافت کن. پشتیبانی CORS را از تنظیمات میزبان بررسی کن. <a href="https://github.com/gigyar/gigyar.github.io/blob/main/docs/data-policy.md">شرایط استفاده از داده‌ها</a></p>
+  </section>
+</Base>

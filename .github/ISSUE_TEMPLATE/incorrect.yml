@@ -1,0 +1,29 @@
+name: اطلاعات اشتباه بسته
+description: حجم، اعتبار، شرایط یا روش خرید اشتباه را گزارش کنید.
+body:
+  - type: dropdown
+    id: operator
+    attributes:
+      label: اپراتور
+      options: [همراه اول, ایرانسل, رایتل]
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: نام یا شناسه بسته
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: لینک رسمی و تاریخ مشاهده
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: اطلاعات ثبت‌شده و اصلاح پیشنهادی
+      description: شماره تلفن، رمز یا کد تأیید را وارد نکنید.
+    validations:
+      required: true

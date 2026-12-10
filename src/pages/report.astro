@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+const issue = 'https://github.com/gigyar/gigyar.github.io/issues/new?template=';
+const forms = [
+  ['new-package.yml', 'گزارش بسته جدید'], ['price.yml', 'گزارش تغییر قیمت'],
+  ['incorrect.yml', 'اصلاح اطلاعات بسته'], ['feature.yml', 'پیشنهاد قابلیت'],
+];
+---
+<Base title="گزارش اطلاعات اشتباه و مشارکت در گیگ‌یار" description="بسته جدید، تغییر قیمت یا اطلاعات اشتباه را با منبع رسمی گزارش کن و در توسعه گیگ‌یار مشارکت کن." breadcrumb="گزارش و مشارکت">
+  <PageHead title="گزارش و مشارکت" description="برای اصلاح بسته‌ها، نام اپراتور و پیوند منبع رسمی را در گزارش بفرست. گزارش‌ها پیش از انتشار داده بررسی می‌شوند." />
+  <div class="wrap link-grid">{forms.map(([file, label]) => <a href={issue + file}>{label}</a>)}</div>
+  <section class="wrap prose"><p>شماره تلفن، اطلاعات ورود یا کد یک‌بارمصرف را به گزارش عمومی اضافه نکن.</p>
+    <a href="https://github.com/gigyar/gigyar.github.io/blob/main/CONTRIBUTING.md">راهنمای مشارکت در کد و داده</a>
+  </section>
+</Base>

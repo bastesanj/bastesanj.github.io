@@ -1,0 +1,98 @@
+name: GigYar Pages and catalog
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      collector:
+        description: Runner for the catalog refresh
+        type: choice
+        options: [hosted, iran-self-hosted, skip]
+        default: hosted
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: gigyar-pages
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.collector == 'iran-self-hosted') && fromJSON('["self-hosted","linux","gigyar-iran"]') || 'ubuntu-latest' }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+      - run: python -m pip install -r scripts/requirements.txt
+      - name: Restore the previous published catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          previous="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name gigyar-catalog --dir "$RUNNER_TEMP/previous-catalog"
+            python -m scripts.catalog restore --input "$RUNNER_TEMP/previous-catalog/catalog.json"
+          fi
+      - name: Check public operator sources
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collector != 'skip')
+        run: python -m scripts.catalog refresh
+      - run: python -m scripts.catalog validate
+      - uses: actions/upload-artifact@v6
+        with:
+          name: gigyar-catalog
+          path: data/catalog.json
+          if-no-files-found: error
+          retention-days: 90
+
+  build:
+    needs: catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/download-artifact@v7
+        with:
+          name: gigyar-catalog
+          path: data
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment

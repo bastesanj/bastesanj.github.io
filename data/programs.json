@@ -1,0 +1,34 @@
+[
+  {
+    "operator": "mci",
+    "name": "اینترنت همراهی همراه اول",
+    "kind": "personal",
+    "sourceUrl": "https://mci.ir/setare1000",
+    "ussd": "*1000*211#",
+    "details": "پیشنهاد هر خط بر اساس الگوی مصرف تغییر می‌کند. حجم، قیمت نهایی و اعتبار پیشنهاد را از منوی خط خود بردارید."
+  },
+  {
+    "operator": "mci",
+    "name": "صبحانت همراه اول",
+    "kind": "timed",
+    "sourceUrl": "https://mci.ir/internet-plans#otherPackages",
+    "ussd": "*100*3512#",
+    "details": "پیشنهاد مخصوص هر خط برای ساعت ۶ تا ۱۲ ظهر؛ مبلغ و حجم را از منوی همان خط بررسی کنید."
+  },
+  {
+    "operator": "mci",
+    "name": "شبُانت همراه اول",
+    "kind": "timed",
+    "sourceUrl": "https://mci.ir/internet-plans#otherPackages",
+    "ussd": "*100*351#",
+    "details": "پیشنهادهای منوی شبانت برای ساعت ۲ تا ۸ صبح؛ شرایط هر گزینه را جداگانه بررسی کنید."
+  },
+  {
+    "operator": "irancell",
+    "name": "بسته‌های پیشنهادی ایرانسل",
+    "kind": "personal",
+    "sourceUrl": "https://irancell.ir/packages",
+    "ussd": null,
+    "details": "پیشنهادهای مخصوص خط در ایرانسل‌من یا فروشگاه ایرانسل دیده می‌شوند. قیمت عمومی ثابتی برای این گروه ثبت نمی‌شود."
+  }
+]

@@ -1,0 +1,21 @@
+---
+import { ArrowUpLeft } from 'lucide-react';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { guides } from '../../lib/guides';
+---
+<Base title="راهنمای انتخاب بسته اینترنت و پرسش‌های متداول | گیگ‌یار" description="نکات خرید بسته اینترنت روزانه، ماهانه، شبانه، نامحدود و همراهی به زبان ساده." breadcrumb="راهنمای خرید">
+  <PageHead title="راهنمای انتخاب بسته اینترنت" description="قبل از خرید، مدت اعتبار، هزینه نهایی و ساعت مصرف را بررسی کن." />
+  <div class="wrap link-grid">
+    {Object.entries(guides).map(([id, guide]) => <a href={`/guide/${id}/`}>{guide.title}<ArrowUpLeft size={16} aria-hidden="true" /></a>)}
+    <a href="/tools/#usage">محاسبه مصرف اینترنت <ArrowUpLeft size={16} aria-hidden="true" /></a>
+  </div>
+  <div class="wrap prose">
+    <h2>پرسش‌های متداول</h2>
+    <details><summary>قیمت‌ها با مالیات‌اند؟</summary><p>در جدول، قیمت نهایی با نرخ ثبت‌شده منبع محاسبه می‌شود. وقتی وضعیت مالیات معلوم نباشد، قیمت نهایی را نامشخص می‌بینی.</p></details>
+    <details><summary>چرا ممکن است اپراتور بسته‌ای را به من نشان ندهد؟</summary><p>بعضی پیشنهادها به خط، طرح تعرفه یا زمان فروش وابسته‌اند. جدول هر اپراتور زمان آخرین بررسی را نشان می‌دهد.</p></details>
+    <details><summary>آیا کوییز برای من بسته فعال می‌کند؟</summary><p>برنامه و راه خرید را نشان می‌دهد. فعال‌سازی با انتخاب تو در کانال رسمی اپراتور انجام می‌شود.</p></details>
+    <details><summary>مصرف داخلی چگونه حساب می‌شود؟</summary><p>اگر سهم سایت‌های منتخب نیم‌بها را مشخص کنی، موتور برای بسته‌هایی که شرایط نیم‌بها برای آن‌ها ثبت شده، حجم کسرشده را مطابق همان شرایط برآورد می‌کند.</p></details>
+    <details><summary>می‌توانم تاریخ خریدها را در تقویم داشته باشم؟</summary><p>در نتیجه کوئیز، «یادآوری تقویم» فایل ICS تاریخ‌ها را می‌سازد. فایل را در تقویم دلخواه باز کن.</p></details>
+  </div>
+</Base>

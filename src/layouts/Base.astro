@@ -1,0 +1,91 @@
+---
+import '@fontsource-variable/vazirmatn';
+import persianFont from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
+import '../styles/main.css';
+import { ArrowUpLeft, GitFork, Moon, Sun } from 'lucide-react';
+import Logo from '../components/Logo.astro';
+
+interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean }
+const { title, description, breadcrumb, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const path = Astro.url.pathname;
+const nav = [['/packages/', 'بسته‌ها'], ['/compare/', 'مقایسه'], ['/tools/', 'محاسبه‌گرها'], ['/guide/', 'راهنما']];
+const structured = breadcrumb ? {
+  '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'گیگ‌یار', item: Astro.site?.href },
+    { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
+  ],
+} : {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'گیگ‌یار', alternateName: 'GigYar',
+  url: Astro.site?.href, inLanguage: 'fa-IR',
+};
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <meta name="theme-color" content="#f7f9f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101a16" media="(prefers-color-scheme: dark)" />
+    <link rel="canonical" href={canonical} />
+    <link rel="preload" href={persianFont} as="font" type="font/woff2" crossorigin="anonymous" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="گیگ‌یار" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/social.png', Astro.site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+    <script is:inline>
+      try {
+        const stored = localStorage.getItem('gigyar-theme');
+        if (stored === 'dark' || stored === 'light') document.documentElement.dataset.theme = stored;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">رفتن به محتوا</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <Logo />
+        <nav aria-label="منوی اصلی">
+          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
+        </nav>
+        <div class="top-actions">
+          <button class="icon-button theme-button" type="button" aria-label="تغییر حالت روشن و تاریک" id="theme-toggle">
+            <Moon size={19} className="moon-icon" aria-hidden="true" /><Sun size={19} className="sun-icon" aria-hidden="true" />
+          </button>
+          <a class="button button-small top-quiz" href="/quiz/">شروع کوئیز <ArrowUpLeft size={16} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      {breadcrumb && <nav class="wrap breadcrumbs" aria-label="مسیر صفحه"><a href="/">خانه</a><span aria-hidden="true">/</span><span aria-current="page">{breadcrumb}</span></nav>}
+      <slot />
+    </main>
+    <footer>
+      <div class="wrap footer-row">
+        <div><Logo footer /><p>هوشمندانه و به صرفه بسته اینترنت بخر</p></div>
+        <nav aria-label="پیوندهای گیگ‌یار">
+          <a href="/about/">درباره پروژه</a><a href="/api/">API داده‌ها</a><a href="/report/">گزارش و مشارکت</a>
+          <a href="https://github.com/gigyar/gigyar.github.io"><GitFork size={16} aria-hidden="true" /> گیت‌هاب</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      document.getElementById('theme-toggle')?.addEventListener('click', () => {
+        const root = document.documentElement;
+        const effective = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        root.dataset.theme = effective === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('gigyar-theme', root.dataset.theme); } catch {}
+      });
+    </script>
+  </body>
+</html>

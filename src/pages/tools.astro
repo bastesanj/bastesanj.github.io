@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import UsageEstimate from '../components/UsageEstimate';
+import Budget from '../components/Budget';
+import { regular } from '../lib/data';
+---
+<Base title="محاسبه‌گر مصرف و بودجه اینترنت همراه | گیگ‌یار" description="تخمین مصرف ویدئو، بازی و شبکه‌های اجتماعی و محاسبه حجم قابل خرید اینترنت موبایل با بودجه دلخواه." breadcrumb="محاسبه‌گرها">
+  <PageHead title="محاسبه‌گر اینترنت" description="مصرفت را تخمین بزن یا ببین بودجه‌ات برای چند گیگ اینترنت در یک ماه کافی است." />
+  <div class="wrap split">
+    <section class="panel tool" id="usage"><h2>مصرف ماهانه من چقدر است؟</h2><UsageEstimate client:load /></section>
+    <section class="panel tool" id="budget"><h2>با بودجه‌ام چقدر اینترنت می‌خرم؟</h2>
+      <p>برآورد برنامه خرید ۳۰روزه برای اینترنت تمام‌ساعت از بسته‌های عادی فعال.</p><Budget packages={regular} client:load /></section>
+  </div>
+  <div class="wrap link-grid"><a href="/quiz/?mode=gaming">حالت گیمرها</a><a href="/quiz/?mode=download">حالت دانلود و مصرف سنگین</a><a href="/guide/high-usage/">راهنمای کاربران پرمصرف</a></div>
+</Base>

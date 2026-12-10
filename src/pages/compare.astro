@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PriceChart from '../components/PriceChart.astro';
+import DirectCompare from '../components/DirectCompare';
+import { active } from '../lib/data';
+import { finalPrice } from '../lib/catalog';
+---
+<Base title="مقایسه قیمت بسته اینترنت همراه اول، ایرانسل و رایتل | گیگ‌یار" description="مقایسه میانگین و میانه قیمت هر گیگ، و بررسی حجم، اعتبار و قیمت نهایی دو بسته کنار هم." breadcrumb="مقایسه بسته‌ها">
+  <PageHead title="مقایسه بسته‌های اینترنت" description="قیمت هر گیگ بازار را ببین یا دو بسته را بر اساس اعتبار، حجم و قیمت نهایی مقایسه کن." />
+  <div class="wrap split">
+    <section class="panel"><h2>میانه قیمت هر گیگ به تومان</h2><PriceChart />
+    <p class="notice">میانگین و میانه فقط از بسته‌های عادی فعال با حجم و قیمت نهایی معلوم محاسبه می‌شود. اعتبارهای متفاوت می‌توانند نتیجه خرید را تغییر دهند.</p></section>
+    <section class="panel"><h2>مقایسه مستقیم دو بسته</h2><DirectCompare packages={active.filter(item => item.kind !== 'metered' && item.quotas.length && finalPrice(item) !== null)} client:load /></section>
+  </div>
+  <div class="wrap"><a href="/guide/per-gig/" class="text-link">مبنای محاسبه قیمت هر گیگ</a></div>
+</Base>

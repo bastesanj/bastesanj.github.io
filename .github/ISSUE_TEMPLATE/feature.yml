@@ -1,0 +1,15 @@
+name: پیشنهاد قابلیت
+description: یک نیاز کاربر یا راهی برای بهتر شدن گیگ‌یار را پیشنهاد دهید.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: چه نیازی دارید؟
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: پیشنهاد شما
+    validations:
+      required: true

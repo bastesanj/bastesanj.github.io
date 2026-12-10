@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Quiz from '../components/Quiz';
+import { packages } from '../lib/data';
+---
+<Base title="کوئیز انتخاب بسته اینترنت | گیگ‌یار" description="با چند سؤال کوتاه حجم و ساعات مصرفت را بگو و برای خرید و تمدید بسته اینترنت، برنامه دریافت کن." breadcrumb="کوئیز">
+  <PageHead title="چه بسته‌ای به‌صرفه‌تره؟" description="چند سؤال کوتاه درباره سیم‌کارت، مصرف و زمان استفاده از اینترنت." />
+  <div class="quiz-wrap">
+    <Quiz packages={packages.filter(item => item.status === 'active' && item.kind !== 'promo' && item.kind !== 'metered')} client:load />
+    <noscript><p class="notice">برای انجام محاسبه در مرورگر جاوااسکریپت را روشن کن. <a href="/packages/">جدول بسته‌ها</a> بدون جاوااسکریپت هم در دسترس است.</p></noscript>
+  </div>
+</Base>

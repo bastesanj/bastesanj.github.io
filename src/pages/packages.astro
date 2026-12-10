@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import PackTable from '../components/PackTable.astro';
+import { packages, operatorIds } from '../lib/data';
+import { operators } from '../lib/catalog';
+---
+<Base title="قیمت و جست‌وجوی بسته‌های اینترنت همراه | گیگ‌یار" description="قیمت، حجم، مدت، کد دستوری و شرایط بسته اینترنت همراه اول، ایرانسل و رایتل در یک جدول قابل جست‌وجو." breadcrumb="بسته‌های اینترنت">
+  <PageHead title="جدول بسته‌های اینترنت" description="با نام، اپراتور یا نوع بسته جست‌وجو کن. جزئیات هر بسته، منبع تأیید و راه خرید را باز کن." />
+  <div class="wrap">
+    <div class="link-grid">{operatorIds.map(op => <a href={`/operator/${op}/`}>{operators[op].name}</a>)}</div>
+    <PackTable rows={packages} filters />
+  </div>
+</Base>

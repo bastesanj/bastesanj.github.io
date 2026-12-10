@@ -1,0 +1,41 @@
+---
+import { ArrowUpLeft } from 'lucide-react';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import PackTable from '../../components/PackTable.astro';
+import { metadata, operatorIds, packages, programs, statistics } from '../../lib/data';
+import { operators, type Operator } from '../../lib/catalog';
+import { fa, persianDate, toman } from '../../lib/format';
+
+export const getStaticPaths = () => operatorIds.map(operator => ({ params: { operator } }));
+const id = Astro.params.operator as Operator;
+const op = operators[id];
+const state = metadata[id];
+const stat = statistics[id];
+const labels = {
+  mci: 'بسته‌های عادی نوترینو، گزینه‌های بلندمدت و شیوه بررسی پیشنهاد همراهی برای خط خودت.',
+  irancell: 'بسته‌های اینترنت همراه ایرانسل، از اعتبار روزانه تا چندماهه و گزینه‌های ترکیبی با سهم شبانه.',
+  rightel: 'وضعیت دسترسی به داده رسمی بسته‌های رایتل، مسیر استعلام و جدول قیمت رکوردهای بررسی‌شده.',
+};
+const name = `قیمت بسته اینترنت ${op.name}`;
+---
+<Base title={`${name} | گیگ‌یار`} description={labels[id]} breadcrumb={op.name}>
+  <PageHead title={name} description={labels[id]} />
+  <div class="wrap">
+    <div class="panel">
+      <p><strong>{fa(stat.active)} بسته فعال ثبت‌شده</strong>{stat.medianTomanPerGb !== null && ` · میانه قیمت هر گیگ بسته عادی ${toman(stat.medianTomanPerGb)}`}</p>
+      <p>{state.lastSuccess ? `آخرین بررسی موفق ${persianDate(state.lastSuccess)}` : 'هنوز بررسی موفق ثبت نشده است.'}</p>
+      {state.status === 'unavailable' && <p class="notice">آخرین تلاش برای دسترسی به فهرست عمومی ناموفق بود{state.lastAttempt && ` (${persianDate(state.lastAttempt)})`}. {state.lastSuccess ? 'آخرین داده معتبر در جدول باقی می‌ماند.' : 'برای بررسی خرید، به منبع رسمی یا اپلیکیشن اپراتور مراجعه کن.'}</p>}
+      <a class="text-link" href={op.source}>صفحه رسمی بسته‌ها <ArrowUpLeft size={16} aria-hidden="true" /></a>
+    </div>
+    <div class="home-section">
+      <PackTable rows={packages.filter(item => item.operator === id)} filters />
+    </div>
+    {programs.some(item => item.operator === id) && <section class="panel">
+      <h2>پیشنهادهای ویژه و وابسته به خط</h2>
+      {programs.filter(item => item.operator === id).map(item =>
+        <p><a class="text-link" href={item.sourceUrl}>{item.name}</a> · {item.details} {item.ussd && <bdi dir="ltr">{item.ussd}</bdi>}</p>)}
+    </section>}
+    <div class="hero-actions"><a class="button" href="/quiz/">برنامه خرید با گیگ‌یار</a><a class="button button-secondary" href="/compare/">مقایسه اپراتورها</a></div>
+  </div>
+</Base>

@@ -1,0 +1,29 @@
+name: گزارش بسته جدید
+description: بسته جدیدی را که در منبع رسمی دیده‌اید ثبت کنید.
+body:
+  - type: dropdown
+    id: operator
+    attributes:
+      label: اپراتور
+      options: [همراه اول, ایرانسل, رایتل]
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: نام یا شناسه بسته
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: لینک رسمی و تاریخ مشاهده
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: جزئیات بسته و شرایط دسترسی
+      description: شماره تلفن، رمز یا کد تأیید را وارد نکنید.
+    validations:
+      required: true

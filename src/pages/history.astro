@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { history } from '../lib/data';
+import { finalPrice, operators } from '../lib/catalog';
+import { fa, persianDate, toman } from '../lib/format';
+
+const events = [...history].reverse();
+const trends = events.filter(event => event.before && event.type === 'changed'
+  && finalPrice(event.before) !== null && finalPrice(event.after) !== null
+  && finalPrice(event.before) !== finalPrice(event.after));
+const impact = (event: typeof trends[number]) => {
+  const before = finalPrice(event.before!)!;
+  return before ? (finalPrice(event.after)! - before) / before * 100 : 0;
+};
+const display = trends.slice(0, 8);
+const max = Math.max(1, ...display.map(event => Math.abs(impact(event))));
+const types = { added: 'ثبت اولیه یا بسته جدید', changed: 'تغییر', removed: 'حذف از فهرست', restored: 'بازگشت' };
+---
+<Base title="تاریخچه قیمت اینترنت همراه در ایران | گیگ‌یار" description="تغییرات مشاهده‌شده قیمت، حجم و اعتبار بسته‌های اینترنت همراه اول، ایرانسل و رایتل از شروع ثبت گیگ‌یار." breadcrumb="تاریخچه قیمت">
+  <PageHead title="تاریخچه قیمت اینترنت" description="تغییرات از نخستین بررسی معتبر گیگ‌یار ثبت می‌شوند. ثبت اولیه یک بسته، قیمت تاریخی پیش از شروع گردآوری محسوب نمی‌شود." />
+  <div class="wrap">
+    {display.length ? <section class="panel">
+      <h2>اندازه تغییرات اخیر قیمت</h2>
+      <div class="chart">{display.map(event => <div class="chart-row" style={`--operator:${operators[event.operator].color};--bar:${Math.abs(impact(event)) / max * 100}%`}>
+        <div class="chart-label"><span>{operators[event.operator].name} · {event.name}</span><strong>{fa(impact(event))}٪</strong></div>
+        <div class="chart-track" aria-hidden="true"><span></span></div>
+      </div>)}</div>
+    </section> : <p class="notice">هنوز تغییر قیمت بعد از نخستین ثبت ثبت نشده است. نمودار با اولین تغییر تأییدشده نمایش داده می‌شود.</p>}
+    {events.length > 0 && <div class="table-scroll" aria-label="رویدادهای دیتاست" tabindex="0">
+      <table><thead><tr><th scope="col">تاریخ</th><th scope="col">بسته</th><th scope="col">رویداد</th><th scope="col">قیمت قبلی</th><th scope="col">قیمت جدید</th></tr></thead>
+      <tbody>{events.slice(0, 250).map(row => {
+        const before = row.before && finalPrice(row.before);
+        const after = finalPrice(row.after);
+        return <tr><td>{persianDate(row.at)}</td><th scope="row">{operators[row.operator].name} · {row.name}</th><td>{types[row.type]}</td>
+          <td>{before === null ? '—' : toman(before)}</td><td>{after === null || row.type === 'removed' ? '—' : toman(after)}</td></tr>;
+      })}</tbody></table>
+    </div>}
+    <div class="hero-actions"><a class="text-link" href="/api/v1/history.json">دریافت تاریخچه کامل (JSON)</a></div>
+  </div>
+</Base>

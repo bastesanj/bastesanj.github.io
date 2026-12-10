@@ -1,0 +1,89 @@
+---
+import { finalPrice, kindLabel, operators, simLabel, statusLabel, totalMb, type Package } from '../lib/catalog';
+import { gb, fa, toman, clockLabel, persianDate } from '../lib/format';
+interface Props { rows: Package[]; filters?: boolean }
+const { rows, filters = false } = Astro.props;
+---
+{rows.length ? (
+  <package-list class="package-list">
+    {filters && (
+      <div class="filters" aria-label="فیلتر بسته‌ها">
+        <label>جست‌وجو<input type="search" data-query placeholder="مثلاً ۵۰ گیگ یا ایرانسل" /></label>
+        <label>اپراتور<select data-filter="operator"><option value="">همه اپراتورها</option>{Object.entries(operators).map(([id, op]) => <option value={id}>{op.name}</option>)}</select></label>
+        <label>نوع بسته<select data-filter="kind"><option value="">همه نوع‌ها</option>{Object.entries(kindLabel).map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        <label>وضعیت<select data-filter="status"><option value="">همه وضعیت‌ها</option>{Object.entries(statusLabel).map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        <label>سیم‌کارت<select data-filter="sim"><option value="">همه سیم‌کارت‌ها</option>{Object.entries(simLabel).map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
+        <label>مرتب‌سازی<select data-sort><option value="price">ارزان‌ترین خرید</option><option value="unit">ارزان‌ترین هر گیگ</option><option value="volume">بیشترین حجم</option><option value="duration">بیشترین اعتبار</option></select></label>
+        <p data-count aria-live="polite"></p>
+      </div>
+    )}
+    <div class="table-scroll" role="region" aria-label="جدول قیمت بسته‌ها" tabindex="0">
+      <table>
+        <thead><tr><th scope="col">بسته و اپراتور</th><th scope="col">حجم</th><th scope="col">اعتبار</th><th scope="col">قیمت نهایی</th><th scope="col">منبع و شرایط</th></tr></thead>
+        <tbody>
+          {rows.map(item => {
+            const cost = finalPrice(item);
+            const mb = totalMb(item);
+            return (
+              <tr data-operator={item.operator} data-kind={item.kind} data-status={item.status} data-sim={item.simTypes.join(' ')}
+                data-price={cost ?? Infinity} data-volume={mb} data-unit={cost !== null && mb ? cost / mb : Infinity} data-duration={item.durationDays ?? 0}>
+                <th scope="row"><span class="operator-tag" style={`--operator:${operators[item.operator].color}`}>{operators[item.operator].name}</span>
+                  <strong>{item.name}</strong><small>{kindLabel[item.kind]} · {statusLabel[item.status]}</small></th>
+                <td>{mb ? gb(mb) : '—'}{item.fairUse && <small>سقف مصرف منصفانه</small>}</td>
+                <td>{item.durationDays ? `${fa(item.durationDays)} روز` : '—'}</td>
+                <td class="table-price">{cost !== null ? toman(cost) : 'نامشخص'}
+                  {item.taxStatus === 'unknown' && item.priceToman !== null && <small>قیمت ثبت‌شده {toman(item.priceToman)}</small>}
+                  {item.kind === 'metered' && <small>هزینه اشتراک</small>}</td>
+                <td><details><summary>جزئیات</summary>
+                  <p>{item.simTypes.map(sim => simLabel[sim]).join('، ') || 'نوع سیم‌کارت نامشخص'}</p>
+                  {item.quotas.filter(quota => quota.hours).map(quota =>
+                    <p>{gb(quota.mb)} ساعت <bdi>{clockLabel(quota.hours![0])} تا {clockLabel(quota.hours![1])}</bdi></p>)}
+                  {item.conditions.map(condition => <p>{condition}</p>)}
+                  {item.ussd && <p>کد دستوری <bdi dir="ltr">{item.ussd}</bdi></p>}
+                  <p><a href={item.sourceUrl}>منبع رسمی</a> · {persianDate(item.verifiedAt)}</p>
+                  {item.buyUrl && item.status === 'active' && <a href={item.buyUrl}>رفتن به صفحه خرید</a>}
+                </details></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  </package-list>
+) : <p class="notice">در این گروه فعلاً بسته‌ای در فهرست گیگ‌یار ثبت نشده است.</p>}
+<script>
+  class PackageList extends HTMLElement {
+    connectedCallback() {
+      const tbody = this.querySelector('tbody');
+      const query = this.querySelector<HTMLInputElement>('[data-query]');
+      const sort = this.querySelector<HTMLSelectElement>('[data-sort]');
+      const count = this.querySelector('[data-count]');
+      const selects = Array.from(this.querySelectorAll<HTMLSelectElement>('select[data-filter]'));
+      if (!tbody || !query || !sort || !count) return;
+      const rows = Array.from(tbody.rows);
+      const normalize = (value: string) => value.toLowerCase()
+        .replace(/[۰-۹٠-٩]/g, digit => String(digit.charCodeAt(0) & 15))
+        .replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[٬,\u200c]/g, '').trim();
+      const labels = new Intl.NumberFormat('fa-IR');
+      const update = () => {
+        const search = normalize(query.value).split(/\s+/).filter(Boolean);
+        const field = sort.value;
+        const direction = field === 'price' || field === 'unit' ? 1 : -1;
+        rows.sort((a, b) => direction * (Number(a.dataset[field]) - Number(b.dataset[field])));
+        let visible = 0;
+        for (const row of rows) {
+          const value = normalize(row.textContent ?? '');
+          row.hidden = !search.every(word => value.includes(word)) || selects.some(select =>
+            select.value && !(row.dataset[select.dataset.filter!] ?? '').split(' ').includes(select.value));
+          if (!row.hidden) visible++;
+          tbody.append(row);
+        }
+        count.textContent = visible ? `${labels.format(visible)} بسته` : 'بسته‌ای با این فیلترها پیدا نشد.';
+      };
+      query.addEventListener('input', update);
+      for (const select of [...selects, sort]) select.addEventListener('change', update);
+      update();
+    }
+  }
+  customElements.define('package-list', PackageList);
+</script>
