@@ -6,7 +6,7 @@ The production catalog is `data/catalog.json` and follows `data/catalog.schema.j
 | --- | --- |
 | MCI | [Official Notrino purchase listing](https://mci.ir/internet-plans) and [official Hamrahi terms](https://mci.ir/setare1000). The collector reads public listed products, visible volumes, SIM eligibility, purchase menus, and the displayed fair-use cap. The public unlimited listing has conflicting HTML filter metadata, so the visible 80 GB policy is used. The platform applies 10% as the MCI purchase tax based on the operator's published rules. The USSD may open a menu. |
 | Irancell | [Official mobile product page](https://irancell.ir/o/1001/mobile-internet-packages) and its anonymous catalog GET. The collector discovers the product group from the page, validates product structure, and reads the VAT in each item. One initial entry has conflicting title and machine classification and is flagged unverified. Cost-per-use subscriptions are displayed but excluded from the optimizer, and Friday offers with uncertain purchasing conditions require further evidence. |
-| Rightel | [Official packages page](https://package.rightel.ir/packagesList). The purchase site timed out and the main site returned a block page during initial verification. The collector fails closed when the official format cannot be identified. An official verification from a permitted connection is needed to confirm the format and purchasing terms. Use manual reviewed import when the operator makes the offers visible on a permitted network. |
+| Rightel | [Official packages page](https://package.rightel.ir/packagesList). The purchase site timed out and the main site returned a block page during initial verification. The collector retains existing records when the source is inaccessible or the listing lacks verified terms. For packages confirmed on a permitted connection, use the reviewed import below. |
 | Personalized offers | [MCI Hamrahi](https://mci.ir/setare1000) and [Irancell offers](https://irancell.ir/packages). Program guides are listed separately. Actual quantities and amounts depend on the line and can be entered privately in the quiz. |
 
 Market references examined for research included [Trafit](https://trafit.ir/internet), [NetSaver](https://netsaver.teledark.ir/internet/sim) and [Netyab](https://netyab.vercel.app/packages). Production prices were taken from the primary operator sources.
@@ -21,10 +21,28 @@ Prices are integer toman. `excluded` requires a tax rate in basis points, with 1
 python -m scripts.catalog refresh
 python -m scripts.catalog refresh --operator mci --operator irancell
 python -m scripts.catalog validate
-# Use a reviewed JSON array of package records and an official source.
-python -m scripts.catalog import --operator rightel --input /path/to/reviewed-rightel.json
+# Check only Rightel on a permitted connection.
+python -m scripts.catalog refresh --operator rightel
 ```
 
 Refresh checks each operator independently and validates each candidate catalog before replacing its records. A timeout, blocked access, malformed feed or unexpectedly large drop keeps the previous valid list and last successful check timestamp. Deletion requires two healthy complete observations that are at least six hours apart. Manual imports are partial observations, preserve unseen rows and mark input as reviewed. Review provenance before importing. User issue submissions do not become source files automatically.
 
 Inspect the diff and verify representative entries before committing a manual snapshot. For copying the latest published catalog to a local branch, download the last successful workflow's `gigyar-catalog` artifact to a temporary location, run `python -m scripts.catalog restore --input /path/to/catalog.json`, validate, and review the diff before committing under your own identity. This preserves observed history across the artifact expiry window. Rights and attribution are covered in the [data policy](data-policy.md).
+
+
+## ورود دادهٔ تأییدشدهٔ رایتل
+
+در ۱۹ آذر ۱۴۰۵، [فهرست رسمی بسته‌ها](https://package.rightel.ir/packagesList)، [رایتل من](https://my.rightel.ir/) و [سامانهٔ اعتبار بستهٔ رگولاتوری](https://etebar-basteh.cra.gov.ir/) از اتصال بررسی‌شده در مهلت درخواست پاسخ ندادند. [سایت رایتل](https://rightel.ir/) صفحهٔ مسدودسازی برگرداند. فهرست‌های مقایسهٔ بازار برای پیدا کردن نام بسته‌ها سرنخ می‌دهند و تأیید قیمت و شرایط خرید با منبع رسمی انجام می‌شود.
+
+1. روی شبکه‌ای که دسترسی مجاز دارد، مشخصات بسته‌های عمومی را از فهرست رایتل یا رایتل من بررسی کنید. مدرک بررسی می‌تواند صفحهٔ عمومی یا تصویر تاریخ‌دارِ بخش قیمت و مشخصات در رایتل من باشد. شماره و اطلاعات حساب را از هر مدرک قابل اشتراک حذف کنید.
+2. یک آرایهٔ JSON از رکوردهای مطابق [Schema کاتالوگ](../data/catalog.schema.json) تهیه کنید. برای هر بسته، شناسهٔ پایدار با پیشوند `rightel-`، پیوند رسمی `sourceUrl`، زمان واقعی مشاهده در `verifiedAt` به UTC، حجم و ساعت مصرف، اعتبار، نوع سیم‌کارت، قیمت و وضعیت مالیات را ثبت کنید. قیمت ریالی را به تومان تبدیل کنید. برای مدت یا ساعت نامعلوم، ابتدا شرایط رسمی را تکمیل کنید. برای ترافیک داخلی با تخفیف تأییدنشده، مقدار `1000` در `domesticPermille` معادل محاسبه با نرخ کامل است. امکان تکرار یا هم‌پوشانی نامعلوم را با `null` یا `unknown` ثبت کنید. بستهٔ برداشت تعرفه‌ای به حجم مشخص نیاز ندارد. برای بستهٔ نامحدود، سیاست مصرف منصفانه را هم ثبت کنید.
+3. پیش‌نمایش را با همان ورودی اجرا کنید، تغییرات را با شاهد رسمی تطبیق دهید و سپس ورودی را اعمال کنید.
+
+   ```sh
+   python -m scripts.catalog import --operator rightel --input /path/to/reviewed-rightel.json --dry-run
+   python -m scripts.catalog import --operator rightel --input /path/to/reviewed-rightel.json
+   python -m scripts.catalog validate
+   git diff -- data/catalog.json
+   ```
+
+ورود دستی، بسته‌های عمومی تأییدشده یا توقف عرضهٔ یک بستهٔ موجود را می‌پذیرد. تاریخ مشاهده باید واقعی باشد و جایگزینی رکورد با مشاهده‌ای قدیمی‌تر رد می‌شود. نبودن یک بسته در این ورودی باعث حذف آن نمی‌شود. اجرای Collector به تنهایی قیمت و شرایط نامعلوم را به‌عنوان بستهٔ تأییدشده منتشر نمی‌کند.

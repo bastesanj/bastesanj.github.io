@@ -119,6 +119,10 @@ def refresh(catalog, operators, now):
         for op, task in tasks.items():
             try:
                 rows = task.result()
+                if op == "rightel":
+                    rows = [item for item in rows if item.get("status") == "active"]
+                    if not rows:
+                        raise ValueError("Rightel listing has no independently verified offers")
                 previous = [p for p in catalog["packages"] if p["operator"] == op
                             and p["status"] != "removed" and p.get("sourceScope") != "reviewed"]
                 if not rows or len(rows) < len(previous) * 0.8:
@@ -161,13 +165,34 @@ def merge(checked_in, previous):
     }
 
 
+def import_reviewed(catalog, operator, rows, now):
+    if not isinstance(rows, list) or not rows or not all(isinstance(item, dict) for item in rows):
+        raise ValueError("Input must be a nonempty JSON array of package objects")
+    previous = catalog["operators"][operator]
+    if operator == "rightel":
+        reviewed = rightel.review_rows(rows, catalog["packages"], now)
+    else:
+        reviewed = [item | {"sourceScope": "reviewed", "verifiedAt": now} for item in rows]
+    apply_rows(catalog, operator, reviewed, now)
+    if operator == "rightel":
+        observed = max(item["verifiedAt"] for item in reviewed)
+        last_success = max(observed, previous["lastSuccess"] or "")
+        if observed < (previous["lastAttempt"] or ""):
+            catalog["operators"][operator] = previous | {"lastSuccess": last_success}
+        else:
+            catalog["operators"][operator].update(lastAttempt=observed, lastSuccess=last_success)
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("command", choices=["validate", "refresh", "import", "restore"])
     parser.add_argument("--catalog", type=Path, default=CATALOG)
     parser.add_argument("--operator", choices=OPERATORS, action="append")
     parser.add_argument("--input", type=Path)
+    parser.add_argument("--dry-run", action="store_true", help="Preview a reviewed import without writing it")
     args = parser.parse_args()
+    if args.dry_run and args.command != "import":
+        parser.error("--dry-run applies only to import")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     catalog = load(args.catalog) if args.catalog.exists() else empty()
     validate(catalog)
@@ -183,12 +208,14 @@ def main():
         if not args.input or not args.operator or len(args.operator) != 1:
             parser.error("import needs one --operator and an --input JSON array")
         rows = load(args.input)
-        if not isinstance(rows, list) or not rows:
-            parser.error("input must be a nonempty JSON array")
-        reviewed = [item | {"sourceScope": "reviewed", "verifiedAt": now} for item in rows]
-        apply_rows(catalog, args.operator[0], reviewed, now)
+        history_size = len(catalog["history"])
+        import_reviewed(catalog, args.operator[0], rows, now)
     validate(catalog)
-    if args.command != "validate":
+    if args.dry_run:
+        for event in catalog["history"][history_size:]:
+            print(f"{event['type']}: {event['id']}")
+        print(f"Previewed {len(rows)} reviewed records. Catalog file unchanged.")
+    elif args.command != "validate":
         write(args.catalog, catalog)
     print(f"Validated {len(catalog['packages'])} package records")
 

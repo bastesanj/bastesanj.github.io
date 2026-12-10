@@ -1,4 +1,5 @@
 import re
+from datetime import datetime
 
 from bs4 import BeautifulSoup
 
@@ -37,3 +38,45 @@ def collect(now, read=fetch):
         raise ValueError("Rightel public catalog unavailable or format unverified")
     # An observed listing alone is not proof of a complete catalog.
     return result
+
+
+def review_rows(rows, existing, now):
+    """Normalize the observation date without replacing it with the import date."""
+    current = {item["id"]: item for item in existing if item["operator"] == "rightel"}
+    review_time = datetime.fromisoformat(now)
+    reviewed = []
+    for item in rows:
+        if not isinstance(item, dict) or item.get("operator") != "rightel":
+            raise ValueError("Every reviewed record must be a Rightel package")
+        key = item.get("id")
+        if not isinstance(key, str):
+            raise ValueError("Every reviewed Rightel record needs an ID")
+        observed = item.get("verifiedAt")
+        if not isinstance(observed, str) or not observed.endswith("Z"):
+            raise ValueError(f"{key}: supply the official observation time in UTC")
+        try:
+            check_time = datetime.fromisoformat(observed)
+        except ValueError as error:
+            raise ValueError(f"{key}: invalid official observation date") from error
+        if check_time > review_time:
+            raise ValueError(f"{key}: observation is newer than the import time")
+        old = current.get(key)
+        if old and check_time < datetime.fromisoformat(old["verifiedAt"]):
+            raise ValueError(f"{key}: observation is older than the existing record")
+        status = item.get("status")
+        if status == "removed" and old is None:
+            raise ValueError(f"{key}: only an existing package can be removed")
+        if status not in ("active", "removed") or item.get("kind") == "personal":
+            raise ValueError(f"{key}: expected an officially verified public offer or withdrawal")
+        if status == "active":
+            if (item.get("priceToman") is None or item.get("taxStatus") not in ("included", "excluded")
+                    or item.get("durationDays") is None or not item.get("simTypes")
+                    or (item.get("kind") != "metered" and not item.get("quotas"))):
+                raise ValueError(f"{key}: public price, taxes, duration, SIM eligibility and quota must be documented")
+            if item.get("kind") == "unlimited" and not item.get("fairUse"):
+                raise ValueError(f"{key}: an unlimited package needs its documented fair-use policy")
+        reviewed.append(item | {
+            "sourceScope": "reviewed",
+            "verifiedAt": check_time.isoformat(timespec="seconds").replace("+00:00", "Z"),
+        })
+    return reviewed

@@ -12,6 +12,11 @@ on:
         type: choice
         options: [hosted, iran-self-hosted, skip]
         default: hosted
+      operator:
+        description: Public catalog to check
+        type: choice
+        options: [all, mci, irancell, rightel]
+        default: all
 
 permissions:
   contents: read
@@ -48,7 +53,14 @@ jobs:
           fi
       - name: Check public operator sources
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collector != 'skip')
-        run: python -m scripts.catalog refresh
+        env:
+          GIGYAR_OPERATOR: ${{ inputs.operator }}
+        run: |
+          case "$GIGYAR_OPERATOR" in
+            mci|irancell|rightel) python -m scripts.catalog refresh --operator "$GIGYAR_OPERATOR" ;;
+            ""|all) python -m scripts.catalog refresh ;;
+            *) exit 2 ;;
+          esac
       - run: python -m scripts.catalog validate
       - uses: actions/upload-artifact@v6
         with:

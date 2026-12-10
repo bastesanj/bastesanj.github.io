@@ -1,4 +1,9 @@
+import json
+import subprocess
+import sys
+import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 from scripts import catalog
 from scripts.collectors.common import package, quota
@@ -11,6 +16,12 @@ THIRD = "2026-12-10T18:00:00Z"
 def example(id_, when=FIRST, price=100):
     return package("mci", id_, "بسته آزمون", when, durationDays=30,
                    priceToman=price, taxStatus="included", quotas=[quota(1024)],
+                   simTypes=["prepaid"])
+
+
+def rightel_example(when=FIRST):
+    return package("rightel", "fixture", "بسته آزمون", when, durationDays=30,
+                   priceToman=100, taxStatus="included", quotas=[quota(1024)],
                    simTypes=["prepaid"])
 
 
@@ -50,6 +61,56 @@ class CatalogTest(unittest.TestCase):
             catalog.apply_rows(state, "mci", [example("one") | patch_values], FIRST)
             with self.assertRaises(ValueError):
                 catalog.validate(state)
+
+
+    def test_rightel_review_retains_observation_and_newer_source_attempt(self):
+        state = catalog.empty()
+        state["operators"]["rightel"].update(lastAttempt=SECOND, status="unavailable")
+        catalog.import_reviewed(state, "rightel", [rightel_example()], THIRD)
+        catalog.validate(state)
+        self.assertEqual(state["packages"][0]["verifiedAt"], FIRST)
+        self.assertEqual(state["packages"][0]["sourceScope"], "reviewed")
+        self.assertEqual(state["operators"]["rightel"]["lastSuccess"], FIRST)
+        self.assertEqual(state["operators"]["rightel"]["lastAttempt"], SECOND)
+        self.assertEqual(state["operators"]["rightel"]["status"], "unavailable")
+
+    def test_rightel_review_rejects_unverified_incomplete_and_outdated_rows(self):
+        state = catalog.empty()
+        catalog.import_reviewed(state, "rightel", [rightel_example(SECOND)], THIRD)
+        for row in (
+            rightel_example(THIRD) | {"status": "unverified"},
+            rightel_example(THIRD) | {"taxStatus": "unknown"},
+            rightel_example(THIRD) | {"kind": "unlimited"},
+            rightel_example(),
+        ):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                catalog.import_reviewed(state, "rightel", [row], THIRD)
+        self.assertEqual(state["packages"][0]["verifiedAt"], SECOND)
+
+    def test_rightel_refresh_keeps_reviewed_rows_and_filters_unverified_listings(self):
+        state = catalog.empty()
+        catalog.import_reviewed(state, "rightel", [rightel_example()], SECOND)
+        candidate = rightel_example(THIRD) | {"status": "unverified", "id": "rightel-unconfirmed"}
+        with patch.dict(catalog.COLLECT, {"rightel": lambda now: [candidate]}):
+            result = catalog.refresh(state, ["rightel"], THIRD)
+        self.assertEqual([item["id"] for item in result["packages"]], ["rightel-fixture"])
+        self.assertEqual(result["operators"]["rightel"]["lastSuccess"], FIRST)
+        self.assertEqual(result["operators"]["rightel"]["status"], "unavailable")
+
+    def test_rightel_dry_run_does_not_write_catalog(self):
+        with tempfile.TemporaryDirectory() as direc:
+            destination = Path(direc) / "catalog.json"
+            source = Path(direc) / "rightel.json"
+            catalog.write(destination, catalog.empty())
+            original = destination.read_bytes()
+            source.write_text(json.dumps([rightel_example()]), encoding="utf-8")
+            command = [sys.executable, "-m", "scripts.catalog", "import", "--operator",
+                       "rightel", "--catalog", str(destination), "--input", str(source)]
+            preview = subprocess.check_output([*command, "--dry-run"], text=True)
+            self.assertIn("added: rightel-fixture", preview)
+            self.assertEqual(destination.read_bytes(), original)
+            subprocess.run(command, check=True, capture_output=True)
+            self.assertEqual(catalog.load(destination)["packages"][0]["verifiedAt"], FIRST)
 
 
 if __name__ == "__main__":
