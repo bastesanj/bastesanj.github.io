@@ -1,6 +1,7 @@
 ---
 import { ArrowUpLeft } from 'lucide-react';
 import Base from '../../layouts/Base.astro';
+import PageAside from '../../components/PageAside.astro';
 import PageHead from '../../components/PageHead.astro';
 import PackTable from '../../components/PackTable.astro';
 import { Offer } from '../../components/Offers';
@@ -28,7 +29,7 @@ const title = `${hasCodes ? 'قیمت و کد' : 'قیمت'} بسته اینتر
 const description = `${labels[id]} ${fa(stat.active)} بسته فعال${state.lastSuccess ? `، آخرین بررسی ${persianDate(state.lastSuccess)}` : ''}.`;
 const offers = programs.filter(item => item.operator === id);
 ---
-<Base title={title} description={description} breadcrumb={op.name}>
+<Base title={title} description={description} breadcrumb={op.name} aside>
   <PageHead title={name} description={labels[id]} operator={id} />
   <div class="wrap">
     <div class="panel">
@@ -42,6 +43,7 @@ const offers = programs.filter(item => item.operator === id);
       <p class="hint">این پیشنهادها برای هر شماره فرق می‌کنند و قیمت عمومی ندارند. اگر برای خطت وجود داشته باشند، معمولاً از بسته‌های جدول زیر به‌صرفه‌ترند؛ اگر نبودند، از همین جدول بخر.</p>
       <ul class="offer-list">{offers.map(item => <Offer program={item} />)}</ul>
     </section>}
+    <PageAside wrap={false} />
     <div class="home-section">
       <PackTable rows={packages.filter(item => item.operator === id)} filters />
     </div>

@@ -1,10 +1,11 @@
 ---
 import { ArrowUpLeft } from 'lucide-react';
 import Base from '../../layouts/Base.astro';
+import PageAside from '../../components/PageAside.astro';
 import PageHead from '../../components/PageHead.astro';
 import { guides } from '../../lib/guides';
 ---
-<Base title="راهنمای انتخاب بسته اینترنت و پرسش‌های متداول | بسته‌سنج" description="نکات خرید بسته اینترنت روزانه، ماهانه، شبانه، نامحدود و همراهی به زبان ساده." breadcrumb="راهنمای خرید">
+<Base title="راهنمای انتخاب بسته اینترنت و پرسش‌های متداول | بسته‌سنج" description="نکات خرید بسته اینترنت روزانه، ماهانه، شبانه، نامحدود و همراهی به زبان ساده." breadcrumb="راهنمای خرید" aside>
   <PageHead title="راهنمای انتخاب بسته اینترنت" description="قبل از خرید، مدت اعتبار، هزینه نهایی و ساعت مصرف را بررسی کن." />
   <div class="wrap link-grid">
     {Object.entries(guides).map(([id, guide]) => <a href={`/guide/${id}/`}>{guide.title}<ArrowUpLeft size={16} aria-hidden="true" /></a>)}
@@ -18,4 +19,5 @@ import { guides } from '../../lib/guides';
     <details><summary>مصرف داخلی چگونه حساب می‌شود؟</summary><p>اگر سهم سایت‌های منتخب نیم‌بها را مشخص کنی، موتور برای بسته‌هایی که شرایط نیم‌بها برای آن‌ها ثبت شده، حجم کسرشده را مطابق همان شرایط برآورد می‌کند.</p></details>
     <details><summary>می‌توانم تاریخ خریدها را در تقویم داشته باشم؟</summary><p>در نتیجه کوئیز، «یادآوری تقویم» فایل ICS تاریخ‌ها را می‌سازد. فایل را در تقویم دلخواه باز کن.</p></details>
   </div>
+  <PageAside />
 </Base>

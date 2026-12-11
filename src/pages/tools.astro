@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageAside from '../components/PageAside.astro';
 import PageHead from '../components/PageHead.astro';
 import UsageEstimate from '../components/UsageEstimate';
 import Budget from '../components/Budget';
@@ -7,7 +8,7 @@ import { active } from '../lib/data';
 
 const plannable = active.filter(item => item.kind !== 'promo' && item.kind !== 'metered');
 ---
-<Base title="محاسبه مصرف اینترنت موبایل و بودجه بسته | بسته‌سنج" description="تخمین مصرف ویدئو، بازی و شبکه‌های اجتماعی و محاسبه حجم قابل خرید اینترنت موبایل با بودجه دلخواه." breadcrumb="محاسبه‌گرها">
+<Base title="محاسبه مصرف اینترنت موبایل و بودجه بسته | بسته‌سنج" description="تخمین مصرف ویدئو، بازی و شبکه‌های اجتماعی و محاسبه حجم قابل خرید اینترنت موبایل با بودجه دلخواه." breadcrumb="محاسبه‌گرها" aside>
   <PageHead title="محاسبه‌گر اینترنت" description="مصرفت را تخمین بزن یا ببین بودجه‌ات برای چند گیگ اینترنت در یک ماه کافی است." />
   <div class="wrap split">
     <section class="panel tool" id="usage"><h2>مصرف ماهانه من چقدر است؟</h2><UsageEstimate client:load /></section>
@@ -15,4 +16,5 @@ const plannable = active.filter(item => item.kind !== 'promo' && item.kind !== '
       <p>بیشترین حجم اینترنت تمام‌ساعتی که با این بودجه ماهانه روی هر اپراتور می‌شود خرید، با ارزان‌ترین برنامه خرید.</p><Budget packages={plannable} client:load /></section>
   </div>
   <div class="wrap link-grid"><a href="/quiz/?mode=gaming">حالت گیمرها</a><a href="/quiz/?mode=download">حالت دانلود و مصرف سنگین</a><a href="/guide/high-usage/">راهنمای کاربران پرمصرف</a></div>
+  <PageAside />
 </Base>

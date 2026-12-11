@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageAside from '../components/PageAside.astro';
 import PageHead from '../components/PageHead.astro';
 import { history } from '../lib/data';
 import { finalPrice, operators, operatorStyle } from '../lib/catalog';
@@ -17,7 +18,7 @@ const display = trends.slice(0, 8);
 const max = Math.max(1, ...display.map(event => Math.abs(impact(event))));
 const types = { added: 'ثبت اولیه یا بسته جدید', changed: 'تغییر', removed: 'حذف از فهرست', restored: 'بازگشت' };
 ---
-<Base title="تاریخچه قیمت اینترنت همراه در ایران | بسته‌سنج" description="تغییرات مشاهده‌شده قیمت، حجم و اعتبار بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل از شروع ثبت بسته‌سنج." breadcrumb="تاریخچه قیمت">
+<Base title="تاریخچه قیمت اینترنت همراه در ایران | بسته‌سنج" description="تغییرات مشاهده‌شده قیمت، حجم و اعتبار بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل از شروع ثبت بسته‌سنج." breadcrumb="تاریخچه قیمت" aside>
   <PageHead title="تاریخچه قیمت اینترنت" description="تغییرات از نخستین بررسی معتبر بسته‌سنج ثبت می‌شوند. ثبت اولیه یک بسته، قیمت تاریخی پیش از شروع گردآوری محسوب نمی‌شود." />
   <div class="wrap">
     {display.length ? <section class="panel">
@@ -27,6 +28,7 @@ const types = { added: 'ثبت اولیه یا بسته جدید', changed: 'ت�
         <div class="chart-track" aria-hidden="true"><span></span></div>
       </div>)}</div>
     </section> : <p class="notice">هنوز تغییر قیمت بعد از نخستین ثبت ثبت نشده است. نمودار با اولین تغییر تأییدشده نمایش داده می‌شود.</p>}
+    <PageAside wrap={false} />
     {events.length > 0 && <div class="table-scroll" aria-label="رویدادهای دیتاست" tabindex="0">
       <table><thead><tr><th scope="col">تاریخ</th><th scope="col">بسته</th><th scope="col">رویداد</th><th scope="col">قیمت قبلی</th><th scope="col">قیمت جدید</th></tr></thead>
       <tbody>{events.slice(0, 250).map(row => {

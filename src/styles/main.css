@@ -473,3 +473,15 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
   .install-card-action { flex: none; }
   .install-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
+
+/* Side box (PageAside.astro), before long tables or at the end of a page. It takes no space until something
+   loads into it. What loads has dark text in every theme, so the card stays light in dark mode too. */
+.page-aside:has(> :not(:empty)) { margin-block: 22px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); }
+.home-section + .page-aside:has(> :not(:empty)), .link-grid + .page-aside:has(> :not(:empty)) { margin-block-start: 0; }
+[data-theme=dark] .page-aside:has(> :not(:empty)) { border-color: transparent; background: #e6efe8; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .page-aside:has(> :not(:empty)) { border-color: transparent; background: #e6efe8; }
+}
+@media (max-width: 479px) {
+  .page-aside:has(> :not(:empty)) { padding: 12px; }
+}

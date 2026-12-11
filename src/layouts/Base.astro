@@ -7,8 +7,9 @@ import Logo from '../components/Logo.astro';
 import { operators } from '../lib/catalog';
 import { operatorIds } from '../lib/data';
 
-interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean; schema?: Record<string, unknown> }
-const { title, description, breadcrumb, noindex = false, schema } = Astro.props;
+// aside: the page places a PageAside box, so the head loads what fills it.
+interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean; schema?: Record<string, unknown>; aside?: boolean }
+const { title, description, breadcrumb, noindex = false, schema, aside = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const nav = [['/packages/', 'بسته‌ها'], ['/compare/', 'مقایسه'], ['/tools/', 'محاسبه‌گرها'], ['/guide/', 'راهنما']];
@@ -90,6 +91,31 @@ const structured = breadcrumb ? {
         });
       })();
     </script>
+    {/* Yektanet, which fills the PageAside box. It runs on the live site alone, so local runs and the tests never reach Yektanet. */}
+    {aside && (
+      <script is:inline define:vars={{ liveOrigin: Astro.site?.origin }}>
+        if (location.origin === liveOrigin) {
+          !function(e,t,n){
+              e.yektanetAnalyticsObject=n,
+              e[n]=e[n]||function(){e[n].q.push(arguments)},
+              e[n].q=e[n].q||[];
+              var a=t.getElementsByTagName("head")[0],
+                  r=new Date,
+                  c="https://cdn.yektanet.ir/superscript-v2/w50z1YbG/native-49722/yn_pub.js?v="
+                      +r.getFullYear().toString()+"0"+r.getMonth()+"0"+r.getDate()+"0"+r.getHours(),
+                  s=t.createElement("link");
+              s.rel="preload",
+              s.as="script",
+              s.href=c,
+              a.appendChild(s);
+              var l=t.createElement("script");
+              l.async=!0,
+              l.src=c,
+              a.appendChild(l);
+          }(window,document,"yektanet");
+        }
+      </script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">رفتن به محتوا</a>

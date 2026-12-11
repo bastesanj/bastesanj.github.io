@@ -1,12 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import PageAside from '../../components/PageAside.astro';
 import PageHead from '../../components/PageHead.astro';
 import PackTable from '../../components/PackTable.astro';
 import { guides } from '../../lib/guides';
 export const getStaticPaths = () => Object.entries(guides).map(([topic, guide]) => ({ params: { topic }, props: { guide } }));
 const { guide } = Astro.props;
 ---
-<Base title={`${guide.title} | بسته‌سنج`} description={guide.intro} breadcrumb={guide.title}>
+<Base title={`${guide.title} | بسته‌سنج`} description={guide.intro} breadcrumb={guide.title} aside>
   <PageHead title={guide.title} description={guide.intro} />
   <section class="wrap prose">
     {guide.facts.map(([title, description]) => <><h2>{title}</h2><p>{description}</p></>)}
@@ -14,6 +15,7 @@ const { guide } = Astro.props;
     {Astro.params.topic === 'high-usage' && <p><a href="/quiz/?mode=gaming">کوئیز برای گیمرها</a> · <a href="/quiz/?mode=download">کوئیز برای دانلودرها</a></p>}
     {Astro.params.topic === 'per-gig' && <p><a href="/compare/">میانه و میانگین هر اپراتور</a></p>}
   </section>
+  <PageAside />
   <section class="wrap home-section" aria-label="بسته‌های مرتبط">
     <PackTable rows={guide.rows} />
     <div class="hero-actions"><a class="button" href="/quiz/">شروع کوئیز</a><a class="button button-secondary" href="/guide/">همه راهنماها</a></div>

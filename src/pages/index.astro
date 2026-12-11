@@ -1,6 +1,7 @@
 ---
 import { ArrowLeft, ArrowUpLeft, BarChart3, CalendarDays, CircleHelp, Gauge, Layers3, MoonStar, Signal, ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import Base from '../layouts/Base.astro';
+import PageAside from '../components/PageAside.astro';
 import PriceChart from '../components/PriceChart.astro';
 import { Offer } from '../components/Offers';
 import { finalPrice, operators, operatorStyle, totalMb } from '../lib/catalog';
@@ -26,7 +27,7 @@ const changes = history.filter(item => item.type !== 'added').slice(-3).reverse(
 const quick = [['6', '۶ گیگ'], ['10', '۱۰ گیگ'], ['20', '۲۰ گیگ'], ['50', '۵۰ گیگ'], ['80', '۸۰ گیگ']];
 const offers = programs.filter(item => item.kind === 'personal' || item.kind === 'code');
 ---
-<Base title={`ارزان‌ترین بسته اینترنت همراه اول، ایرانسل و رایتل ${dataYear} | بسته‌سنج`} description={`قیمت ${fa(active.length)} بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل را مقایسه کن. بسته‌سنج بر اساس مصرف، ساعت و مدت، ارزان‌ترین برنامه خرید را می‌سازد؛ رایگان و بدون ثبت‌نام.`}>
+<Base title={`ارزان‌ترین بسته اینترنت همراه اول، ایرانسل و رایتل ${dataYear} | بسته‌سنج`} description={`قیمت ${fa(active.length)} بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل را مقایسه کن. بسته‌سنج بر اساس مصرف، ساعت و مدت، ارزان‌ترین برنامه خرید را می‌سازد؛ رایگان و بدون ثبت‌نام.`} aside>
   <div class="hero-band"><section class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow"><Sparkles size={16} aria-hidden="true" /> انتخاب بسته اینترنت موبایل</div>
@@ -67,6 +68,8 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
       ))}
     </div>
   </section>
+
+  <PageAside />
 
   {offers.length > 0 && <section class="wrap home-section home-offers" aria-labelledby="offers-title">
     <div class="section-heading"><div><h2 id="offers-title">قبل از هر خریدی، پیشنهاد اختصاصی خطت را ببین</h2>

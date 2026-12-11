@@ -1,0 +1,7 @@
+---
+// The box Yektanet fills. Its loader is in Base.astro, so a page that places this passes `aside` to Base.
+// It takes no space until something loads into it (see .page-aside in main.css).
+interface Props { wrap?: boolean }
+const { wrap = true } = Astro.props;
+---
+<aside class:list={['page-aside', { wrap }]}><div id="pos-article-display-124725"></div></aside>
