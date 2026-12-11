@@ -7,13 +7,13 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from scripts.collectors import irancell, mci, rightel
+from scripts.collectors import irancell, mci, rightel, shatel
 from scripts.collectors.common import OPERATORS, SOURCES, official_url
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data/catalog.json"
 SCHEMA = ROOT / "data/catalog.schema.json"
-COLLECT = {"mci": mci.collect, "irancell": irancell.collect, "rightel": rightel.collect}
+COLLECT = {"mci": mci.collect, "irancell": irancell.collect, "rightel": rightel.collect, "shatel": shatel.collect}
 
 
 def load(path):
@@ -26,11 +26,20 @@ def write(path, value):
     target.replace(path)
 
 
+def pending(op):
+    return {"sourceUrl": SOURCES[op], "lastAttempt": None, "lastSuccess": None, "status": "pending"}
+
+
 def empty():
-    return {"version": 1, "packages": [], "history": [], "pendingRemovals": {}, "operators": {
-        op: {"sourceUrl": SOURCES[op], "lastAttempt": None, "lastSuccess": None, "status": "pending"}
-        for op in OPERATORS
-    }}
+    return {"version": 1, "packages": [], "history": [], "pendingRemovals": {},
+            "operators": {op: pending(op) for op in OPERATORS}}
+
+
+def upgrade(catalog):
+    """Adds operators introduced after an older snapshot was published."""
+    for op in OPERATORS:
+        catalog["operators"].setdefault(op, pending(op))
+    return catalog
 
 
 def validate(catalog):
@@ -194,14 +203,14 @@ def main():
     if args.dry_run and args.command != "import":
         parser.error("--dry-run applies only to import")
     now = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
-    catalog = load(args.catalog) if args.catalog.exists() else empty()
+    catalog = upgrade(load(args.catalog)) if args.catalog.exists() else empty()
     validate(catalog)
     if args.command == "refresh":
         catalog = refresh(catalog, args.operator or OPERATORS, now)
     elif args.command == "restore":
         if not args.input:
             parser.error("restore needs --input")
-        previous = load(args.input)
+        previous = upgrade(load(args.input))
         validate(previous)
         catalog = merge(catalog, previous)
     elif args.command == "import":

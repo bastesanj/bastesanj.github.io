@@ -6,6 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from scripts import catalog
+from scripts.collectors import shatel
 from scripts.collectors.common import package, quota
 
 FIRST = "2026-12-10T06:00:00Z"
@@ -23,6 +24,22 @@ def rightel_example(when=FIRST):
     return package("rightel", "fixture", "بسته آزمون", when, durationDays=30,
                    priceToman=100, taxStatus="included", quotas=[quota(1024)],
                    simTypes=["prepaid"])
+
+
+def shatel_card(title, includes, price, code, dial="*1*2*1*6*1#"):
+    return f"""<div class="lte-pack-new"><div class="lte2-title">{title}</div>
+<div class="lte2-includes"><span>{includes}</span></div>
+<div class="lte2-price"><a href="https://shop.shatelmobile.ir/Product/{code}">{price} تومان</a></div>
+<div class="lte2-buy"><a href="https://shop.shatelmobile.ir/Product/{code}">خرید</a></div>
+<a href="tel:{dial}"><span>{dial}”</span></a>
+<div class="filter-range-info hidden"><span class="price">{price.translate(str.maketrans("۰۱۲۳۴۵۶۷۸۹", "0123456789")).replace("،", "")}</span>
+<span class="prepaid">prepaid</span></div></div>"""
+
+
+def shatel_page(extra=()):
+    cards = [shatel_card("بسته ۳۰ روزه", f"{n} گیگابایت", f"{n}۰،۰۰۰", f"FD_M_{n}G_NNT", f"*1*2*1*6*{n}#")
+             for n in range(1, 40)]
+    return "<html><body>" + "".join(cards + list(extra)) + "</body></html>"
 
 
 class CatalogTest(unittest.TestCase):
@@ -111,6 +128,41 @@ class CatalogTest(unittest.TestCase):
             self.assertEqual(destination.read_bytes(), original)
             subprocess.run(command, check=True, capture_output=True)
             self.assertEqual(catalog.load(destination)["packages"][0]["verifiedAt"], FIRST)
+
+    def test_older_snapshots_gain_new_operators_before_validation(self):
+        state = catalog.empty()
+        del state["operators"]["shatel"]
+        upgraded = catalog.upgrade(state)
+        self.assertEqual(upgraded["operators"]["shatel"]["status"], "pending")
+        catalog.validate(upgraded)
+
+    def test_shatel_collector_reads_cards_and_skips_unmodelled_offers(self):
+        extra = [
+            shatel_card("بسته ۹۰ روزه", "۶ گیگابایت (ماهانه ۲ گیگابایت) + ۳۰۰ دقیقه مکالمه", "۱۰۴،۱۰۰", "FD_3M_6G_Combo"),
+            shatel_card("بسته ۲ ساعته", "۴ گیگابایت", "۳۲،۱۰۰", "FD_2H_4G"),
+            shatel_card("بسته ۳۰ روزه", "۱۰۰ دقیقه مکالمه شاتل موبایلی", "۴۱،۸۰۰", "FD_M_100ON"),
+            shatel_card("بسته ۳۰ روزه", "۱۰ گیگابایت همراه + ۳۰ گیگابایت ثابت", "۳۰۹،۰۰۰", "FD_M_10G_DSL", "*1*2*1*6*1#"),
+            shatel_card("بسته ۳ِِ۶۵ روزه", "۱۵۰ گیگابایت", "۲،۳۲۴،۰۰۰", "FD_1Y_150G"),
+        ]
+        rows = shatel.collect(FIRST, read=lambda op, url: shatel_page(extra))
+        self.assertEqual(len(rows), 40)
+        combo = next(row for row in rows if row["id"] == "shatel-fd-m-10g-dsl")
+        self.assertEqual((combo["kind"], combo["quotas"][0]["mb"], combo["priceToman"]), ("combo", 10240, 309000))
+        self.assertIn("ثابت", " ".join(combo["conditions"]))
+        # A USSD code printed on two cards is dropped from both.
+        self.assertIsNone(combo["ussd"])
+        self.assertIsNone(next(row for row in rows if row["id"] == "shatel-fd-m-1g-nnt")["ussd"])
+        self.assertEqual(next(row for row in rows if row["id"] == "shatel-fd-m-2g-nnt")["ussd"], "*1*2*1*6*2#")
+        state = catalog.empty()
+        catalog.apply_rows(state, "shatel", rows, FIRST, complete=True)
+        catalog.validate(state)
+
+    def test_shatel_collector_rejects_short_or_inconsistent_pages(self):
+        with self.assertRaises(ValueError):
+            shatel.collect(FIRST, read=lambda op, url: "<html></html>")
+        broken = shatel_page().replace('<span class="price">10000</span>', '<span class="price">99</span>')
+        with self.assertRaises(ValueError):
+            shatel.collect(FIRST, read=lambda op, url: broken)
 
 
 if __name__ == "__main__":

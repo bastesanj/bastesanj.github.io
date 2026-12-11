@@ -6,7 +6,8 @@ The production catalog is `data/catalog.json` and follows `data/catalog.schema.j
 | --- | --- |
 | MCI | [Official Notrino purchase listing](https://mci.ir/internet-plans) and [official Hamrahi terms](https://mci.ir/setare1000). The collector reads public listed products, visible volumes, SIM eligibility, purchase menus, and the displayed fair-use cap. The public unlimited listing has conflicting HTML filter metadata, so the visible 80 GB policy is used. The platform applies 10% as the MCI purchase tax based on the operator's published rules. The USSD may open a menu. |
 | Irancell | [Official mobile product page](https://irancell.ir/o/1001/mobile-internet-packages) and its anonymous catalog GET. The collector discovers the product group from the page, validates product structure, and reads the VAT in each item. One initial entry has conflicting title and machine classification and is flagged unverified. Cost-per-use subscriptions are displayed but excluded from the optimizer, and Friday offers with uncertain purchasing conditions require further evidence. |
-| Rightel | [Official purchase listing](https://package.rightel.ir/select-product) and [MyRightel](https://my.rightel.ir/). The December 10, 2026 reviewed snapshot contains 34 regular, two restricted-hours and two combined offers listed in the purchase portal and cross-checked against the official pre-payment itemization. The eligibility directly checked was a prepaid line. The public collector preserves the reviewed snapshot when its source is inaccessible or terms cannot be verified. |
+| Rightel | [Official purchase listing](https://package.rightel.ir/select-product) and [MyRightel](https://my.rightel.ir/). The reviewed snapshot contains the regular, restricted-hours and رایتا combined offers listed in the purchase portal and cross-checked against the official pre-payment itemization. On December 11, 2026 the official listing confirmed the same internet offers and prices for postpaid lines, and 13 data-SIM and modem packages were added with tax excluded at 10%. رایتا combined offers stay prepaid-only. The public collector preserves the reviewed snapshot when its source is inaccessible or terms cannot be verified. |
+| Shatel Mobile | [Official internet package page](https://shatelmobile.ir/plans-tariffs/internet-packages/). The collector reads each package card: validity, volume, mobile-plus-fixed or voice extras, the displayed price (checked against the card's hidden filter price) and the shop product code used as a stable ID. Prices exclude tax and 10% VAT is added, as the official terms state. Hourly packs, voice-only packs and monthly allotments are skipped, and USSD codes shared by two cards are dropped. The official FAQ says no postpaid line has been announced, so packages are recorded for prepaid lines. |
 | Personalized offers | [MCI Hamrahi](https://mci.ir/setare1000) and [Irancell offers](https://irancell.ir/packages). Program guides are listed separately. Actual quantities and amounts depend on the line and can be entered privately in the quiz. |
 
 Market references examined for research included [Trafit](https://trafit.ir/internet), [NetSaver](https://netsaver.teledark.ir/internet/sim) and [Netyab](https://netyab.vercel.app/packages). Production prices were taken from the primary operator sources.
@@ -19,7 +20,7 @@ Prices are integer toman. `excluded` requires a tax rate in basis points, with 1
 
 ```sh
 python -m scripts.catalog refresh
-python -m scripts.catalog refresh --operator mci --operator irancell
+python -m scripts.catalog refresh --operator mci --operator irancell --operator shatel
 python -m scripts.catalog validate
 # Check only Rightel on a permitted connection.
 python -m scripts.catalog refresh --operator rightel

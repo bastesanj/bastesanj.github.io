@@ -60,7 +60,9 @@ def collect(now, read=fetch):
             fairUse=cap, ussd=code, conditions=conditions + (["ویژه خطوطی که حداکثر ۳۰ روز از فعال‌سازی آن‌ها گذشته باشد."] if special else []),
             rules={"repeatable": None if special else True, "maxPurchases": None,
                    "reservable": False if cap or days < 30 else True,
-                   "overlap": "regular" if cap else "timed",
+                   # Official rules: regular packages run side by side; only one
+                   # night-unlimited package can be active at a time.
+                   "overlap": "regular" if cap else "all",
                    "renewal": "auto" if tag == "monthly" else "manual",
                    "priority": 0 if cap else 10},
         ))

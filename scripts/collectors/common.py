@@ -5,15 +5,16 @@ import truststore
 from urllib.parse import urlparse
 from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener
 
-OPERATORS = ("mci", "irancell", "rightel")
+OPERATORS = ("mci", "irancell", "rightel", "shatel")
 SOURCES = {
     "mci": "https://mci.ir/internet-plans",
     "irancell": "https://irancell.ir/o/1001/mobile-internet-packages",
     "rightel": "https://package.rightel.ir/packagesList",
+    "shatel": "https://shatelmobile.ir/plans-tariffs/internet-packages/",
 }
-DOMAINS = {"mci": "mci.ir", "irancell": "irancell.ir", "rightel": "rightel.ir"}
+DOMAINS = {"mci": "mci.ir", "irancell": "irancell.ir", "rightel": "rightel.ir", "shatel": "shatelmobile.ir"}
 SIMS = ["prepaid", "postpaid"]
-NUMBERS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬ييك", "01234567890123456789.,ییک")
+NUMBERS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬،ييك", "01234567890123456789.,,ییک")
 
 
 def official_url(operator, url):
