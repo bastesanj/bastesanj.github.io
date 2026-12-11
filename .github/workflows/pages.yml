@@ -15,7 +15,7 @@ on:
       operator:
         description: Public catalog to check
         type: choice
-        options: [all, mci, irancell, rightel, shatel]
+        options: [all, mci, irancell, rightel, shatel, aptel]
         default: all
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
           GIGYAR_OPERATOR: ${{ inputs.operator }}
         run: |
           case "$GIGYAR_OPERATOR" in
-            mci|irancell|rightel|shatel) python -m scripts.catalog refresh --operator "$GIGYAR_OPERATOR" ;;
+            mci|irancell|rightel|shatel|aptel) python -m scripts.catalog refresh --operator "$GIGYAR_OPERATOR" ;;
             ""|all) python -m scripts.catalog refresh ;;
             *) exit 2 ;;
           esac

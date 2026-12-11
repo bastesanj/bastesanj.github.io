@@ -1,17 +1,19 @@
-import { useState } from 'react';
-import { ArrowUpLeft, CalendarPlus, Copy, Download, Send } from 'lucide-react';
+import { useState, type CSSProperties, type ReactNode } from 'react';
+import { ArrowUpLeft, CalendarPlus, Copy, Download, Repeat, Send, TrendingDown } from 'lucide-react';
 import { operators, type Package } from '../lib/catalog';
 import { clockLabel, fa, gb, persianDate, toman } from '../lib/format';
 import { describeEvery } from '../lib/planner/index';
 import type { Baseline, Plan, Purchase, Step } from '../lib/planner/types';
 import { dayTime, downloadCalendar, downloadCard, savings, shareUrl, snapshot } from '../lib/share';
+import { Dial } from './Offers';
 
 const quoted = (pkgs: Package[]) => pkgs.map(pkg => `«${pkg.name}»`).join(' و ');
 const round = (value: number) => Math.round(value * 10) / 10;
 
 function Buy({ pkg }: { pkg: Package }) {
+  if (pkg.status === 'personal') return <p className="buy-line">از همان منو یا اپلیکیشنی بخر که پیشنهاد را در آن دیدی.</p>;
   return <p className="buy-line">
-    {pkg.ussd && <span>کد دستوری <bdi dir="ltr">{pkg.ussd}</bdi></span>}
+    {pkg.ussd && <Dial code={pkg.ussd} copyable />}
     {pkg.buyUrl && <a href={pkg.buyUrl} className="text-link" target="_blank" rel="noopener">
       خرید از سایت {operators[pkg.operator].name} <ArrowUpLeft size={14} aria-hidden="true" /></a>}
   </p>;
@@ -27,9 +29,12 @@ function StepItem({ step, start }: { step: Step; start: string }) {
   const when = step.count > 1
     ? `${fa(step.count)} بار، ${describeEvery(step)}`
     : `یک بار، ${persianDate(dayTime(start, step.firstDay))}`;
-  return <li>
-    <strong>{step.role === 'window' && 'کنار آن، '}{action}</strong>
-    <span className="step-meta">{toman(step.price)} هر بار · {when}</span>
+  return <li className={step.role === 'window' ? 'is-window' : undefined}>
+    <div className="step-head">
+      <strong>{step.role === 'window' && 'کنار آن، '}{action}</strong>
+      <span className="step-price">{toman(step.price)}</span>
+    </div>
+    <span className="step-meta"><Repeat size={14} aria-hidden="true" /> {when}</span>
     {step.role === 'window' && <p>این بسته فقط ساعت <bdi>{windowText(step.pkgs[0])}</bdi> مصرف می‌شود؛ دانلودها و به‌روزرسانی‌ها را به همین ساعت ببر.</p>}
     {step.pkgs.map(pkg => <Buy key={pkg.id} pkg={pkg} />)}
   </li>;
@@ -44,7 +49,7 @@ function occasions(plan: Plan, start: string) {
   return [...days.entries()];
 }
 
-export default function PlanView({ plan, baseline, start }: { plan: Plan; baseline: Baseline | null; start: string }) {
+export default function PlanView({ plan, baseline, start, intro }: { plan: Plan; baseline: Baseline | null; start: string; intro?: ReactNode }) {
   const [message, setMessage] = useState('');
   const [manualLink, setManualLink] = useState('');
   const saved = savings(plan, baseline);
@@ -77,21 +82,28 @@ export default function PlanView({ plan, baseline, start }: { plan: Plan; baseli
   }
 
   return <>
-    <dl className="metrics">
-      <div><dt>هزینه کل {fa(plan.days)} روز</dt><dd>{toman(plan.cost)}</dd></div>
-      <div><dt>میانگین هر ماه</dt><dd>{toman(plan.monthly)}</dd></div>
-      <div><dt>دفعات خرید</dt><dd>{fa(plan.occasions)} بار{plan.days > 31 && <small>حدود {fa(round(plan.occasions * 30 / plan.days))} بار در ماه</small>}</dd></div>
-      <div><dt>هر گیگ برای تو</dt><dd>{toman(plan.perGb)}</dd></div>
-    </dl>
-    {saved ? <p className="notice notice-good"><strong>{toman(saved.amount)} ({fa(saved.percent)}٪) کمتر</strong> از
+    <div className="plan-hero" style={{ '--operator': operators[plan.operator].color } as CSSProperties}>
+      <div className="plan-hero-main">
+        <span className="plan-hero-label">هزینه اینترنتت با {operators[plan.operator].name}</span>
+        <strong className="plan-hero-value">{toman(plan.monthly)}<small> در ماه</small></strong>
+        {saved && <span className="saving-pill"><TrendingDown size={15} aria-hidden="true" /> {fa(saved.percent)}٪ ارزان‌تر از خرید معمولی</span>}
+      </div>
+      <dl className="plan-hero-stats">
+        <div><dt>کل {fa(plan.days)} روز</dt><dd>{toman(plan.cost)}</dd></div>
+        <div><dt>دفعات خرید</dt><dd>{fa(plan.occasions)} بار{plan.days > 31 && <small>حدود {fa(round(plan.occasions * 30 / plan.days))} بار در ماه</small>}</dd></div>
+        <div><dt>هر گیگ برای تو</dt><dd>{toman(plan.perGb)}</dd></div>
+      </dl>
+    </div>
+    {saved ? <p className="notice notice-good"><strong>{toman(saved.amount)} کمتر</strong> از
       اینکه {saved.baseline.count > 1 ? `${fa(saved.baseline.count)} بار ` : ''}بسته «{saved.baseline.pkg.name}» بخری
-      ({toman(saved.baseline.cost)}).</p>
-      : baseline && <p className="notice">این برنامه با خرید ساده «{baseline.pkg.name}» تقریباً هم‌قیمت است و راه ارزان‌تری برای مصرفت نبود.</p>}
+      ({toman(saved.baseline.cost)})؛ یعنی {fa(saved.percent)}٪ صرفه‌جویی بدون کم کردن مصرف.</p>
+      : baseline && <p className="notice">این برنامه با خرید ساده «{baseline.pkg.name}» تقریباً هم‌قیمت است؛ برای مصرف تو راه ارزان‌تری نبود، پس با خیال راحت همان را بخر.</p>}
+    {intro}
     <h3>چه بخری و کی</h3>
     <ol className="routine">{plan.steps.map((step, index) => <StepItem key={index} step={step} start={start} />)}</ol>
     {plan.wastedMb >= 512 && <p className="notice">حدود {gb(plan.wastedMb)} از حجم این برنامه پیش از مصرف منقضی می‌شود. هزینه همین هم حساب شده و باز هم این ترکیب به‌صرفه‌تر بود.</p>}
     {plan.leftoverMb >= 512 && <p className="notice">حدود {gb(plan.leftoverMb)} بعد از پایان این {fa(plan.days)} روز هنوز اعتبار دارد و برای روزهای بعد می‌ماند.</p>}
-    {autoRenew && <p className="notice">بسته‌های ماهانه همراه اول تمدید خودکار دارند. اگر بسته بعدی‌ات چیز دیگری است، تمدید خودکار را با کد <bdi dir="ltr">*100*18#</bdi> لغو کن.</p>}
+    {autoRenew && <p className="notice">بسته‌های ماهانه همراه اول تمدید خودکار دارند. اگر بسته بعدی‌ات چیز دیگری است، تمدید خودکار را با کد <Dial code="*100*18#" copyable /> لغو کن.</p>}
     <details className="schedule">
       <summary>تاریخ همه خریدها</summary>
       <ol className="timeline">

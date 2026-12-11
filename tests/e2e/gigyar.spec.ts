@@ -44,6 +44,8 @@ test('catalog filters, comparison and missing source state', async ({ page }) =>
   await page.goto('/operator/rightel/');
   await expect(page.getByRole('heading', { name: 'قیمت بسته اینترنت رایتل' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'صفحه رسمی بسته‌ها' })).toHaveAttribute('href', /rightel\.ir/);
+  await expect(page.getByRole('heading', { name: 'قبل از خرید، پیشنهادهای اختصاصی خطت را ببین' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'استفاده از کد' })).toHaveAttribute('href', /rightel\.ir/);
 });
 
 test('quiz restores state, plans purchases, warns, exports and shares results', async ({ page, context }) => {
@@ -70,6 +72,8 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
   await expect(page.getByRole('heading', { name: 'برنامه خرید تو' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('heading', { name: 'چه بخری و کی' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /^قدم صفر/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'دیدن پیشنهادهای خطم' }).first()).toHaveAttribute('href', /mci\.ir/);
   await expect(page.getByRole('link', { name: /خرید از سایت همراه اول/ }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'این بسته‌ها را برای مصرفت نخر' })).toBeVisible();
   const calendar = page.waitForEvent('download');
@@ -87,7 +91,7 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   expect(errors).toEqual([]);
 });
 
-test('quiz compares every operator, including Shatel', async ({ page }) => {
+test('quiz compares every operator, including Shatel and Aptel', async ({ page }) => {
   await page.goto('/quiz/');
   await page.getByRole('radio', { name: /^فرقی نمی‌کند/ }).check();
   await next(page);
@@ -102,7 +106,7 @@ test('quiz compares every operator, including Shatel', async ({ page }) => {
   await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
   const table = page.getByRole('region', { name: 'مقایسه اپراتورها', exact: true });
   await expect(table).toBeVisible({ timeout: 30_000 });
-  for (const name of ['همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل']) await expect(table.getByText(name)).toBeVisible();
+  for (const name of ['همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل', 'آپتل']) await expect(table.getByText(name)).toBeVisible();
   await table.getByRole('row', { name: /شاتل موبایل/ }).getByRole('button').click();
   await expect(page.getByRole('heading', { name: /برای شاتل موبایل$/ })).toBeVisible();
 });

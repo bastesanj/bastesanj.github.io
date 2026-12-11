@@ -7,13 +7,14 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
 
-from scripts.collectors import irancell, mci, rightel, shatel
+from scripts.collectors import aptel, irancell, mci, rightel, shatel
 from scripts.collectors.common import OPERATORS, SOURCES, official_url
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data/catalog.json"
 SCHEMA = ROOT / "data/catalog.schema.json"
-COLLECT = {"mci": mci.collect, "irancell": irancell.collect, "rightel": rightel.collect, "shatel": shatel.collect}
+COLLECT = {"mci": mci.collect, "irancell": irancell.collect, "rightel": rightel.collect, "shatel": shatel.collect,
+           "aptel": aptel.collect}
 
 
 def load(path):

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from scripts import catalog
-from scripts.collectors import shatel
+from scripts.collectors import aptel, shatel
 from scripts.collectors.common import package, quota
 
 FIRST = "2026-12-10T06:00:00Z"
@@ -40,6 +40,24 @@ def shatel_page(extra=()):
     cards = [shatel_card("بسته ۳۰ روزه", f"{n} گیگابایت", f"{n}۰،۰۰۰", f"FD_M_{n}G_NNT", f"*1*2*1*6*{n}#")
              for n in range(1, 40)]
     return "<html><body>" + "".join(cards + list(extra)) + "</body></html>"
+
+
+def aptel_item(name, volume, days, rial, billing="0", kind=1, code="*99*3*3*1#", **extra):
+    return {"packageName": name, "internetDescription": volume, "packageInitialDeltaDays": str(days),
+            "packagePrice": rial, "packageBillingType": billing, "packageType": kind, "ussd": code,
+            "specialPackageType": 0, "isGift": False, "urlcraCode": "https://etebar-basteh.cra.ir/?OperatorId=89",
+            "voiceCallInDoorDescription": None, "voiceCallOutDoorDescription": None,
+            "smsDescription": None, "smsCount": None} | extra
+
+
+def aptel_api(extra=(), rate="10"):
+    items = [aptel_item(f"{n} گیگ 30 روزه", f"{n} گیگابایت", 30, n * 100000, billing)
+             for n in range(1, 21) for billing in ("0", "1")]
+    responses = {
+        aptel.TAX: {"ok": True, "result": rate},
+        aptel.API: {"ok": True, "result": {"items": items + list(extra)}},
+    }
+    return lambda op, url, **kwargs: json.dumps(responses[url], ensure_ascii=False)
 
 
 class CatalogTest(unittest.TestCase):
@@ -164,6 +182,50 @@ class CatalogTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             shatel.collect(FIRST, read=lambda op, url: broken)
 
+
+    def test_aptel_collector_merges_sim_twins_and_reads_combos(self):
+        extra = [
+            aptel_item("10 گیگ 30 روزه", "10 گیگابایت", 30, 1100000, kind=2, code="*99*3*4*5#",
+                       voiceCallInDoorDescription="200 دقیقه", voiceCallOutDoorDescription="200 دقیقه",
+                       smsDescription="200 عدد", smsCount=200),
+            aptel_item("500 مگ 3 روزه", "500 مگابایت", 3, 110000, code="*99*3*2*3#"),
+            aptel_item("1 گیگ 7 روزه", "1 گیگابایت", 7, 210000, code="*99*3*2*3#"),
+            aptel_item("1 گیگ 7 روزه", "1 گیگابایت", 7, 230000, billing="1", code="*99*3*2*3#"),
+            aptel_item("رومینگ ترکیه", "5 گیگابایت", 7, 5000000, kind=12, specialPackageType=1),
+        ]
+        rows = aptel.collect(FIRST, read=aptel_api(extra))
+        ids = [row["id"] for row in rows]
+        self.assertEqual(len(rows), 24)
+        self.assertNotIn("roaming", " ".join(row["name"] for row in rows))
+        regular = next(row for row in rows if row["id"] == "aptel-30d-20gb")
+        self.assertEqual((regular["priceToman"], regular["simTypes"], regular["taxBasisPoints"]),
+                         (200000, ["prepaid", "postpaid"], 1000))
+        self.assertEqual(regular["ussd"], "*99*3*3*1#")
+        combo = next(row for row in rows if row["id"] == "aptel-30d-10gb-combo")
+        self.assertEqual((combo["kind"], combo["quotas"][0]["mb"], combo["priceToman"]), ("combo", 10240, 110000))
+        self.assertIn("200 دقیقه مکالمه", combo["name"])
+        # A code shared by two durations is replaced by the general purchase menu.
+        self.assertEqual(next(row for row in rows if row["id"] == "aptel-3d-500mb")["ussd"], "*99#")
+        # Twins priced differently become one record per SIM type.
+        self.assertIn("aptel-7d-1gb-prepaid", ids)
+        self.assertEqual(next(row for row in rows if row["id"] == "aptel-7d-1gb-postpaid")["priceToman"], 23000)
+        state = catalog.empty()
+        catalog.apply_rows(state, "aptel", rows, FIRST, complete=True)
+        catalog.validate(state)
+
+    def test_aptel_collector_rejects_missing_tax_or_short_lists(self):
+        with self.assertRaises(ValueError):
+            aptel.collect(FIRST, read=aptel_api(rate=""))
+        short = aptel_api()
+        with self.assertRaises(ValueError):
+            aptel.collect(FIRST, read=lambda op, url, **kwargs: short(op, url) if url == aptel.TAX
+                          else json.dumps({"result": {"items": []}}))
+
+    def test_official_urls_accept_queries_only_when_asked(self):
+        from scripts.collectors.common import official_url
+        self.assertFalse(official_url("aptel", aptel.API))
+        self.assertTrue(official_url("aptel", aptel.API, query=True))
+        self.assertFalse(official_url("aptel", "https://aptel.ir.example.com/api?x=1", query=True))
 
 if __name__ == "__main__":
     unittest.main()

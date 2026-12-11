@@ -2,8 +2,9 @@
 import { ArrowLeft, ArrowUpLeft, BarChart3, CalendarDays, CircleHelp, Gauge, Layers3, MoonStar, Signal, ShieldCheck, Sparkles, Wallet } from 'lucide-react';
 import Base from '../layouts/Base.astro';
 import PriceChart from '../components/PriceChart.astro';
+import { Offer } from '../components/Offers';
 import { finalPrice, operators, totalMb } from '../lib/catalog';
-import { active, byUnitPrice, history, lastUpdated, metadata, operatorIds, regular, statistics } from '../lib/data';
+import { active, byUnitPrice, history, lastUpdated, metadata, operatorIds, programs, regular, statistics } from '../lib/data';
 import { fa, gb, persianDate, toman } from '../lib/format';
 
 const cheapest = [...regular].sort((a, b) => finalPrice(a)! - finalPrice(b)!)[0];
@@ -22,18 +23,23 @@ const steps = [
   { icon: CalendarDays, title: 'برنامه خریدت رو بگیر', text: 'ببین چه بسته‌ای را چه روزی بخری و از کجا فعالش کنی.' },
 ];
 const changes = history.filter(item => item.type !== 'added').slice(-3).reverse();
+const quick = [['6', '۶ گیگ'], ['10', '۱۰ گیگ'], ['20', '۲۰ گیگ'], ['50', '۵۰ گیگ'], ['80', '۸۰ گیگ']];
+const offers = programs.filter(item => item.kind === 'personal' || item.kind === 'code');
 ---
-<Base title="گیگ‌یار | ارزان‌ترین بسته اینترنت همراه اول، ایرانسل، رایتل و شاتل موبایل" description="بسته‌های اینترنت همراه اول، ایرانسل، رایتل و شاتل موبایل را مقایسه کن. گیگ‌یار بر اساس مصرف، ساعت و مدت، برنامه خرید بسته اینترنت می‌سازد.">
+<Base title="گیگ‌یار | ارزان‌ترین بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل و آپتل" description="بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل و آپتل را مقایسه کن. گیگ‌یار بر اساس مصرف، ساعت و مدت، برنامه خرید بسته اینترنت می‌سازد.">
   <section class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow"><Sparkles size={16} aria-hidden="true" /> انتخاب بسته اینترنت موبایل</div>
       <h1>قبل از خرید بسته،<br/><em>هزینه رو حساب کن.</em></h1>
-      <p>به گیگ‌یار بگو چقدر و چه ساعتی اینترنت مصرف می‌کنی. بسته‌ها را در طول دوره کنار هم می‌چینیم تا ببینی برای مصرف خودت چه خریدی به‌صرفه‌تر است.</p>
+      <p>به گیگ‌یار بگو چقدر و چه ساعتی اینترنت مصرف می‌کنی. بسته‌های {fa(operatorIds.length)} اپراتور را در طول دوره کنار هم می‌چینیم تا ببینی دقیقاً چه بخری، کی بخری و کدام بسته‌ها را اصلاً نخری.</p>
       <div class="hero-actions">
         <a href="/quiz/" class="button button-primary">پیدا کردن بسته مناسب <ArrowLeft size={20} aria-hidden="true" /></a>
         <a href="/packages/" class="button button-secondary">قیمت بسته‌ها <ArrowUpLeft size={17} aria-hidden="true" /></a>
       </div>
-      <p class="hero-note"><ShieldCheck size={16} aria-hidden="true" /> حدود ۳۰ ثانیه · رایگان و بدون ثبت‌نام</p>
+      <div class="quick-start"><span>یا مستقیم از مصرفت شروع کن:</span>
+        {quick.map(([value, label]) => <a href={`/quiz/?gb=${value}`}>{label} در ماه</a>)}</div>
+      <p class="hero-note"><ShieldCheck size={16} aria-hidden="true" /> {fa(active.length)} بسته فعال از {fa(operatorIds.length)} اپراتور · حدود ۳۰ ثانیه · رایگان و بدون ثبت‌نام</p>
+      <div class="hero-operators">{operatorIds.map(op => <a class="operator-tag" href={`/operator/${op}/`} style={`--operator:${operators[op].color}`}>{operators[op].name}</a>)}</div>
     </div>
     <aside class="market" aria-labelledby="snapshot-title">
       <div class="market-top"><div class="market-icon"><BarChart3 size={23} aria-hidden="true" /></div><span><i></i> داده‌های عمومی اپراتورها</span></div>
@@ -61,6 +67,12 @@ const changes = history.filter(item => item.type !== 'added').slice(-3).reverse(
       ))}
     </div>
   </section>
+
+  {offers.length > 0 && <section class="wrap home-section home-offers" aria-labelledby="offers-title">
+    <div class="section-heading"><div><h2 id="offers-title">قبل از هر خریدی، پیشنهاد اختصاصی خطت را ببین</h2>
+      <p>این بسته‌ها برای هر شماره فرق می‌کنند و معمولاً از بسته‌های عمومی ارزان‌ترند. اگر نبودند، برنامه گیگ‌یار را بخر.</p></div></div>
+    <ul class="offer-list">{offers.map(item => <Offer program={item} />)}</ul>
+  </section>}
 
   <section class="wrap home-section home-market" aria-labelledby="operators-title">
     <div class="section-heading"><div><h2 id="operators-title">وضعیت پوشش داده‌ها</h2><p>زمان بررسی هر اپراتور مستقل ثبت می‌شود.</p></div><a class="text-link" href="/history/">تاریخچه قیمت‌ها <ArrowLeft size={17} aria-hidden="true" /></a></div>

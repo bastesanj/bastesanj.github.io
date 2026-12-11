@@ -21,7 +21,8 @@
         "mci",
         "irancell",
         "rightel",
-        "shatel"
+        "shatel",
+        "aptel"
       ],
       "additionalProperties": false,
       "properties": {
@@ -220,6 +221,55 @@
               ]
             }
           }
+        },
+        "aptel": {
+          "type": "object",
+          "required": [
+            "sourceUrl",
+            "lastAttempt",
+            "lastSuccess",
+            "status"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "sourceUrl": {
+              "type": "string",
+              "format": "uri",
+              "pattern": "^https://"
+            },
+            "lastAttempt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "lastSuccess": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date-time",
+                  "pattern": "Z$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "status": {
+              "enum": [
+                "ok",
+                "partial",
+                "unavailable",
+                "pending"
+              ]
+            }
+          }
         }
       }
     },
@@ -251,7 +301,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(mci|irancell|rightel|shatel)-[a-z0-9-]{1,80}$"
+            "pattern": "^(mci|irancell|rightel|shatel|aptel)-[a-z0-9-]{1,80}$"
           },
           "name": {
             "type": "string",
@@ -263,7 +313,8 @@
               "mci",
               "irancell",
               "rightel",
-              "shatel"
+              "shatel",
+              "aptel"
             ]
           },
           "kind": {
@@ -571,7 +622,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^(mci|irancell|rightel|shatel)-[a-z0-9-]{1,80}$"
+            "pattern": "^(mci|irancell|rightel|shatel|aptel)-[a-z0-9-]{1,80}$"
           },
           "name": {
             "type": "string",
@@ -583,7 +634,8 @@
               "mci",
               "irancell",
               "rightel",
-              "shatel"
+              "shatel",
+              "aptel"
             ]
           },
           "at": {
@@ -751,7 +803,7 @@
         "pattern": "Z$"
       },
       "propertyNames": {
-        "pattern": "^(mci|irancell|rightel|shatel)-[a-z0-9-]{1,80}$"
+        "pattern": "^(mci|irancell|rightel|shatel|aptel)-[a-z0-9-]{1,80}$"
       }
     }
   }

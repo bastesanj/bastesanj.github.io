@@ -2,6 +2,1695 @@
   "version": 1,
   "packages": [
     {
+      "id": "aptel-15d-10gb",
+      "name": "15 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 86000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-15d-1gb",
+      "name": "15 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 22000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-15d-2gb",
+      "name": "15 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 29000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-15d-2gb-combo",
+      "name": "15 روزه 2 گیگابایت + 70 دقیقه مکالمه آپتلی و غیرآپتلی + 70 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 39000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 70 دقیقه مکالمه آپتلی و غیرآپتلی و 70 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-15d-5gb-combo",
+      "name": "15 روزه 5 گیگابایت + 150 دقیقه مکالمه آپتلی و غیرآپتلی + 150 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 62000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 150 دقیقه مکالمه آپتلی و غیرآپتلی و 150 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-15d-7gb",
+      "name": "15 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 15,
+      "priceToman": 64000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 7168,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-180d-10gb",
+      "name": "180 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 125000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-180d-20gb",
+      "name": "180 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 230000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-180d-50gb",
+      "name": "180 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 535000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-180d-75gb",
+      "name": "180 روزه 75 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 850000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 76800,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-100mb",
+      "name": "1 روزه 100 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 4800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 100,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-1gb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 14000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-200mb",
+      "name": "1 روزه 200 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 7000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-200mb-combo",
+      "name": "1 روزه 200 مگابایت + 20 دقیقه مکالمه آپتلی و غیرآپتلی + 20 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 9800,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 20 دقیقه مکالمه آپتلی و غیرآپتلی و 20 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-500mb",
+      "name": "1 روزه 500 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 12000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-1d-500mb-combo",
+      "name": "1 روزه 500 مگابایت + 30 دقیقه مکالمه آپتلی و غیرآپتلی + 30 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 15000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 30 دقیقه مکالمه آپتلی و غیرآپتلی و 30 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-10gb",
+      "name": "30 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 95000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-10gb-combo",
+      "name": "30 روزه 10 گیگابایت + 200 دقیقه مکالمه آپتلی و غیرآپتلی + 200 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 110000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 200 دقیقه مکالمه آپتلی و غیرآپتلی و 200 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*5#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-20gb",
+      "name": "30 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 180000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-2gb",
+      "name": "30 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 33000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-5gb",
+      "name": "30 روزه 5 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 56000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-5gb-combo",
+      "name": "30 روزه 5 گیگابایت + 150 دقیقه مکالمه آپتلی و غیرآپتلی + 150 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 76000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 150 دقیقه مکالمه آپتلی و غیرآپتلی و 150 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*5#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-30d-7gb",
+      "name": "30 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 72000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 7168,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*1#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-365d-100gb",
+      "name": "365 روزه 100 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 850000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 102400,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-365d-20gb",
+      "name": "365 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 335000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-365d-50gb",
+      "name": "365 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 545000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*4#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-1gb",
+      "name": "3 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 18000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-1gb-combo",
+      "name": "3 روزه 1 گیگابایت + 50 دقیقه مکالمه آپتلی و غیرآپتلی + 50 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 23000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 50 دقیقه مکالمه آپتلی و غیرآپتلی و 50 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-200mb",
+      "name": "3 روزه 200 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 9000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-2gb",
+      "name": "3 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 21000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-500mb",
+      "name": "3 روزه 500 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 11000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*2*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-3d-500mb-combo",
+      "name": "3 روزه 500 مگابایت + 30 دقیقه مکالمه آپتلی و غیرآپتلی + 30 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 3,
+      "priceToman": 16500,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 30 دقیقه مکالمه آپتلی و غیرآپتلی و 30 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-1gb",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 21000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-1gb-combo",
+      "name": "7 روزه 1 گیگابایت + 50 دقیقه مکالمه آپتلی و غیرآپتلی + 50 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 28000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 50 دقیقه مکالمه آپتلی و غیرآپتلی و 50 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-2gb",
+      "name": "7 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 27000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-2gb-combo",
+      "name": "7 روزه 2 گیگابایت + 70 دقیقه مکالمه آپتلی و غیرآپتلی + 70 پیامک",
+      "operator": "aptel",
+      "kind": "combo",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 35000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 2048,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "شامل 70 دقیقه مکالمه آپتلی و غیرآپتلی و 70 پیامک هم هست.",
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*4*3#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-500mb",
+      "name": "7 روزه 500 مگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 14500,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 500,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-7d-5gb",
+      "name": "7 روزه 5 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 48000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 5120,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-90d-10gb",
+      "name": "90 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 105000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-90d-20gb",
+      "name": "90 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 210000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-90d-50gb",
+      "name": "90 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 490000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
+      "id": "aptel-90d-7gb",
+      "name": "90 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 90000,
+      "taxStatus": "excluded",
+      "taxBasisPoints": 1000,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 7168,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت سایت آپتل بدون مالیات ارزش افزوده است و هنگام خرید ۱۰٪ به آن اضافه می‌شود.",
+        "کد دستوری فهرست بسته‌ها را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "buyUrl": "https://www.aptel.ir/packages",
+      "ussd": "*99*3*3*2#",
+      "verifiedAt": "2026-12-11T00:53:04Z"
+    },
+    {
       "id": "irancell-5e4d28caaaad7323c7877109",
       "name": "۱ گیگابایت",
       "operator": "irancell",
@@ -11016,6 +12705,678 @@
         "status": "active",
         "quotaMb": 737280
       }
+    },
+    {
+      "id": "aptel-15d-10gb",
+      "name": "15 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 86000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "aptel-15d-1gb",
+      "name": "15 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 22000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-15d-2gb",
+      "name": "15 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 29000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-15d-2gb-combo",
+      "name": "15 روزه 2 گیگابایت + 70 دقیقه مکالمه آپتلی و غیرآپتلی + 70 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 39000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-15d-5gb-combo",
+      "name": "15 روزه 5 گیگابایت + 150 دقیقه مکالمه آپتلی و غیرآپتلی + 150 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 62000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "aptel-15d-7gb",
+      "name": "15 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 64000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 15,
+        "status": "active",
+        "quotaMb": 7168
+      }
+    },
+    {
+      "id": "aptel-180d-10gb",
+      "name": "180 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 125000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "aptel-180d-20gb",
+      "name": "180 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 230000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "aptel-180d-50gb",
+      "name": "180 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 535000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "aptel-180d-75gb",
+      "name": "180 روزه 75 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 850000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 76800
+      }
+    },
+    {
+      "id": "aptel-1d-100mb",
+      "name": "1 روزه 100 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 4800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 100
+      }
+    },
+    {
+      "id": "aptel-1d-1gb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 14000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-1d-200mb",
+      "name": "1 روزه 200 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 7000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 200
+      }
+    },
+    {
+      "id": "aptel-1d-200mb-combo",
+      "name": "1 روزه 200 مگابایت + 20 دقیقه مکالمه آپتلی و غیرآپتلی + 20 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 9800,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 200
+      }
+    },
+    {
+      "id": "aptel-1d-500mb",
+      "name": "1 روزه 500 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 12000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "aptel-1d-500mb-combo",
+      "name": "1 روزه 500 مگابایت + 30 دقیقه مکالمه آپتلی و غیرآپتلی + 30 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 15000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "aptel-30d-10gb",
+      "name": "30 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 95000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "aptel-30d-10gb-combo",
+      "name": "30 روزه 10 گیگابایت + 200 دقیقه مکالمه آپتلی و غیرآپتلی + 200 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 110000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "aptel-30d-20gb",
+      "name": "30 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 180000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "aptel-30d-2gb",
+      "name": "30 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 33000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-30d-5gb",
+      "name": "30 روزه 5 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 56000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "aptel-30d-5gb-combo",
+      "name": "30 روزه 5 گیگابایت + 150 دقیقه مکالمه آپتلی و غیرآپتلی + 150 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 76000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "aptel-30d-7gb",
+      "name": "30 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 72000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 7168
+      }
+    },
+    {
+      "id": "aptel-365d-100gb",
+      "name": "365 روزه 100 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 850000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 102400
+      }
+    },
+    {
+      "id": "aptel-365d-20gb",
+      "name": "365 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 335000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "aptel-365d-50gb",
+      "name": "365 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 545000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "aptel-3d-1gb",
+      "name": "3 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 18000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-3d-1gb-combo",
+      "name": "3 روزه 1 گیگابایت + 50 دقیقه مکالمه آپتلی و غیرآپتلی + 50 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 23000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-3d-200mb",
+      "name": "3 روزه 200 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 9000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 200
+      }
+    },
+    {
+      "id": "aptel-3d-2gb",
+      "name": "3 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 21000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-3d-500mb",
+      "name": "3 روزه 500 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 11000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "aptel-3d-500mb-combo",
+      "name": "3 روزه 500 مگابایت + 30 دقیقه مکالمه آپتلی و غیرآپتلی + 30 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 16500,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 3,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "aptel-7d-1gb",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 21000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-7d-1gb-combo",
+      "name": "7 روزه 1 گیگابایت + 50 دقیقه مکالمه آپتلی و غیرآپتلی + 50 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 28000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "aptel-7d-2gb",
+      "name": "7 روزه 2 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 27000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-7d-2gb-combo",
+      "name": "7 روزه 2 گیگابایت + 70 دقیقه مکالمه آپتلی و غیرآپتلی + 70 پیامک",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 35000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 2048
+      }
+    },
+    {
+      "id": "aptel-7d-500mb",
+      "name": "7 روزه 500 مگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 14500,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 500
+      }
+    },
+    {
+      "id": "aptel-7d-5gb",
+      "name": "7 روزه 5 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 48000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 5120
+      }
+    },
+    {
+      "id": "aptel-90d-10gb",
+      "name": "90 روزه 10 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 105000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "aptel-90d-20gb",
+      "name": "90 روزه 20 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 210000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "aptel-90d-50gb",
+      "name": "90 روزه 50 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 490000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "aptel-90d-7gb",
+      "name": "90 روزه 7 گیگابایت",
+      "operator": "aptel",
+      "type": "added",
+      "at": "2026-12-11T00:53:04Z",
+      "before": null,
+      "after": {
+        "priceToman": 90000,
+        "taxStatus": "excluded",
+        "taxBasisPoints": 1000,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 7168
+      }
     }
   ],
   "operators": {
@@ -11041,6 +13402,12 @@
       "sourceUrl": "https://shatelmobile.ir/plans-tariffs/internet-packages/",
       "lastAttempt": "2026-12-11T00:03:21Z",
       "lastSuccess": "2026-12-11T00:03:21Z",
+      "status": "ok"
+    },
+    "aptel": {
+      "sourceUrl": "https://www.aptel.ir/packages",
+      "lastAttempt": "2026-12-11T00:53:04Z",
+      "lastSuccess": "2026-12-11T00:53:04Z",
       "status": "ok"
     }
   },

@@ -5,34 +5,38 @@ import truststore
 from urllib.parse import urlparse
 from urllib.request import HTTPSHandler, HTTPRedirectHandler, Request, build_opener
 
-OPERATORS = ("mci", "irancell", "rightel", "shatel")
+OPERATORS = ("mci", "irancell", "rightel", "shatel", "aptel")
 SOURCES = {
     "mci": "https://mci.ir/internet-plans",
     "irancell": "https://irancell.ir/o/1001/mobile-internet-packages",
     "rightel": "https://package.rightel.ir/packagesList",
     "shatel": "https://shatelmobile.ir/plans-tariffs/internet-packages/",
+    "aptel": "https://www.aptel.ir/packages",
 }
-DOMAINS = {"mci": "mci.ir", "irancell": "irancell.ir", "rightel": "rightel.ir", "shatel": "shatelmobile.ir"}
+DOMAINS = {"mci": "mci.ir", "irancell": "irancell.ir", "rightel": "rightel.ir", "shatel": "shatelmobile.ir",
+           "aptel": "aptel.ir"}
 SIMS = ["prepaid", "postpaid"]
 NUMBERS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩٫٬،ييك", "01234567890123456789.,,ییک")
 
 
-def official_url(operator, url):
+def official_url(operator, url, query=False):
+    """True for an https URL on the operator's own domain. Query strings are
+    only accepted where a collector asks for them (an operator API)."""
     parsed = urlparse(url)
     domain = DOMAINS[operator]
     return (parsed.scheme == "https" and not parsed.username and not parsed.password
-            and not parsed.query and not parsed.fragment
+            and (query or not parsed.query) and not parsed.fragment
             and (parsed.hostname == domain or (parsed.hostname or "").endswith("." + domain)))
 
 
-def fetch(operator, url, **headers):
+def fetch(operator, url, query=False, **headers):
     class OfficialRedirect(HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, response_headers, newurl):
-            if not official_url(operator, newurl):
+            if not official_url(operator, newurl, query):
                 raise ValueError("Unexpected source redirect")
             return super().redirect_request(req, fp, code, msg, response_headers, newurl)
 
-    if not official_url(operator, url):
+    if not official_url(operator, url, query):
         raise ValueError("Unexpected source URL")
     request = Request(url, headers={
         "User-Agent": "GigYar/1.0 (+https://gigyar.github.io/about/)",

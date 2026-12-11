@@ -3,9 +3,16 @@ export const operators = {
   irancell: { name: 'ایرانسل', color: '#a36100', short: 'ایرانسل', source: 'https://irancell.ir/o/1001/mobile-internet-packages' },
   rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/auth' },
   shatel: { name: 'شاتل موبایل', color: '#4553b8', short: 'شاتل', source: 'https://shatelmobile.ir/plans-tariffs/internet-packages/' },
+  aptel: { name: 'آپتل', color: '#b51d18', short: 'آپتل', source: 'https://www.aptel.ir/packages' },
 } as const;
 
 export type Operator = keyof typeof operators;
+/** A line-specific offer programme: where to check what an operator offers your own number. */
+export type Program = {
+  operator: Operator; name: string; kind: 'personal' | 'timed' | 'code' | 'gift' | 'modem';
+  sourceUrl: string; ussd: string | null; checkUrl: string | null; app: string | null;
+  sims: Sim[]; window: 'night' | 'morning' | null; pitch: string; how: string; details: string;
+};
 export type Sim = 'prepaid' | 'postpaid' | 'data';
 export type Status = 'active' | 'removed' | 'personal' | 'stale' | 'unverified';
 export type Kind = 'regular' | 'timed' | 'combo' | 'unlimited' | 'personal' | 'promo' | 'metered';

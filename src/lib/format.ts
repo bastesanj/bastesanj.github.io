@@ -22,3 +22,5 @@ export function clockLabel(minutes: number) {
   const pad = (value: number) => String(value).padStart(2, '0').replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[Number(d)]);
   return `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`;
 }
+/** A tel: link that dials a USSD code; `#` must be escaped in the URI. */
+export const dialHref = (code: string) => `tel:${code.replace(/#/g, '%23')}`;
