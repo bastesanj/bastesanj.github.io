@@ -1,10 +1,19 @@
 import { fa, gb, isoDay, toman } from './format';
-import type { Plan } from './optimizer/types';
+import type { Baseline, Plan } from './planner/types';
 
 export type Share = { v: 1; cost: number; mb: number; days: number; count: number; saved: number | null; base: number | null };
-export function snapshot(plan: Plan, days: number): Share {
-  return { v: 1, cost: plan.costToman, mb: plan.requiredMb, days, count: plan.purchases.length,
-    saved: plan.savings?.amount ?? null, base: plan.savings?.baseline ?? null };
+
+/** Savings against the obvious monthly package, when the plan is cheaper. */
+export function savings(plan: Plan, baseline: Baseline | null) {
+  if (!baseline || baseline.cost <= plan.cost) return null;
+  const amount = baseline.cost - plan.cost;
+  return { amount, percent: Math.round(amount * 100 / baseline.cost), baseline };
+}
+
+export function snapshot(plan: Plan, baseline: Baseline | null): Share {
+  const saved = savings(plan, baseline);
+  return { v: 1, cost: plan.cost, mb: Math.round(plan.demandMb), days: plan.days, count: plan.occasions,
+    saved: saved?.amount ?? null, base: saved ? saved.baseline.cost : null };
 }
 
 export function shareUrl(value: Share): string {
@@ -26,6 +35,10 @@ export function readShare(hash: string): Share | null {
     return null;
   }
 }
+
+/** Day offsets in a plan are counted from 08:00 Tehran time on the start date. */
+export const startTime = (start: string) => Date.parse(`${start}T08:00:00+03:30`);
+export const dayTime = (start: string, offset: number) => startTime(start) + Math.floor(offset + 1e-9) * 86_400_000;
 
 function download(blob: Blob, filename: string) {
   const href = URL.createObjectURL(blob);
@@ -57,16 +70,24 @@ function foldIcs(line: string) {
   return [...fragments, fragment].join('\r\n');
 }
 
-export function calendarText(plan: Plan, generated = Date.now()) {
-  const events = plan.purchases.flatMap((purchase, index) => {
-    const date = isoDay(purchase.activatesAt).replace(/-/g, '');
+/** One calendar reminder per purchase occasion. */
+export function calendarText(plan: Plan, start: string, generated = Date.now()) {
+  const occasions = new Map<number, Plan['purchases']>();
+  for (const purchase of plan.purchases) {
+    const at = dayTime(start, purchase.start);
+    occasions.set(at, [...occasions.get(at) ?? [], purchase]);
+  }
+  const events = [...occasions.entries()].flatMap(([at, purchases], index) => {
+    const names = purchases.flatMap(item => item.pkgs.map(pkg => pkg.name)).join(' + ');
+    const links = purchases.flatMap(item => item.pkgs.map(pkg => pkg.buyUrl ?? pkg.sourceUrl));
+    const price = purchases.reduce((sum, item) => sum + item.price, 0);
     return [
       'BEGIN:VEVENT',
-      `UID:${purchase.package.id}-${purchase.activatesAt}-${index}@gigyar.github.io`,
+      `UID:${plan.operator}-${at}-${index}@gigyar.github.io`,
       `DTSTAMP:${isoIcs(generated)}`,
-      `DTSTART;VALUE=DATE:${date}`,
-      `SUMMARY:${escapeIcs('خرید بسته اینترنت ' + purchase.package.name)}`,
-      `DESCRIPTION:${escapeIcs(toman(purchase.priceToman) + '\n' + (purchase.package.buyUrl ?? purchase.package.sourceUrl))}`,
+      `DTSTART;VALUE=DATE:${isoDay(at).replace(/-/g, '')}`,
+      `SUMMARY:${escapeIcs('خرید بسته اینترنت: ' + names)}`,
+      `DESCRIPTION:${escapeIcs([toman(price), ...new Set(links)].join('\n'))}`,
       'BEGIN:VALARM', 'TRIGGER:-PT15H', 'ACTION:DISPLAY', 'DESCRIPTION:یادآوری خرید بسته اینترنت', 'END:VALARM',
       'END:VEVENT',
     ];
@@ -75,11 +96,11 @@ export function calendarText(plan: Plan, generated = Date.now()) {
     'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(foldIcs).join('\r\n') + '\r\n';
 }
 
-export function downloadCalendar(plan: Plan) {
-  download(new Blob([calendarText(plan)], { type: 'text/calendar;charset=utf-8' }), 'gigyar-plan.ics');
+export function downloadCalendar(plan: Plan, start: string) {
+  download(new Blob([calendarText(plan, start)], { type: 'text/calendar;charset=utf-8' }), 'gigyar-plan.ics');
 }
 
-export async function downloadCard(plan: Plan, days: number) {
+export async function downloadCard(plan: Plan, baseline: Baseline | null) {
   await document.fonts.load('800 52px "Vazirmatn Variable"');
   const canvas = document.createElement('canvas');
   canvas.width = 1080;
@@ -96,16 +117,16 @@ export async function downloadCard(plan: Plan, days: number) {
   ctx.font = '800 52px "Vazirmatn Variable", sans-serif';
   ctx.fillStyle = '#ddf9e8';
   ctx.fillText('گیگ‌یار', 949, 190);
-  const saved = plan.savings && plan.savings.amount > 0;
+  const saved = savings(plan, baseline);
   ctx.fillStyle = '#a5dcc0';
   ctx.font = '500 31px "Vazirmatn Variable", sans-serif';
   ctx.fillText(saved ? 'صرفه‌جویی برآوردی در خرید بسته اینترنت' : 'هزینه برآوردی برنامه خرید اینترنت', 949, 280);
   ctx.fillStyle = '#ffffff';
   ctx.font = '800 62px "Vazirmatn Variable", sans-serif';
-  ctx.fillText(toman(saved ? plan.savings!.amount : plan.costToman), 949, 370);
+  ctx.fillText(toman(saved ? saved.amount : plan.cost), 949, 370);
   ctx.font = '500 32px "Vazirmatn Variable", sans-serif';
-  ctx.fillText(`${gb(plan.requiredMb)} در ${fa(days)} روز · ${fa(plan.purchases.length)} خرید`, 949, 480);
-  if (saved) ctx.fillText(`${fa(plan.savings!.percent)}٪ در مقایسه با برنامه عادی هم‌ارز`, 949, 540);
+  ctx.fillText(`${gb(plan.demandMb)} در ${fa(plan.days)} روز · ${fa(plan.occasions)} بار خرید`, 949, 480);
+  if (saved) ctx.fillText(`${fa(saved.percent)}٪ کمتر از خرید بسته ماهانه معمول`, 949, 540);
   ctx.textAlign = 'left';
   ctx.direction = 'ltr';
   ctx.fillStyle = '#b7e4ce';

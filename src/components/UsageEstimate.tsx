@@ -35,7 +35,7 @@ export default function UsageEstimate({ useValue }: { useValue?: (gb: number) =>
     </div>
     {dailyMinutes > 1440 && <p className="notice">مجموع استفادهٔ روزانه بیشتر از ۲۴ ساعت است.</p>}
     <p aria-live="polite"><strong>{fa(total)} گیگابایت در ۳۰ روز</strong></p>
-    {total > 0 && total <= 10000 && dailyMinutes <= 1440 &&
+    {total >= 0.1 && total <= 2000 && dailyMinutes <= 1440 &&
       (useValue ? <button type="button" className="button button-small" onClick={() => useValue(total)}>استفاده از این مقدار</button>
         : <a className="button button-small" href={`/quiz/?gb=${total}`}>ادامه با این مصرف</a>)}
   </>;

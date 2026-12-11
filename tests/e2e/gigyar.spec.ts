@@ -46,7 +46,7 @@ test('catalog filters, comparison and missing source state', async ({ page }) =>
   await expect(page.getByRole('link', { name: 'صفحه رسمی بسته‌ها' })).toHaveAttribute('href', /rightel\.ir/);
 });
 
-test('quiz restores state, runs optimizer, exports and shares results', async ({ page, context }) => {
+test('quiz restores state, plans purchases, warns, exports and shares results', async ({ page, context }) => {
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -54,22 +54,24 @@ test('quiz restores state, runs optimizer, exports and shares results', async ({
   await page.getByRole('radio', { name: 'همراه اول', exact: true }).check();
   await next(page);
   await page.reload();
-  await expect(page.getByRole('heading', { name: 'سیم‌کارتت دائمیه یا اعتباری؟' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'سیم‌کارتت از چه نوعی است؟' })).toBeVisible();
   await page.getByRole('button', { name: 'قبلی' }).click();
   await expect(page.getByRole('radio', { name: 'همراه اول', exact: true })).toBeChecked();
   await next(page);
   await page.getByRole('radio', { name: 'اعتباری', exact: true }).check();
   await next(page);
-  await page.getByRole('radio', { name: '۵ تا ۱۵ گیگ' }).check();
+  await page.getByRole('radio', { name: /^حدود ۲۰ گیگ/ }).check();
   await next(page);
-  await page.getByRole('radio', { name: 'ماهانه', exact: true }).check();
+  await page.getByRole('radio', { name: 'یک ماه', exact: true }).check();
   await next(page);
-  await page.getByRole('radio', { name: 'تمام ساعات شبانه‌روز' }).check();
+  await page.getByRole('radio', { name: /^تقریباً هیچ/ }).check();
   await next(page);
-  await page.getByRole('radio', { name: 'کمترین هزینه ممکن' }).check();
-  await page.getByRole('button', { name: 'دیدن برنامه‌های خرید' }).click();
-  await expect(page.getByRole('heading', { name: 'زمان‌بندی خرید و تمدید' })).toBeVisible({ timeout: 30_000 });
-  await expect(page.getByRole('link', { name: 'خرید از همراه اول' }).first()).toBeVisible();
+  await expect(page.getByRole('radio', { name: /^پیشنهاد متعادل گیگ‌یار/ })).toBeChecked();
+  await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
+  await expect(page.getByRole('heading', { name: 'برنامه خرید تو' })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole('heading', { name: 'چه بخری و کی' })).toBeVisible();
+  await expect(page.getByRole('link', { name: /خرید از سایت همراه اول/ }).first()).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'این بسته‌ها را برای مصرفت نخر' })).toBeVisible();
   const calendar = page.waitForEvent('download');
   await page.getByRole('button', { name: 'یادآوری تقویم' }).click();
   expect((await calendar).suggestedFilename()).toBe('gigyar-plan.ics');
@@ -81,8 +83,28 @@ test('quiz restores state, runs optimizer, exports and shares results', async ({
   const url = await page.evaluate(() => navigator.clipboard.readText());
   expect(url).toContain('/quiz/#result=');
   await page.goto(url);
-  await expect(page.getByRole('heading', { name: 'خلاصه برنامه خرید به اشتراک گذاشته‌شده' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'برنامه خریدی که برایت فرستاده‌اند' })).toBeVisible();
   expect(errors).toEqual([]);
+});
+
+test('quiz compares every operator, including Shatel', async ({ page }) => {
+  await page.goto('/quiz/');
+  await page.getByRole('radio', { name: /^فرقی نمی‌کند/ }).check();
+  await next(page);
+  await page.getByRole('radio', { name: 'اعتباری', exact: true }).check();
+  await next(page);
+  await page.getByRole('radio', { name: /^حدود ۱۰ گیگ/ }).check();
+  await next(page);
+  await page.getByRole('radio', { name: 'سه ماه', exact: true }).check();
+  await next(page);
+  await page.getByRole('radio', { name: /^یک‌چهارم/ }).check();
+  await next(page);
+  await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
+  const table = page.getByRole('region', { name: 'مقایسه اپراتورها', exact: true });
+  await expect(table).toBeVisible({ timeout: 30_000 });
+  for (const name of ['همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل']) await expect(table.getByText(name)).toBeVisible();
+  await table.getByRole('row', { name: /شاتل موبایل/ }).getByRole('button').click();
+  await expect(page.getByRole('heading', { name: /برای شاتل موبایل$/ })).toBeVisible();
 });
 
 test('usage estimate passes a volume and budget finds a real plan', async ({ page }) => {
@@ -90,7 +112,7 @@ test('usage estimate passes a volume and budget finds a real plan', async ({ pag
   await page.getByLabel(/تماشای ویدئو/).fill('60');
   await expect(page.getByText('۳۳ گیگابایت در ۳۰ روز')).toBeVisible();
   await expect(page.getByRole('link', { name: 'ادامه با این مصرف' })).toHaveAttribute('href', '/quiz/?gb=33');
-  await page.getByLabel('بودجه به تومان').fill('۲۵۰۰۰۰');
-  await page.getByRole('button', { name: 'محاسبه قدرت خرید' }).click();
-  await expect(page.getByText(/به هزینه .* پیدا شد/)).toBeVisible({ timeout: 30_000 });
+  await page.getByLabel('بودجه ماهانه (تومان)').fill('۲۵۰۰۰۰');
+  await page.getByRole('button', { name: 'چقدر اینترنت می‌شود خرید؟' }).click();
+  await expect(page.getByText(/^حدود .* گیگ در ماه$/).first()).toBeVisible({ timeout: 30_000 });
 });

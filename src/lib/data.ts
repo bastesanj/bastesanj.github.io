@@ -1,6 +1,7 @@
 import catalog from '../../data/catalog.json';
 import programsData from '../../data/programs.json';
 import { finalPrice, operators, totalMb, type History, type Operator, type OperatorState, type Package, type Kind } from './catalog';
+import { dominated } from './planner/index';
 
 export const packages = catalog.packages as Package[];
 export const metadata = catalog.operators as Record<Operator, OperatorState>;
@@ -9,6 +10,8 @@ export const programs = programsData as {
   operator: Operator; name: string; kind: Kind; sourceUrl: string; ussd: string | null; details: string;
 }[];
 export const active = packages.filter(item => item.status === 'active');
+/** Packages that another package of the same operator beats in volume, hours and validity for no more money. */
+export const beaten = dominated(packages);
 export const regular = active.filter(item => item.kind === 'regular' && finalPrice(item) !== null
   && totalMb(item) > 0 && item.quotas.every(quota => !quota.hours && quota.traffic === 'any'));
 export const unitPrice = (item: Package) => {

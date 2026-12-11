@@ -1,21 +1,58 @@
 import { useState } from 'react';
 import { ArrowUpLeft, CalendarPlus, Copy, Download, Send } from 'lucide-react';
-import { operators } from '../lib/catalog';
-import { fa, gb, persianDate, persianTime, toman } from '../lib/format';
-import { downloadCalendar, downloadCard, shareUrl, snapshot } from '../lib/share';
-import type { Plan } from '../lib/optimizer/types';
+import { operators, type Package } from '../lib/catalog';
+import { clockLabel, fa, gb, persianDate, toman } from '../lib/format';
+import { describeEvery } from '../lib/planner/index';
+import type { Baseline, Plan, Purchase, Step } from '../lib/planner/types';
+import { dayTime, downloadCalendar, downloadCard, savings, shareUrl, snapshot } from '../lib/share';
 
-export default function PlanView({ plan, days }: { plan: Plan; days: number }) {
+const quoted = (pkgs: Package[]) => pkgs.map(pkg => `«${pkg.name}»`).join(' و ');
+const round = (value: number) => Math.round(value * 10) / 10;
+
+function Buy({ pkg }: { pkg: Package }) {
+  return <p className="buy-line">
+    {pkg.ussd && <span>کد دستوری <bdi dir="ltr">{pkg.ussd}</bdi></span>}
+    {pkg.buyUrl && <a href={pkg.buyUrl} className="text-link" target="_blank" rel="noopener">
+      خرید از سایت {operators[pkg.operator].name} <ArrowUpLeft size={14} aria-hidden="true" /></a>}
+  </p>;
+}
+
+function windowText(pkg: Package) {
+  const hours = pkg.quotas.find(quota => quota.hours)?.hours;
+  return hours ? `${clockLabel(hours[0])} تا ${clockLabel(hours[1])}` : '';
+}
+
+function StepItem({ step, start }: { step: Step; start: string }) {
+  const action = step.pkgs.length > 1 ? `${quoted(step.pkgs)} را با هم بخر` : `${quoted(step.pkgs)} را بخر`;
+  const when = step.count > 1
+    ? `${fa(step.count)} بار، ${describeEvery(step)}`
+    : `یک بار، ${persianDate(dayTime(start, step.firstDay))}`;
+  return <li>
+    <strong>{step.role === 'window' && 'کنار آن، '}{action}</strong>
+    <span className="step-meta">{toman(step.price)} هر بار · {when}</span>
+    {step.role === 'window' && <p>این بسته فقط ساعت <bdi>{windowText(step.pkgs[0])}</bdi> مصرف می‌شود؛ دانلودها و به‌روزرسانی‌ها را به همین ساعت ببر.</p>}
+    {step.pkgs.map(pkg => <Buy key={pkg.id} pkg={pkg} />)}
+  </li>;
+}
+
+function occasions(plan: Plan, start: string) {
+  const days = new Map<number, Purchase[]>();
+  for (const purchase of plan.purchases) {
+    const at = dayTime(start, purchase.start);
+    days.set(at, [...days.get(at) ?? [], purchase]);
+  }
+  return [...days.entries()];
+}
+
+export default function PlanView({ plan, baseline, start }: { plan: Plan; baseline: Baseline | null; start: string }) {
   const [message, setMessage] = useState('');
   const [manualLink, setManualLink] = useState('');
-  const groups = Object.values(plan.purchases.reduce<Record<string, { name: string; count: number }>>((acc, entry) => {
-    acc[entry.package.id] ??= { name: entry.package.name, count: 0 };
-    acc[entry.package.id].count++;
-    return acc;
-  }, {}));
+  const saved = savings(plan, baseline);
+  const autoRenew = plan.purchases.some(item => item.pkgs.some(pkg => pkg.operator === 'mci' && pkg.rules.renewal === 'auto'));
+  const link = () => shareUrl(snapshot(plan, baseline));
 
   async function copy() {
-    const url = shareUrl(snapshot(plan, days));
+    const url = link();
     try {
       await navigator.clipboard.writeText(url);
       setMessage('پیوند نتیجه کپی شد.');
@@ -27,7 +64,7 @@ export default function PlanView({ plan, days }: { plan: Plan; days: number }) {
 
   async function image() {
     try {
-      await downloadCard(plan, days);
+      await downloadCard(plan, baseline);
       setMessage('تصویر نتیجه آماده شد.');
     } catch {
       setMessage('ساخت تصویر در این مرورگر انجام نشد.');
@@ -35,48 +72,40 @@ export default function PlanView({ plan, days }: { plan: Plan; days: number }) {
   }
 
   function telegram() {
-    const value = shareUrl(snapshot(plan, days));
-    const text = plan.savings?.amount
-      ? `با گیگ‌یار هزینه برنامه خریدم ${toman(plan.savings.amount)} کمتر شد.`
-      : 'برنامه خرید اینترنت من در گیگ‌یار';
-    window.open(`https://t.me/share/url?url=${encodeURIComponent(value)}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
+    const text = saved ? `با گیگ‌یار هزینه اینترنتم ${toman(saved.amount)} کمتر شد.` : 'برنامه خرید اینترنت من در گیگ‌یار';
+    window.open(`https://t.me/share/url?url=${encodeURIComponent(link())}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 
   return <>
     <dl className="metrics">
-      <div><dt>هزینه کل با مالیات</dt><dd>{toman(plan.costToman)}</dd></div>
-      <div><dt>میانگین هزینه ۳۰ روز</dt><dd>{toman(plan.monthlyToman)}</dd></div>
-      <div><dt>هزینه هر گیگ مصرف‌شده</dt><dd>{toman(plan.effectiveTomanPerGb)}</dd></div>
-      <div><dt>حجم قابل پوشش</dt><dd>{gb(plan.requiredMb)}</dd></div>
-      <div><dt>حجم برنامه‌ریزی‌شده برای خرید</dt><dd>{gb(plan.includedMb)}</dd></div>
-      <div><dt>حجم بلااستفاده برآوردی</dt><dd>{gb(plan.unusedMb)}</dd></div>
+      <div><dt>هزینه کل {fa(plan.days)} روز</dt><dd>{toman(plan.cost)}</dd></div>
+      <div><dt>میانگین هر ماه</dt><dd>{toman(plan.monthly)}</dd></div>
+      <div><dt>دفعات خرید</dt><dd>{fa(plan.occasions)} بار{plan.days > 31 && <small>حدود {fa(round(plan.occasions * 30 / plan.days))} بار در ماه</small>}</dd></div>
+      <div><dt>هر گیگ برای تو</dt><dd>{toman(plan.perGb)}</dd></div>
     </dl>
-    {plan.savings ? <p className="notice">
-      {plan.savings.amount > 0
-        ? <strong>{toman(plan.savings.amount)} صرفه‌جویی برآوردی ({fa(plan.savings.percent)}٪)</strong>
-        : <strong>هزینه برابر با خرید عادی هم‌ارز است.</strong>}
-      {' '}مبنای مقایسه {plan.savings.label} با هزینه {toman(plan.savings.baseline)} برای همین مصرف و مدت است.
-    </p> : <p className="notice">صرفه‌جویی قابل گزارش نیست. مبنای عادی هم‌ارز پیدا نشد یا این پیشنهاد از آن گران‌تر است.</p>}
-    <p><strong>{fa(plan.purchases.length)} نوبت خرید:</strong> {groups.map(group => `${group.name} (${fa(group.count)} بار)`).join('، ')}</p>
-    <h3>زمان‌بندی خرید و تمدید</h3>
-    <ol className="timeline">
-      {plan.purchases.map(({ package: item, activatesAt, expiresAt, priceToman, canReserve }, index) => (
-        <li key={`${item.id}-${index}`}>
-          <time dateTime={new Date(activatesAt).toISOString()}>{persianDate(activatesAt)} · حدود ساعت {persianTime(activatesAt)}</time>
-          <strong>{item.name}</strong> · {operators[item.operator].name} · {toman(priceToman)}
-          <p>اعتبار تا {persianDate(expiresAt)} در صورت باقی‌ماندن حجم.{canReserve && ' امکان رزرو پیش از پایان بسته قبلی را در منوی اپراتور بررسی کن.'}</p>
-          {item.rules.renewal === 'auto' && <p>اگر بسته بعدی متفاوت است، وضعیت تمدید خودکار را در اپراتور بررسی کن.</p>}
-          {item.conditions.map(condition => <p key={condition}>{condition}</p>)}
-          {item.ussd && <p>منوی دستوری <bdi dir="ltr">{item.ussd}</bdi></p>}
-          {item.buyUrl && <a href={item.buyUrl} className="text-link">خرید از {operators[item.operator].name} <ArrowUpLeft size={14} aria-hidden="true" /></a>}
-        </li>
-      ))}
-    </ol>
-    <p>زمان‌ها بر اساس الگوی مصرف تخمینی و ساعت ایران‌اند. فعال‌سازی، هزینه و مانده را در اپراتور بررسی کن.</p>
+    {saved ? <p className="notice notice-good"><strong>{toman(saved.amount)} ({fa(saved.percent)}٪) کمتر</strong> از
+      اینکه {saved.baseline.count > 1 ? `${fa(saved.baseline.count)} بار ` : ''}بسته «{saved.baseline.pkg.name}» بخری
+      ({toman(saved.baseline.cost)}).</p>
+      : baseline && <p className="notice">این برنامه با خرید ساده «{baseline.pkg.name}» تقریباً هم‌قیمت است و راه ارزان‌تری برای مصرفت نبود.</p>}
+    <h3>چه بخری و کی</h3>
+    <ol className="routine">{plan.steps.map((step, index) => <StepItem key={index} step={step} start={start} />)}</ol>
+    {plan.wastedMb >= 512 && <p className="notice">حدود {gb(plan.wastedMb)} از حجم این برنامه پیش از مصرف منقضی می‌شود. هزینه همین هم حساب شده و باز هم این ترکیب به‌صرفه‌تر بود.</p>}
+    {plan.leftoverMb >= 512 && <p className="notice">حدود {gb(plan.leftoverMb)} بعد از پایان این {fa(plan.days)} روز هنوز اعتبار دارد و برای روزهای بعد می‌ماند.</p>}
+    {autoRenew && <p className="notice">بسته‌های ماهانه همراه اول تمدید خودکار دارند. اگر بسته بعدی‌ات چیز دیگری است، تمدید خودکار را با کد <bdi dir="ltr">*100*18#</bdi> لغو کن.</p>}
+    <details className="schedule">
+      <summary>تاریخ همه خریدها</summary>
+      <ol className="timeline">
+        {occasions(plan, start).map(([at, items]) => <li key={at}>
+          <time dateTime={new Date(at).toISOString()}>{persianDate(at)}</time>
+          {items.map((item, index) => <p key={index}>{quoted(item.pkgs)} · {toman(item.price)}</p>)}
+        </li>)}
+      </ol>
+      <p>تاریخ‌ها تخمینی‌اند؛ هر وقت حجم بسته تمام شد یا اعتبارش گذشت، نوبت خرید بعدی است.</p>
+    </details>
     <div className="share-actions">
       <button type="button" className="button button-secondary" onClick={copy}><Copy size={16} aria-hidden="true" /> کپی پیوند</button>
       <button type="button" className="button button-secondary" onClick={image}><Download size={16} aria-hidden="true" /> کارت تصویری</button>
-      <button type="button" className="button button-secondary" onClick={() => downloadCalendar(plan)}><CalendarPlus size={16} aria-hidden="true" /> یادآوری تقویم</button>
+      <button type="button" className="button button-secondary" onClick={() => downloadCalendar(plan, start)}><CalendarPlus size={16} aria-hidden="true" /> یادآوری تقویم</button>
       <button type="button" className="button button-secondary" onClick={telegram}><Send size={16} aria-hidden="true" /> ارسال به تلگرام</button>
     </div>
     {manualLink && <label>پیوند نتیجه <input type="text" dir="ltr" readOnly value={manualLink} onFocus={event => event.currentTarget.select()} /></label>}

@@ -1,8 +1,10 @@
 ---
 import { finalPrice, kindLabel, operators, simLabel, statusLabel, totalMb, type Package } from '../lib/catalog';
 import { gb, fa, toman, clockLabel, persianDate } from '../lib/format';
+import { beaten } from '../lib/data';
 interface Props { rows: Package[]; filters?: boolean }
 const { rows, filters = false } = Astro.props;
+const anyBeaten = rows.some(item => beaten.has(item.id));
 ---
 {rows.length ? (
   <package-list class="package-list">
@@ -14,6 +16,7 @@ const { rows, filters = false } = Astro.props;
         <label>وضعیت<select data-filter="status"><option value="">همه وضعیت‌ها</option>{Object.entries(statusLabel).map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
         <label>سیم‌کارت<select data-filter="sim"><option value="">همه سیم‌کارت‌ها</option>{Object.entries(simLabel).map(([id, label]) => <option value={id}>{label}</option>)}</select></label>
         <label>مرتب‌سازی<select data-sort><option value="price">ارزان‌ترین خرید</option><option value="unit">ارزان‌ترین هر گیگ</option><option value="volume">بیشترین حجم</option><option value="duration">بیشترین اعتبار</option></select></label>
+        {anyBeaten && <label class="check-line"><input type="checkbox" data-hide-beaten /> بسته‌های «بهتره نخری» را پنهان کن</label>}
         <p data-count aria-live="polite"></p>
       </div>
     )}
@@ -24,14 +27,19 @@ const { rows, filters = false } = Astro.props;
           {rows.map(item => {
             const cost = finalPrice(item);
             const mb = totalMb(item);
+            const better = beaten.get(item.id);
+            const allHours = item.quotas.every(quota => !quota.hours);
             return (
-              <tr data-operator={item.operator} data-kind={item.kind} data-status={item.status} data-sim={item.simTypes.join(' ')}
+              <tr data-beaten={better ? '' : undefined} data-operator={item.operator} data-kind={item.kind} data-status={item.status} data-sim={item.simTypes.join(' ')}
                 data-price={cost ?? Infinity} data-volume={mb} data-unit={cost !== null && mb ? cost / mb : Infinity} data-duration={item.durationDays ?? 0}>
                 <th scope="row"><span class="operator-tag" style={`--operator:${operators[item.operator].color}`}>{operators[item.operator].name}</span>
-                  <strong>{item.name}</strong><small>{kindLabel[item.kind]} · {statusLabel[item.status]}</small></th>
+                  <strong>{item.name}</strong><small>{kindLabel[item.kind]} · {statusLabel[item.status]}</small>
+                  {better && <span class="flag-avoid" title={`«${better.name}» با ${toman(finalPrice(better)!)} دست‌کم همین حجم و اعتبار را می‌دهد.`}>بهتره نخری</span>}
+                  {better && <small>«{better.name}» با {toman(finalPrice(better)!)} دست‌کم همین حجم و اعتبار را می‌دهد.</small>}</th>
                 <td>{mb ? gb(mb) : '—'}{item.fairUse && <small>سقف مصرف منصفانه</small>}</td>
                 <td>{item.durationDays ? `${fa(item.durationDays)} روز` : '—'}</td>
                 <td class="table-price">{cost !== null ? toman(cost) : 'نامشخص'}
+                  {cost !== null && mb > 0 && allHours && item.kind !== 'metered' && !item.fairUse && <small>هر گیگ {toman(Math.round(cost * 1024 / mb))}</small>}
                   {item.taxStatus === 'unknown' && item.priceToman !== null && <small>قیمت ثبت‌شده {toman(item.priceToman)}</small>}
                   {item.kind === 'metered' && <small>هزینه اشتراک</small>}</td>
                 <td><details><summary>جزئیات</summary>
@@ -59,6 +67,7 @@ const { rows, filters = false } = Astro.props;
       const sort = this.querySelector<HTMLSelectElement>('[data-sort]');
       const count = this.querySelector('[data-count]');
       const selects = Array.from(this.querySelectorAll<HTMLSelectElement>('select[data-filter]'));
+      const hideBeaten = this.querySelector<HTMLInputElement>('[data-hide-beaten]');
       if (!tbody || !query || !sort || !count) return;
       const rows = Array.from(tbody.rows);
       const normalize = (value: string) => value.toLowerCase()
@@ -74,7 +83,8 @@ const { rows, filters = false } = Astro.props;
         for (const row of rows) {
           const value = normalize(row.textContent ?? '');
           row.hidden = !search.every(word => value.includes(word)) || selects.some(select =>
-            select.value && !(row.dataset[select.dataset.filter!] ?? '').split(' ').includes(select.value));
+            select.value && !(row.dataset[select.dataset.filter!] ?? '').split(' ').includes(select.value))
+            || (!!hideBeaten?.checked && row.dataset.beaten !== undefined);
           if (!row.hidden) visible++;
           tbody.append(row);
         }
@@ -82,6 +92,7 @@ const { rows, filters = false } = Astro.props;
       };
       query.addEventListener('input', update);
       for (const select of [...selects, sort]) select.addEventListener('change', update);
+      hideBeaten?.addEventListener('change', update);
       update();
     }
   }

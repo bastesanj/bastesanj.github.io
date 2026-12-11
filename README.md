@@ -6,13 +6,14 @@
 
 <div dir="rtl">
 
-گیگ‌یار ابزار متن‌باز انتخاب بسته اینترنت همراه اول، ایرانسل و رایتل است. به‌جای تعیین برنده با تقسیم سادهٔ قیمت بر حجم، یک برنامهٔ خرید متناسب با روزهای استفاده، نوع سیم‌کارت و ساعات مصرف می‌سازد. جدول، آمار بازار و API از یک دیتاست ساخته می‌شوند. محاسبه در مرورگر انجام می‌شود.
+گیگ‌یار ابزار متن‌باز انتخاب بسته اینترنت همراه اول، ایرانسل، رایتل و شاتل موبایل است. به‌جای تعیین برنده با تقسیم سادهٔ قیمت بر حجم، یک برنامهٔ خرید متناسب با روزهای استفاده، نوع سیم‌کارت و ساعات مصرف می‌سازد. جدول، آمار بازار و API از یک دیتاست ساخته می‌شوند. محاسبه در مرورگر انجام می‌شود.
 
 ### امکانات
 
 - کوئیز چندمرحله‌ای با ذخیره محلی، بازگشت، ورود بستهٔ اختصاصی و برنامه خرید و تمدید
+- سه برنامهٔ واقعاً متفاوت (پیشنهاد گیگ‌یار، ارزان‌ترین، کم‌دردسرترین) و فهرست «این بسته‌ها را برای مصرفت نخر»
 - مقایسه اپراتورها و بسته‌ها، جست‌وجوی جدول و فیلتر، تاریخچه واقعی تغییرات
-- تخمین مصرف و برآورد قدرت خرید ۳۰روزه، حالت کاربران پرمصرف و گیمرها
+- تخمین مصرف و برآورد قدرت خرید با بودجه ماهانه، حالت کاربران پرمصرف و گیمرها
 - اشتراک خلاصه با پیوند، ارسال به تلگرام، کارت PNG و تقویم ICS
 - قالب راست‌به‌چپ، حالت روشن و تاریک، فونت Vazirmatn محلی، صفحات HTML استاتیک و SEO
 
@@ -53,7 +54,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 ## English
 
-GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell and Rightel. It models package expiry, traffic windows and the timing of purchases in a browser worker. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. The reviewed Rightel snapshot covers prepaid offers confirmed in the official purchase portal and MyRightel.
+GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell, Rightel and Shatel Mobile. A dynamic program in a browser worker finds the cheapest sequence of package purchases for a usage profile, with a per-purchase hassle cost that turns it into a simple routine, and flags packages that are a bad deal for that usage. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. The reviewed Rightel snapshot covers prepaid, postpaid and data-SIM offers confirmed in the official purchase portal and MyRightel.
 
 Use `npm ci && npm run dev` to start locally. See the [architecture](docs/architecture.md), [collection runbook](docs/catalog.md), and [contributing guide](CONTRIBUTING.md).
 
