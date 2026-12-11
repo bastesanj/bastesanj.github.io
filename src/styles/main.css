@@ -390,8 +390,16 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 .dial-copy:hover { border-color: var(--line); color: var(--brand); }
 
 /* Home */
-.hero { position: relative; isolation: isolate; }
-.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(45% 55% at 88% 25%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 72%), radial-gradient(38% 48% at 12% 75%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%); }
+/* The hero glow spans the whole page width, so wide screens do not cut it at the content column's edges;
+   the mask fades it out under the header and above the next section. */
+.hero-band { position: relative; isolation: isolate; }
+.hero-band::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(45% 55% at 88% 25%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 72%), radial-gradient(38% 48% at 12% 75%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%);
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 12%, #000 80%, transparent); }
+/* Once the column stops growing at 1160px, keep each glow where it sits against the column. */
+@media (min-width: 1216px) {
+  .hero-band::before { background: radial-gradient(522px 55% at calc(50% + 441px) 25%, color-mix(in srgb, var(--brand) 14%, transparent), transparent 72%), radial-gradient(441px 48% at calc(50% - 441px) 75%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 72%); }
+}
 .hero h1 em { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 80%, transparent); text-decoration-thickness: .07em; text-underline-offset: .32em; text-decoration-skip-ink: auto; }
 .quick-start { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-block: 4px 14px; }
 .quick-start > span { color: var(--muted); font-size: .86rem; font-weight: 680; }

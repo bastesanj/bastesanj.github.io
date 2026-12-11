@@ -27,7 +27,7 @@ const quick = [['6', '۶ گیگ'], ['10', '۱۰ گیگ'], ['20', '۲۰ گیگ'],
 const offers = programs.filter(item => item.kind === 'personal' || item.kind === 'code');
 ---
 <Base title="گیگ‌یار | ارزان‌ترین بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل" description="بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل را مقایسه کن. گیگ‌یار بر اساس مصرف، ساعت و مدت، برنامه خرید بسته اینترنت می‌سازد.">
-  <section class="wrap hero">
+  <div class="hero-band"><section class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow"><Sparkles size={16} aria-hidden="true" /> انتخاب بسته اینترنت موبایل</div>
       <h1>قبل از خرید بسته،<br/><em>هزینه رو حساب کن.</em></h1>
@@ -49,7 +49,7 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
       <div class="market-foot"><span>{lastUpdated ? `آخرین بررسی موفق · ${persianDate(lastUpdated)}` : 'در انتظار دریافت داده'}</span>
         <a href="/compare/">آمار بازار <ArrowUpLeft size={14} aria-hidden="true" /></a></div>
     </aside>
-  </section>
+  </section></div>
 
   <section class="wrap home-section" aria-labelledby="highlights">
     <div class="section-heading"><div><h2 id="highlights">بسته‌های شاخص</h2><p>نمونه‌هایی از فهرست تأییدشده، با مالیات</p></div>
