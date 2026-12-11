@@ -91,7 +91,7 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   expect(errors).toEqual([]);
 });
 
-test('quiz compares every operator, including Shatel and Aptel', async ({ page }) => {
+test('quiz compares every operator, including Shatel, Aptel and Samantel', async ({ page }) => {
   await page.goto('/quiz/');
   await page.getByRole('radio', { name: /^فرقی نمی‌کند/ }).check();
   await next(page);
@@ -106,7 +106,7 @@ test('quiz compares every operator, including Shatel and Aptel', async ({ page }
   await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
   const table = page.getByRole('region', { name: 'مقایسه اپراتورها', exact: true });
   await expect(table).toBeVisible({ timeout: 30_000 });
-  for (const name of ['همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل', 'آپتل']) await expect(table.getByText(name)).toBeVisible();
+  for (const name of ['همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل', 'آپتل', 'سامانتل']) await expect(table.getByText(name)).toBeVisible();
   await table.getByRole('row', { name: /شاتل موبایل/ }).getByRole('button').click();
   await expect(page.getByRole('heading', { name: /برای شاتل موبایل$/ })).toBeVisible();
 });

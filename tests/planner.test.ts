@@ -95,7 +95,7 @@ describe('plans for real catalog data', () => {
   });
 
   it('covers the whole demand and keeps the plan order sensible', () => {
-    for (const operator of ['mci', 'irancell', 'rightel', 'shatel', 'aptel'] as Operator[]) {
+    for (const operator of ['mci', 'irancell', 'rightel', 'shatel', 'aptel', 'samantel'] as Operator[]) {
       for (const monthlyGb of [3, 12, 40, 120]) {
         for (const days of [7, 30, 90, 365]) {
           const result = plan(real, profile({ operators: [operator], monthlyGb, days }));

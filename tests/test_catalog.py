@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 from scripts import catalog
-from scripts.collectors import aptel, shatel
+from scripts.collectors import aptel, samantel, shatel
 from scripts.collectors.common import package, quota
 
 FIRST = "2026-12-10T06:00:00Z"
@@ -58,6 +58,25 @@ def aptel_api(extra=(), rate="10"):
         aptel.API: {"ok": True, "result": {"items": items + list(extra)}},
     }
     return lambda op, url, **kwargs: json.dumps(responses[url], ensure_ascii=False)
+
+
+def samantel_item(offer, group, days, gb, rial, tag="2", night=False, **extra):
+    return {"OfferID": str(offer), "groupId": group, "expireDay": days, "totaldata": gb,
+            "daydata": 0 if night else gb, "nightdata": gb if night else 0, "price": rial,
+            "priceNoTax": rial * 10 // 11, "ussdTag": tag, "desc": ""} | extra
+
+
+def samantel_api(extra=(), count=12, page='var OFFER_PROMOTION = {\n  "385": true,\n};', err=0, as_list=False):
+    items = [samantel_item(300 + n, 4, 60, n, n * 110000) for n in range(1, count + 1)] + list(extra)
+    result = items if as_list else {str(index): item for index, item in enumerate(items)}
+
+    def read(op, url, **kwargs):
+        if url == samantel.URL:
+            if page is None:
+                raise OSError("page unreachable")
+            return page
+        return json.dumps({samantel.API: {"errCode": err, "result": result}}[url], ensure_ascii=False)
+    return read
 
 
 class CatalogTest(unittest.TestCase):
@@ -226,6 +245,56 @@ class CatalogTest(unittest.TestCase):
         self.assertFalse(official_url("aptel", aptel.API))
         self.assertTrue(official_url("aptel", aptel.API, query=True))
         self.assertFalse(official_url("aptel", "https://aptel.ir.example.com/api?x=1", query=True))
+
+    def test_samantel_collector_reads_groups_promotions_and_tax(self):
+        extra = [
+            samantel_item(385, 4, 30, 8, 1298000),
+            samantel_item(851, 1, 30, 14, 1738000),
+            samantel_item(878, 2, 30, 14, 1001000, tag="11", night=True,
+                          desc="شبانه 14گیگ 30روز+200دقیقه مکالمه درون شبکه(هدیه)"),
+            samantel_item(1077, 10, 7, 0.3, 990000, tag="10"),
+            samantel_item(1065, 12, 30, 0, 132000, tag="5"),
+            samantel_item(350, 4, 1, 1, 105600, tag="1"),
+        ]
+        for as_list in (False, True):
+            rows = {row["id"]: row for row in samantel.collect(FIRST, samantel_api(extra, as_list=as_list))}
+            self.assertEqual(len(rows), 16)
+            doubled = rows["samantel-30d-8gb"]
+            self.assertEqual((doubled["priceToman"], doubled["taxStatus"], doubled["ussd"]), (129800, "included", "*9*3*1*2#"))
+            self.assertEqual((doubled["kind"], doubled["conditions"][0]), ("promo", samantel.DOUBLED))
+            self.assertEqual(doubled["simTypes"], ["prepaid", "postpaid"])
+            nazr = rows["samantel-30d-14gb-nazr"]
+            self.assertEqual((nazr["name"], nazr["kind"], nazr["conditions"][0]),
+                             ("30 روزه 14 گیگابایت نذر آب", "regular", samantel.EXTRA["nazr"]))
+            night = rows["samantel-30d-14gb-night"]
+            self.assertEqual((night["kind"], night["quotas"][0]["hours"], night["ussd"]), ("timed", [60, 360], "*9*3#"))
+            self.assertIn("۲۰۰ دقیقه مکالمه درون‌شبکه هم هدیه می‌دهد.", night["conditions"])
+            self.assertEqual(night["conditions"][-1], samantel.MENU_NOTE[False])
+            self.assertEqual(rows["samantel-1d-1gb"]["ussd"], "*9*3*1*1#")
+        state = catalog.empty()
+        catalog.apply_rows(state, "samantel", list(rows.values()), FIRST, complete=True)
+        catalog.validate(state)
+
+    def test_samantel_badges_follow_the_purchase_page(self):
+        rows = samantel.collect(FIRST, samantel_api([samantel_item(385, 4, 30, 8, 1298000)], page="<html></html>"))
+        row = next(row for row in rows if row["id"] == "samantel-30d-8gb")
+        self.assertEqual(row["kind"], "regular")
+        self.assertNotIn(samantel.DOUBLED, row["conditions"])
+        with self.assertRaises(OSError):
+            samantel.collect(FIRST, samantel_api(page=None))
+
+    def test_samantel_collector_rejects_changed_or_short_lists(self):
+        broken = (
+            samantel_api(err=1),
+            samantel_api(count=11),
+            samantel_api([samantel_item(999, 4, 30, 5, 550000, nightdata=2)]),
+            samantel_api([samantel_item(998, 4, 30, 5, 550000, priceNoTax=550000)]),
+            samantel_api([samantel_item(997, 4, 30, 5, 550000), samantel_item(996, 4, 30, 5, 660000)]),
+        )
+        for read in broken:
+            with self.assertRaises(ValueError):
+                samantel.collect(FIRST, read)
+
 
 if __name__ == "__main__":
     unittest.main()

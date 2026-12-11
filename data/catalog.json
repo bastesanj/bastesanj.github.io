@@ -6517,6 +6517,942 @@
       "sourceScope": "reviewed"
     },
     {
+      "id": "samantel-14d-3gb",
+      "name": "14 روزه 3 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 14,
+      "priceToman": 30030,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*1#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-180d-36gb",
+      "name": "180 روزه 36 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 180,
+      "priceToman": 235620,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 36864,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-1d-1gb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 1,
+      "priceToman": 10560,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*1#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-270d-50gb",
+      "name": "270 روزه 50 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 270,
+      "priceToman": 309540,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 51200,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-270d-72gb",
+      "name": "270 روزه 72 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 270,
+      "priceToman": 445500,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 73728,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-10gb",
+      "name": "30 روزه 10 گیگابایت",
+      "operator": "samantel",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 161700,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "سامانتل در صفحه خرید روی این بسته نشان «دو برابر» گذاشته، ولی در فهرستش همین حجم را ثبت کرده است. چون حجم نهایی روشن نیست، گیگ‌یار آن را در برنامه خرید حساب نمی‌کند؛ موقع خرید حجم را ببین.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-14gb-nazr",
+      "name": "30 روزه 14 گیگابایت نذر آب",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 173800,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 14336,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "از بسته‌های طرح نذر آب سامانتل برای تأمین آب آشامیدنی دانش‌آموزان سیستان و بلوچستان است.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-14gb-night",
+      "name": "30 روزه 14 گیگابایت شبانه",
+      "operator": "samantel",
+      "kind": "timed",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 100100,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 14336,
+          "hours": [
+            60,
+            360
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "فقط از ساعت ۱ بامداد تا ۶ صبح مصرف می‌شود.",
+        "۲۰۰ دقیقه مکالمه درون‌شبکه هم هدیه می‌دهد.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری منوی خرید بسته را باز می‌کند؛ بسته را از همان منو انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-20gb",
+      "name": "30 روزه 20 گیگابایت",
+      "operator": "samantel",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 323400,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "سامانتل در صفحه خرید روی این بسته نشان «دو برابر» گذاشته، ولی در فهرستش همین حجم را ثبت کرده است. چون حجم نهایی روشن نیست، گیگ‌یار آن را در برنامه خرید حساب نمی‌کند؛ موقع خرید حجم را ببین.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-20gb-night",
+      "name": "30 روزه 20 گیگابایت شبانه",
+      "operator": "samantel",
+      "kind": "timed",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 141900,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 20480,
+          "hours": [
+            60,
+            360
+          ],
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "فقط از ساعت ۱ بامداد تا ۶ صبح مصرف می‌شود.",
+        "۳۵۰ دقیقه مکالمه درون‌شبکه هم هدیه می‌دهد.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری منوی خرید بسته را باز می‌کند؛ بسته را از همان منو انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-3gb",
+      "name": "30 روزه 3 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 32340,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 3072,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-4gb",
+      "name": "30 روزه 4 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 38940,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 4096,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-30d-8gb",
+      "name": "30 روزه 8 گیگابایت",
+      "operator": "samantel",
+      "kind": "promo",
+      "status": "active",
+      "durationDays": 30,
+      "priceToman": 129800,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 8192,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "سامانتل در صفحه خرید روی این بسته نشان «دو برابر» گذاشته، ولی در فهرستش همین حجم را ثبت کرده است. چون حجم نهایی روشن نیست، گیگ‌یار آن را در برنامه خرید حساب نمی‌کند؛ موقع خرید حجم را ببین.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-365d-150gb",
+      "name": "365 روزه 150 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 1441000,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 153600,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-365d-200gb-nazr",
+      "name": "365 روزه 200 گیگابایت نذر آب",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 2398000,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 204800,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "از بسته‌های طرح نذر آب سامانتل برای تأمین آب آشامیدنی دانش‌آموزان سیستان و بلوچستان است.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-365d-400gb",
+      "name": "365 روزه 400 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 2310000,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 409600,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-365d-80gb",
+      "name": "365 روزه 80 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 365,
+      "priceToman": 495000,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 81920,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*3#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-60d-10gb",
+      "name": "60 روزه 10 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 60,
+      "priceToman": 72600,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 10240,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-60d-15gb",
+      "name": "60 روزه 15 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 60,
+      "priceToman": 105600,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-7d-1gb",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 7,
+      "priceToman": 11220,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 1024,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*1#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-90d-15gb",
+      "name": "90 روزه 15 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 105600,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 15360,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-90d-18gb",
+      "name": "90 روزه 18 گیگابایت",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 123420,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 18432,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
+      "id": "samantel-90d-30gb-nazr",
+      "name": "90 روزه 30 گیگابایت نذر آب",
+      "operator": "samantel",
+      "kind": "regular",
+      "status": "active",
+      "durationDays": 90,
+      "priceToman": 377300,
+      "taxStatus": "included",
+      "taxBasisPoints": null,
+      "simTypes": [
+        "prepaid",
+        "postpaid"
+      ],
+      "quotas": [
+        {
+          "mb": 30720,
+          "hours": null,
+          "traffic": "any",
+          "domesticPermille": 1000
+        }
+      ],
+      "fairUse": null,
+      "rules": {
+        "repeatable": true,
+        "maxPurchases": null,
+        "reservable": null,
+        "overlap": "unknown",
+        "renewal": "manual",
+        "priority": 10
+      },
+      "conditions": [
+        "از بسته‌های طرح نذر آب سامانتل برای تأمین آب آشامیدنی دانش‌آموزان سیستان و بلوچستان است.",
+        "قیمت با مالیات ارزش افزوده است؛ سامانتل در فهرست خودش قیمت بدون مالیات را نشان می‌دهد.",
+        "کد دستوری فهرست بسته‌های هم‌مدت را باز می‌کند؛ بسته را از همان فهرست انتخاب کن."
+      ],
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "buyUrl": "https://payment.samantel.ir/package",
+      "ussd": "*9*3*1*2#",
+      "verifiedAt": "2026-12-11T01:35:47Z"
+    },
+    {
       "id": "shatel-fd-15d-1-5g-nnt",
       "name": "15 روزه 1.5 گیگابایت",
       "operator": "shatel",
@@ -13377,6 +14313,374 @@
         "status": "active",
         "quotaMb": 7168
       }
+    },
+    {
+      "id": "samantel-14d-3gb",
+      "name": "14 روزه 3 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 30030,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 14,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "samantel-180d-36gb",
+      "name": "180 روزه 36 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 235620,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 180,
+        "status": "active",
+        "quotaMb": 36864
+      }
+    },
+    {
+      "id": "samantel-1d-1gb",
+      "name": "1 روزه 1 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 10560,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 1,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "samantel-270d-50gb",
+      "name": "270 روزه 50 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 309540,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 270,
+        "status": "active",
+        "quotaMb": 51200
+      }
+    },
+    {
+      "id": "samantel-270d-72gb",
+      "name": "270 روزه 72 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 445500,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 270,
+        "status": "active",
+        "quotaMb": 73728
+      }
+    },
+    {
+      "id": "samantel-30d-10gb",
+      "name": "30 روزه 10 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 161700,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "samantel-30d-14gb-nazr",
+      "name": "30 روزه 14 گیگابایت نذر آب",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 173800,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 14336
+      }
+    },
+    {
+      "id": "samantel-30d-14gb-night",
+      "name": "30 روزه 14 گیگابایت شبانه",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 100100,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 14336
+      }
+    },
+    {
+      "id": "samantel-30d-20gb",
+      "name": "30 روزه 20 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 323400,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "samantel-30d-20gb-night",
+      "name": "30 روزه 20 گیگابایت شبانه",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 141900,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 20480
+      }
+    },
+    {
+      "id": "samantel-30d-3gb",
+      "name": "30 روزه 3 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 32340,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 3072
+      }
+    },
+    {
+      "id": "samantel-30d-4gb",
+      "name": "30 روزه 4 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 38940,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 4096
+      }
+    },
+    {
+      "id": "samantel-30d-8gb",
+      "name": "30 روزه 8 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 129800,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 30,
+        "status": "active",
+        "quotaMb": 8192
+      }
+    },
+    {
+      "id": "samantel-365d-150gb",
+      "name": "365 روزه 150 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 1441000,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 153600
+      }
+    },
+    {
+      "id": "samantel-365d-200gb-nazr",
+      "name": "365 روزه 200 گیگابایت نذر آب",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 2398000,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 204800
+      }
+    },
+    {
+      "id": "samantel-365d-400gb",
+      "name": "365 روزه 400 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 2310000,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 409600
+      }
+    },
+    {
+      "id": "samantel-365d-80gb",
+      "name": "365 روزه 80 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 495000,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 365,
+        "status": "active",
+        "quotaMb": 81920
+      }
+    },
+    {
+      "id": "samantel-60d-10gb",
+      "name": "60 روزه 10 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 72600,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 60,
+        "status": "active",
+        "quotaMb": 10240
+      }
+    },
+    {
+      "id": "samantel-60d-15gb",
+      "name": "60 روزه 15 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 105600,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 60,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "samantel-7d-1gb",
+      "name": "7 روزه 1 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 11220,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 7,
+        "status": "active",
+        "quotaMb": 1024
+      }
+    },
+    {
+      "id": "samantel-90d-15gb",
+      "name": "90 روزه 15 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 105600,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 15360
+      }
+    },
+    {
+      "id": "samantel-90d-18gb",
+      "name": "90 روزه 18 گیگابایت",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 123420,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 18432
+      }
+    },
+    {
+      "id": "samantel-90d-30gb-nazr",
+      "name": "90 روزه 30 گیگابایت نذر آب",
+      "operator": "samantel",
+      "type": "added",
+      "at": "2026-12-11T01:35:47Z",
+      "before": null,
+      "after": {
+        "priceToman": 377300,
+        "taxStatus": "included",
+        "taxBasisPoints": null,
+        "durationDays": 90,
+        "status": "active",
+        "quotaMb": 30720
+      }
     }
   ],
   "operators": {
@@ -13408,6 +14712,12 @@
       "sourceUrl": "https://www.aptel.ir/packages",
       "lastAttempt": "2026-12-11T00:53:04Z",
       "lastSuccess": "2026-12-11T00:53:04Z",
+      "status": "ok"
+    },
+    "samantel": {
+      "sourceUrl": "https://payment.samantel.ir/package",
+      "lastAttempt": "2026-12-11T01:35:47Z",
+      "lastSuccess": "2026-12-11T01:35:47Z",
       "status": "ok"
     }
   },

@@ -4,12 +4,12 @@ import PageHead from '../../components/PageHead.astro';
 const endpoints = [
   ['packages', 'همه رکوردهای بسته‌ها'], ['mci', 'بسته‌ها و وضعیت داده همراه اول'],
   ['irancell', 'بسته‌ها و وضعیت داده ایرانسل'], ['rightel', 'بسته‌ها و وضعیت داده رایتل'],
-  ['shatel', 'بسته‌ها و وضعیت داده شاتل موبایل'], ['aptel', 'بسته‌ها و وضعیت داده آپتل'],
+  ['shatel', 'بسته‌ها و وضعیت داده شاتل موبایل'], ['aptel', 'بسته‌ها و وضعیت داده آپتل'], ['samantel', 'بسته‌ها و وضعیت داده سامانتل'],
   ['statistics', 'آمار بسته‌های عادی'], ['history', 'رویدادهای ثبت و تغییر'], ['metadata', 'تازگی داده‌ها و برنامه‌های اختصاصی'],
   ['catalog.schema', 'طرح JSON Schema مجموعه داده'],
 ];
 ---
-<Base title="API رایگان قیمت بسته اینترنت موبایل | گیگ‌یار" description="مستندات Static JSON API بسته‌های اینترنت موبایل همراه اول، ایرانسل، رایتل، شاتل موبایل و آپتل با مثال استفاده." breadcrumb="API داده‌ها">
+<Base title="API رایگان قیمت بسته اینترنت موبایل | گیگ‌یار" description="مستندات Static JSON API بسته‌های اینترنت موبایل همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل با مثال استفاده." breadcrumb="API داده‌ها">
   <PageHead title="API داده‌های گیگ‌یار" description="داده نسخه ۱ از مسیرهای ثابت JSON در دسترس است. همان داده‌ای که سایت با آن ساخته می‌شود." />
   <section class="wrap prose">
     <ul>{endpoints.map(([id, label]) => <li><a href={`/api/v1/${id}.json`} dir="ltr">/api/v1/{id}.json</a> · {label}</li>)}</ul>

@@ -4,6 +4,7 @@ export const operators = {
   rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/auth' },
   shatel: { name: 'شاتل موبایل', color: '#4553b8', short: 'شاتل', source: 'https://shatelmobile.ir/plans-tariffs/internet-packages/' },
   aptel: { name: 'آپتل', color: '#b51d18', short: 'آپتل', source: 'https://www.aptel.ir/packages' },
+  samantel: { name: 'سامانتل', color: '#cc4a0b', short: 'سامانتل', source: 'https://payment.samantel.ir/package' },
 } as const;
 
 export type Operator = keyof typeof operators;
