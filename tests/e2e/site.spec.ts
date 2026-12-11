@@ -79,6 +79,7 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   await expect(page.getByRole('link', { name: 'دیدن پیشنهادهای خطم' }).first()).toHaveAttribute('href', /mci\.ir/);
   await expect(page.getByRole('link', { name: /خرید از سایت همراه اول/ }).first()).toBeVisible();
   await expect(page.getByRole('heading', { name: 'این بسته‌ها را برای مصرفت نخر' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'یا هر بار همان یک بسته را بخر' })).toBeVisible();
   const calendar = page.waitForEvent('download');
   await page.getByRole('button', { name: 'یادآوری تقویم' }).click();
   expect((await calendar).suggestedFilename()).toBe('bastesanj-plan.ics');
@@ -149,4 +150,11 @@ test('installs as a web app and keeps visited pages working offline', async ({ p
   await page.goto('/history/');
   await expect(page.getByRole('heading', { name: 'به اینترنت وصل نیستی' })).toBeVisible();
   await context.setOffline(false);
+});
+
+test('footer stays at the bottom of the screen on a short page', async ({ page }) => {
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 2000 });
+  await page.goto('/report/');
+  const footer = await page.locator('body > footer').boundingBox();
+  expect(Math.round(footer!.y + footer!.height)).toBe(2000);
 });

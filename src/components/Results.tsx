@@ -143,11 +143,13 @@ function OperatorPlans({ data, profile, start, preference, programs, offer }: {
           <p>{row.reason}</p></div>
       </li>)}</ul>
     </section>}
-    {picks.length > 0 && <section className="picks-for-you">
-      <h3>اگر بخواهی همیشه یک بسته بخری</h3>
+    {picks.length > 0 && <section className="picks-for-you" aria-labelledby={`picks-${data.operator}`}>
+      <h3 id={`picks-${data.operator}`}>یا هر بار همان یک بسته را بخر</h3>
+      <p className="hint">اگر نمی‌خواهی برنامه بالا را دنبال کنی، یکی از این بسته‌ها را انتخاب کن و هر بار که تمام شد، دوباره همان را بخر.</p>
       <ul>{picks.map(row => <li key={row.pkg.id}>
         <CircleCheck size={18} aria-hidden="true" />
-        <div><strong>{row.pkg.name}</strong> <span>ماهانه حدود {toman(row.monthly!)} · هر خرید {lastsLabel(row.lasts!)}</span></div>
+        <div><strong>{row.pkg.name}</strong>
+          <p>هر خرید {toman(finalPrice(row.pkg) ?? 0)} برای حدود {lastsLabel(row.lasts!)} مصرف تو؛ یعنی ماهی حدود {toman(row.monthly!)}.</p></div>
       </li>)}</ul>
     </section>}
     <details className="ranking">

@@ -39,7 +39,13 @@
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.8; }
+/* Header, page and footer stack in a column at least one screen tall. On a short page (the 404 page, a short
+   guide, or any page on a tall monitor) the page part grows, so the footer stays at the bottom of the screen. */
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.8; display: flex; flex-direction: column; min-height: 100dvh; }
+body > main { flex: 1 0 auto; }
+/* The gap above the footer ends the page part instead of starting the footer, so it still merges with the bottom
+   margin of the page's last block, as it did before body became a column. */
+body > main::after { content: ""; display: block; margin-block-start: 22px; }
 h1, h2, h3, p { margin: 0; }
 a { text-decoration: none; }
 button, select, input { font: inherit; }
@@ -137,7 +143,7 @@ svg { flex: none; }
 .home-end h2 { font-weight: 820; }
 .home-end p, .recent { color: var(--muted); font-size: .9rem; }
 .recent li { display: flex; justify-content: space-between; padding: 6px; border-bottom: 1px solid var(--line); }
-footer { border-top: 1px solid var(--line); padding-block: 23px; margin-block-start: 22px; background: var(--paper); }
+footer { border-top: 1px solid var(--line); padding-block: 23px; background: var(--paper); }
 .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px; }
 .footer-row p { margin-block-start: 8px; }
 .footer-row nav { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
@@ -268,7 +274,7 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
 .picks-for-you { border: 1px solid color-mix(in srgb, var(--green) 35%, var(--line)); border-radius: 15px; padding: 12px 14px; background: color-mix(in srgb, var(--green) 6%, var(--paper)); }
 .picks-for-you h3 { margin-block-start: 0 !important; }
 .avoid li span, .picks-for-you li span { color: var(--muted); font-size: .84rem; }
-.avoid li p { color: var(--muted); font-size: .84rem; }
+.avoid li p, .picks-for-you li p { color: var(--muted); font-size: .84rem; }
 .ranking { margin-block: 12px; }
 .ranking table { font-size: .84rem; }
 .verdict { display: inline-block; padding: 1px 9px; border-radius: 999px; font-size: .76rem; font-weight: 760; white-space: nowrap; background: var(--soft); }
