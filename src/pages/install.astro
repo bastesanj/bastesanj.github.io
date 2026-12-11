@@ -1,0 +1,78 @@
+---
+import { CircleCheck, Download, EllipsisVertical, MonitorDown, Share, ShieldCheck, SquarePlus, WifiOff, Zap } from 'lucide-react';
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+---
+<Base title="نصب گیگ‌یار روی گوشی و کامپیوتر | گیگ‌یار" description="گیگ‌یار را مثل یک اپلیکیشن روی صفحه اصلی گوشی یا کامپیوترت نصب کن؛ بدون فروشگاه برنامه، بدون مجوز اضافه و قابل استفاده بدون اینترنت." breadcrumb="نصب اپ">
+  <PageHead title="نصب گیگ‌یار روی گوشی" description="گیگ‌یار را مثل یک اپلیکیشن روی صفحه اصلی گوشی یا کامپیوترت بگذار. نصبش چند ثانیه طول می‌کشد و فروشگاه برنامه نمی‌خواهد." />
+  <div class="wrap install">
+    <section class="panel install-card" aria-labelledby="install-app">
+      <img src="/app/icon-192.png" alt="" width="64" height="64" />
+      <div class="install-card-text">
+        <h2 id="install-app">گیگ‌یار</h2>
+        <p>انتخاب بسته اینترنت به‌صرفه · رایگان و متن‌باز · بدون ثبت‌نام</p>
+      </div>
+      <div class="install-card-action">
+        <button class="button install-now" type="button" data-install><Download size={19} aria-hidden="true" /> نصب گیگ‌یار</button>
+        <p class="install-done"><CircleCheck size={20} aria-hidden="true" /> گیگ‌یار روی این دستگاه نصب است.</p>
+        <p class="install-manual">مرورگرت دکمه نصب مستقیم نشان نمی‌دهد؛ مراحل دستگاهت را در ادامه همین صفحه دنبال کن.</p>
+      </div>
+    </section>
+
+    <ul class="install-benefits">
+      <li><Zap size={21} aria-hidden="true" /><div><strong>مثل اپلیکیشن باز می‌شود</strong>
+        <p>از صفحه اصلی گوشی، تمام‌صفحه و بدون نوار آدرس.</p></div></li>
+      <li><WifiOff size={21} aria-hidden="true" /><div><strong>بدون اینترنت هم کار می‌کند</strong>
+        <p>صفحه‌هایی که یک بار باز کرده‌ای، مثل کوئیز، وقتی بسته‌ات تمام شده هم باز می‌شوند؛ با آخرین قیمت‌هایی که دیده‌ای.</p></div></li>
+      <li><ShieldCheck size={21} aria-hidden="true" /><div><strong>بدون مجوز و کم‌حجم</strong>
+        <p>همین سایت است؛ به مخاطب‌ها، پیامک یا موقعیت مکانی دسترسی نمی‌خواهد و فقط صفحه‌هایی را که دیده‌ای نگه می‌دارد.</p></div></li>
+    </ul>
+
+    <section class="install-platforms" aria-labelledby="install-steps">
+      <h2 id="install-steps">مراحل نصب</h2>
+      <details id="install-android">
+        <summary>گوشی اندروید</summary>
+        <ol>
+          <li>این صفحه را در <strong>Chrome</strong> باز کن. <bdi>Samsung Internet</bdi>، <bdi>Edge</bdi> و <bdi>Firefox</bdi> هم این امکان را دارند.</li>
+          <li>اگر بالای این صفحه دکمه «نصب گیگ‌یار» را می‌بینی، آن را بزن. وگرنه منوی مرورگر <span class="key-icon"><EllipsisVertical size={16} aria-hidden="true" /></span> را باز کن.</li>
+          <li>گزینه «<bdi>Install app</bdi>» یا «<bdi>Add to Home screen</bdi>» را بزن (در مرورگر فارسی، گزینه‌ای مثل «نصب برنامه» یا «افزودن به صفحه اصلی») و تأیید کن.</li>
+        </ol>
+      </details>
+      <details id="install-ios">
+        <summary>آیفون و آیپد</summary>
+        <ol>
+          <li>این صفحه را در <strong>Safari</strong> باز کن. از <bdi>iOS 16.4</bdi> به بعد، <bdi>Chrome</bdi> و <bdi>Edge</bdi> هم همین گزینه را دارند.</li>
+          <li>دکمه اشتراک‌گذاری <span class="key-icon"><Share size={16} aria-hidden="true" /></span> را بزن. اگر آن را نمی‌بینی، اول دکمه «⋯» کنار نوار آدرس را بزن.</li>
+          <li>گزینه «<bdi>Add to Home Screen</bdi>» <span class="key-icon"><SquarePlus size={16} aria-hidden="true" /></span> را بزن. اگر در فهرست نیست، فهرست را بالا بکش تا پیدا شود.</li>
+          <li>«<bdi>Add</bdi>» را بزن. آیکون گیگ‌یار روی صفحه اصلی می‌آید.</li>
+        </ol>
+      </details>
+      <details id="install-desktop">
+        <summary>کامپیوتر</summary>
+        <ol>
+          <li>در <strong>Chrome</strong> یا <strong>Edge</strong>، آیکون نصب <span class="key-icon"><MonitorDown size={16} aria-hidden="true" /></span> در نوار آدرس را بزن، یا از منوی مرورگر گزینه نصب (<bdi>Install</bdi>) را انتخاب کن.</li>
+          <li>در <strong>Safari</strong> مک (<bdi>macOS Sonoma</bdi> به بعد)، از منوی <bdi>File</bdi> گزینه «<bdi>Add to Dock</bdi>» را بزن.</li>
+          <li>اگر مرورگرت گزینه نصب ندارد، این سایت را بوکمارک کن.</li>
+        </ol>
+      </details>
+      <p class="notice">اگر این صفحه را داخل تلگرام، اینستاگرام یا اپ دیگری باز کرده‌ای، اول از منوی همان اپ «<bdi>Open in browser</bdi>» (باز کردن در مرورگر) را بزن؛ داخل این اپ‌ها نصب ممکن نیست.</p>
+    </section>
+
+    <section class="prose">
+      <h2>پرسش‌ها</h2>
+      <details><summary>بعد از نصب، قیمت‌ها به‌روز می‌مانند؟</summary>
+        <p>بله. هر بار که به اینترنت وصل باشی، صفحه‌ها از سایت گرفته می‌شوند و نسخه ذخیره‌شده هم تازه می‌شود. فقط وقتی اینترنت نداری، آخرین نسخه‌ای که دیده‌ای را می‌بینی.</p></details>
+      <details><summary>این همان سایت است یا یک برنامه جدا؟</summary>
+        <p>همان سایت است که روی صفحه اصلی دستگاهت میانبر گرفته و مثل اپلیکیشن باز می‌شود. پاسخ‌های کوئیز مثل قبل فقط روی همین دستگاه می‌مانند.</p></details>
+      <details><summary>چطور حذفش کنم؟</summary>
+        <p>مثل هر اپ دیگری: آیکونش را نگه دار و «حذف» را بزن. در کامپیوتر، از منوی خود اپ گزینه حذف (Uninstall) را انتخاب کن.</p></details>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // Open the steps for this visitor's device first.
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  const device = ios ? 'ios' : /Android/.test(navigator.userAgent) ? 'android' : 'desktop';
+  document.getElementById(`install-${device}`)?.setAttribute('open', '');
+</script>

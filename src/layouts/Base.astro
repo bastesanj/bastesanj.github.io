@@ -2,7 +2,7 @@
 import '@fontsource-variable/vazirmatn';
 import persianFont from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
 import '../styles/main.css';
-import { ArrowUpLeft, GitFork, Moon, Sun } from 'lucide-react';
+import { ArrowUpLeft, Download, GitFork, Moon, Sun } from 'lucide-react';
 import Logo from '../components/Logo.astro';
 
 interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean }
@@ -34,6 +34,11 @@ const structured = breadcrumb ? {
     <link rel="canonical" href={canonical} />
     <link rel="preload" href={persianFont} as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="گیگ‌یار" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
     <meta property="og:site_name" content="گیگ‌یار" />
@@ -48,6 +53,24 @@ const structured = breadcrumb ? {
         const stored = localStorage.getItem('gigyar-theme');
         if (stored === 'dark' || stored === 'light') document.documentElement.dataset.theme = stored;
       } catch {}
+      // data-app: 'installed' inside the installed app, 'installable' where an install button or guide helps.
+      // data-prompt: the browser handed over its install prompt, so the button can install directly.
+      (() => {
+        const root = document.documentElement;
+        if (matchMedia('(display-mode: standalone)').matches || navigator.standalone === true) { root.dataset.app = 'installed'; return; }
+        if (/Android|iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) root.dataset.app = 'installable';
+        addEventListener('beforeinstallprompt', event => {
+          event.preventDefault();
+          window.installPrompt = event;
+          root.dataset.app = 'installable';
+          root.dataset.prompt = '';
+        });
+        addEventListener('appinstalled', () => {
+          window.installPrompt = null;
+          delete root.dataset.prompt;
+          root.dataset.app = 'installed';
+        });
+      })();
     </script>
   </head>
   <body>
@@ -59,6 +82,7 @@ const structured = breadcrumb ? {
           {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div class="top-actions">
+          <a class="install-button" href="/install/" data-install aria-label="نصب اپ گیگ‌یار"><Download size={18} aria-hidden="true" /><span>نصب اپ</span></a>
           <button class="icon-button theme-button" type="button" aria-label="تغییر حالت روشن و تاریک" id="theme-toggle">
             <Moon size={19} className="moon-icon" aria-hidden="true" /><Sun size={19} className="sun-icon" aria-hidden="true" />
           </button>
@@ -74,12 +98,33 @@ const structured = breadcrumb ? {
       <div class="wrap footer-row">
         <div><Logo footer /><p>هوشمندانه و به صرفه بسته اینترنت بخر</p></div>
         <nav aria-label="پیوندهای گیگ‌یار">
-          <a href="/about/">درباره پروژه</a><a href="/api/">API داده‌ها</a><a href="/report/">گزارش و مشارکت</a>
+          <a href="/about/">درباره پروژه</a><a href="/install/">نصب اپ</a><a href="/api/">API داده‌ها</a><a href="/report/">گزارش و مشارکت</a>
           <a href="https://github.com/gigyar/gigyar.github.io"><GitFork size={16} aria-hidden="true" /> گیت‌هاب</a>
         </nav>
       </div>
     </footer>
     <script>
+      type InstallPrompt = Event & { prompt(): Promise<void>; userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }> };
+      const app = window as Window & { installPrompt?: InstallPrompt | null };
+      // Install buttons are links to the install guide; when the browser offers its install prompt, they show it instead.
+      document.addEventListener('click', async event => {
+        const prompt = app.installPrompt;
+        if (!prompt || !(event.target instanceof Element) || !event.target.closest('[data-install]')) return;
+        event.preventDefault();
+        app.installPrompt = null;
+        delete document.documentElement.dataset.prompt;
+        await prompt.prompt();
+        const { outcome } = await prompt.userChoice;
+        if (outcome === 'accepted') document.documentElement.dataset.app = 'installed';
+      });
+      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+        addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js').then(() => navigator.serviceWorker.ready).then(registration => {
+            const urls = [location.href, ...performance.getEntriesByType('resource').map(entry => entry.name)];
+            registration.active?.postMessage({ type: 'cache-loaded', urls });
+          }).catch(() => {});
+        });
+      }
       document.getElementById('theme-toggle')?.addEventListener('click', () => {
         const root = document.documentElement;
         const effective = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');

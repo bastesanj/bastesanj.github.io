@@ -29,3 +29,15 @@ Only plans that differ meaningfully are shown. The cheapest plan is shown next t
 Every package is also judged on its own: the average cost per day if it were the only package you ever bought, plus `λ` per purchase. This steady rate keeps long packages from looking expensive just because they outlast the chosen period. Packages beaten in volume, hours and validity by a cheaper package of the same operator, and fitting-size packages that cost far more per month than the best one, are listed under «این بسته‌ها را برای مصرفت نخر». Packages that also carry calls, SMS or fixed-line volume are judged on data only and are never listed there.
 
 The budget calculator bisects the monthly usage whose cheapest plan fits a monthly budget, per operator. Unused volume left after the period is reported separately from volume that expires unused inside it. Assumptions include no active balance at the start, constant prices and availability over the period, and uniform daily usage. Output is an estimate; fair-use throttling, conditional promotions and real eligibility can change the outcome.
+
+## Installable app and offline use
+
+`public/manifest.webmanifest` and the icons in `public/app/` let browsers install the site as an app; `node scripts/app-icons.mjs` renders the icons again from `public/icon.svg`. Chrome, Edge and Samsung Internet hand over their install prompt, so the header's install button and the one on `/install/` open it directly. Elsewhere the button is a link to `/install/`, which opens the steps for the visitor's device (Safari has no prompt, so iPhone and iPad users add the site from the share sheet). The header button shows on phones and tablets, and on desktop only once the browser offers to install; inside the installed app it is hidden.
+
+`public/sw.js` keeps the pages a visitor has opened available offline, for example when their package has just run out. It caches only what the visitor's own browser loaded, plus the planner worker, which pages that can plan hand over as soon as they open, so a quiz opened once can still compute plans offline. Nothing else is downloaded ahead of time.
+
+- Pages and JSON come from the network first. If the request fails, or gives no answer in 6 seconds (a line without credit often leaves requests hanging), the copy from the last visit is shown and the fresh copy is stored when it arrives. Prices are therefore never older than the visitor's last visit. A page never opened shows a short offline notice.
+- Files under `/_astro/` have content hashes in their names, never change, and come from the cache first.
+- Each cache keeps its most recent entries (80 pages, 150 assets). Renaming a cache in `sw.js` drops the old one when the new worker activates.
+
+The worker is registered only in production builds, so `npm run dev` never serves cached pages.

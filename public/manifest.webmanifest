@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "گیگ‌یار؛ انتخاب بسته اینترنت به‌صرفه",
+  "short_name": "گیگ‌یار",
+  "description": "مقایسه بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل و ساختن برنامه خرید ارزان بر اساس مصرف تو.",
+  "lang": "fa-IR",
+  "dir": "rtl",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f9f5",
+  "theme_color": "#f7f9f5",
+  "categories": ["utilities", "shopping"],
+  "icons": [
+    { "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/app/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "کوئیز انتخاب بسته", "short_name": "کوئیز", "url": "/quiz/", "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "قیمت بسته‌ها", "short_name": "بسته‌ها", "url": "/packages/", "icons": [{ "src": "/app/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+  ]
+}

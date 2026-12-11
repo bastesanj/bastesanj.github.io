@@ -420,3 +420,51 @@ fieldset { min-width: 0; padding: 0; border: 0; margin: 0; }
   .bar-cell { min-inline-size: 92px; font-size: .84rem; }
   .best-badge { font-size: .7rem !important; }
 }
+
+/* Install button: hidden until the browser offers its install prompt or the device is a phone or tablet
+   (Base.astro sets data-app); inside the installed app it never shows. */
+.install-button { display: none; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 0 12px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--brand) 38%, var(--line)); color: var(--brand); background: color-mix(in srgb, var(--brand) 8%, var(--paper)); font-weight: 760; font-size: .83rem; white-space: nowrap; }
+.install-button:hover { background: color-mix(in srgb, var(--brand) 15%, var(--paper)); }
+:root[data-app=installable] .install-button { display: inline-flex; }
+@media (max-width: 479px) {
+  .install-button { inline-size: 42px; padding: 0; }
+  .install-button span { display: none; }
+}
+/* Keeps the logo and all three header buttons on one row down to 340px wide phones. */
+@media (max-width: 399px) {
+  .top-row { column-gap: 10px; }
+  .top-actions { gap: 6px; }
+  .top-quiz svg { display: none; }
+}
+
+/* Install page */
+.install { display: grid; gap: 18px; padding-block-end: 30px; }
+.install-card { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; padding: 18px; }
+.install-card > img { inline-size: 64px; block-size: 64px; border-radius: 16px; box-shadow: var(--shadow); }
+.install-card-text { flex: 1 1 200px; min-width: 0; }
+.install-card-text h2 { font-size: 1.2rem; font-weight: 860; margin: 0; }
+.install-card-text p { color: var(--muted); font-size: .88rem; }
+.install-card-action { flex: 1 1 100%; display: grid; gap: 8px; }
+.install-now, .install-done { display: none; }
+:root[data-prompt] .install-now { display: inline-flex; justify-self: start; }
+:root[data-prompt] .install-manual, :root[data-app=installed] .install-manual { display: none; }
+:root[data-app=installed] .install-done { display: flex; align-items: center; gap: 8px; color: var(--brand); font-weight: 760; }
+.install-manual { color: var(--muted); font-size: .92rem; }
+.install-benefits { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.install-benefits li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.install-benefits li > svg { margin-block-start: 3px; color: var(--brand); }
+.install-benefits p { color: var(--muted); font-size: .88rem; }
+.install-platforms h2 { font-size: 1.35rem; font-weight: 850; margin-block-end: 10px; }
+.install-platforms details { margin-block-end: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+.install-platforms summary { padding: 13px 16px; font-size: 1.02rem; }
+.install-platforms ol { margin: 0; padding: 0 16px 14px; padding-inline-start: 40px; list-style: decimal; list-style: persian; }
+.install-platforms li { color: var(--muted); padding-inline-start: 4px; }
+.install-platforms li + li { margin-block-start: 6px; }
+.install bdi { white-space: nowrap; }
+.install-platforms li::marker { color: var(--brand); font-weight: 800; }
+.install-platforms li strong { color: var(--text); }
+.key-icon { display: inline-grid; place-items: center; inline-size: 26px; block-size: 26px; margin-inline: 2px; vertical-align: middle; border: 1px solid var(--line); border-radius: 8px; color: var(--text); background: var(--soft); }
+@media (min-width: 620px) {
+  .install-card-action { flex: none; }
+  .install-benefits { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

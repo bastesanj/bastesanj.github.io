@@ -16,6 +16,7 @@
 - تخمین مصرف و برآورد قدرت خرید با بودجه ماهانه، حالت کاربران پرمصرف و گیمرها
 - اشتراک خلاصه با پیوند، ارسال به تلگرام، کارت PNG و تقویم ICS
 - قالب راست‌به‌چپ، حالت روشن و تاریک، فونت Vazirmatn محلی، صفحات HTML استاتیک و SEO
+- نصب به شکل وب‌اپ روی گوشی و کامپیوتر، با [راهنمای نصب](https://gigyar.github.io/install/)؛ صفحه‌هایی که یک بار باز شده‌اند، از جمله کوئیز و محاسبه‌اش، بدون اینترنت هم کار می‌کنند
 
 ### توسعه
 
@@ -54,7 +55,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 
 ## English
 
-GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell, Rightel and Shatel Mobile. A dynamic program in a browser worker finds the cheapest sequence of package purchases for a usage profile, with a per-purchase hassle cost that turns it into a simple routine, and flags packages that are a bad deal for that usage. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. The reviewed Rightel snapshot covers prepaid, postpaid and data-SIM offers confirmed in the official purchase portal and MyRightel.
+GigYar is a free, open-source Iranian mobile data planner for MCI, Irancell, Rightel, Shatel Mobile, Aptel and Samantel. A dynamic program in a browser worker finds the cheapest sequence of package purchases for a usage profile, with a per-purchase hassle cost that turns it into a simple routine, and flags packages that are a bad deal for that usage. Astro renders static HTML and a versioned JSON API for GitHub Pages. Python collectors ingest public operator listings and keep per-operator verification timestamps and observed changes. Access and coverage vary by operator. The reviewed Rightel snapshot covers prepaid, postpaid and data-SIM offers confirmed in the official purchase portal and MyRightel.
 
 Use `npm ci && npm run dev` to start locally. See the [architecture](docs/architecture.md), [collection runbook](docs/catalog.md), and [contributing guide](CONTRIBUTING.md).
 

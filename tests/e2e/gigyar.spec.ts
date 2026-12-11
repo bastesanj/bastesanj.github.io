@@ -123,3 +123,30 @@ test('usage estimate passes a volume and budget finds a real plan', async ({ pag
   await page.getByRole('button', { name: 'چقدر اینترنت می‌شود خرید؟' }).click();
   await expect(page.getByText(/^حدود .* گیگ در ماه$/).first()).toBeVisible({ timeout: 30_000 });
 });
+
+test('installs as a web app and keeps visited pages working offline', async ({ page, context, request, isMobile }) => {
+  const manifest = await (await request.get('/manifest.webmanifest')).json();
+  expect(manifest).toMatchObject({ short_name: 'گیگ‌یار', start_url: '/', display: 'standalone' });
+  for (const icon of manifest.icons) expect((await request.get(icon.src)).ok()).toBe(true);
+  expect((await request.get('/sw.js')).ok()).toBe(true);
+
+  await page.goto('/install/');
+  await expect(page.getByRole('heading', { name: 'نصب گیگ‌یار روی گوشی' })).toBeVisible();
+  // Phones get the header button and their own steps opened; desktop browsers show the button only once they offer to install.
+  await expect(page.getByRole('link', { name: 'نصب اپ گیگ‌یار' })).toBeVisible({ visible: isMobile });
+  await expect(page.locator(isMobile ? '#install-android' : '#install-desktop')).toHaveAttribute('open', '');
+
+  await page.goto('/quiz/');
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await expect.poll(() => page.evaluate(async () => {
+    const requests = await Promise.all((await caches.keys()).map(async name => (await caches.open(name)).keys()));
+    const paths = requests.flat().map(item => new URL(item.url).pathname);
+    return paths.includes('/quiz/') && paths.some(path => path.includes('/worker-'));
+  }), { timeout: 15_000 }).toBe(true);
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'چه بسته‌ای به‌صرفه‌تره؟' })).toBeVisible();
+  await page.goto('/history/');
+  await expect(page.getByRole('heading', { name: 'به اینترنت وصل نیستی' })).toBeVisible();
+  await context.setOffline(false);
+});
