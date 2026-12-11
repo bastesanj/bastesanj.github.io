@@ -1,5 +1,5 @@
 ---
-import { operators } from '../lib/catalog';
+import { operators, operatorStyle } from '../lib/catalog';
 import { metadata, operatorIds, statistics } from '../lib/data';
 import { fa, persianDate, toman } from '../lib/format';
 const { compact = false } = Astro.props;
@@ -10,7 +10,7 @@ const max = Math.max(1, ...Object.values(statistics).flatMap(s => s.medianTomanP
     const stat = statistics[op];
     const state = metadata[op];
     return (
-      <div class="chart-row" style={`--operator:${operators[op].color};--bar:${(stat.medianTomanPerGb ?? 0) / max * 100}%`}>
+      <div class="chart-row" style={{ ...operatorStyle(op), '--bar': `${(stat.medianTomanPerGb ?? 0) / max * 100}%` }}>
         <div class="chart-label">
           <a href={`/operator/${op}/`}><i aria-hidden="true"></i>{operators[op].name}</a>
           <strong>{stat.medianTomanPerGb !== null ? toman(stat.medianTomanPerGb) : 'داده تأیید نشده'}</strong>

@@ -1,13 +1,17 @@
 export const operators = {
-  mci: { name: 'همراه اول', color: '#0c77ae', short: 'همراه', source: 'https://mci.ir/internet-plans' },
-  irancell: { name: 'ایرانسل', color: '#a36100', short: 'ایرانسل', source: 'https://irancell.ir/o/1001/mobile-internet-packages' },
-  rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/auth' },
-  shatel: { name: 'شاتل موبایل', color: '#4553b8', short: 'شاتل', source: 'https://shatelmobile.ir/plans-tariffs/internet-packages/' },
-  aptel: { name: 'آپتل', color: '#b51d18', short: 'آپتل', source: 'https://www.aptel.ir/packages' },
-  samantel: { name: 'سامانتل', color: '#cc4a0b', short: 'سامانتل', source: 'https://payment.samantel.ir/package' },
+  mci: { name: 'همراه اول', color: '#0c77ae', short: 'همراه', source: 'https://mci.ir/internet-plans', logo: '/operators/mci.png' },
+  irancell: { name: 'ایرانسل', color: '#a36100', short: 'ایرانسل', source: 'https://irancell.ir/o/1001/mobile-internet-packages', logo: '/operators/irancell.svg' },
+  rightel: { name: 'رایتل', color: '#a53782', short: 'رایتل', source: 'https://package.rightel.ir/auth', logo: '/operators/rightel.svg' },
+  shatel: { name: 'شاتل موبایل', color: '#4553b8', short: 'شاتل', source: 'https://shatelmobile.ir/plans-tariffs/internet-packages/', logo: '/operators/shatel.svg' },
+  aptel: { name: 'آپتل', color: '#b51d18', short: 'آپتل', source: 'https://www.aptel.ir/packages', logo: '/operators/aptel.png' },
+  samantel: { name: 'سامانتل', color: '#cc4a0b', short: 'سامانتل', source: 'https://payment.samantel.ir/package', logo: '/operators/samantel.png' },
 } as const;
 
 export type Operator = keyof typeof operators;
+/** CSS variables for an operator's colour and its logo tile (`.op-logo`, `.operator-tag`). */
+export const operatorStyle = (op: Operator): Record<string, string> => ({
+  '--operator': operators[op].color, '--logo': `url(${operators[op].logo})`,
+});
 /** A line-specific offer programme: where to check what an operator offers your own number. */
 export type Program = {
   operator: Operator; name: string; kind: 'personal' | 'timed' | 'code' | 'gift' | 'modem';

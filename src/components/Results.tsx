@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { BadgePercent, CircleCheck, CircleX, Lightbulb, Trophy } from 'lucide-react';
-import { finalPrice, operators, simLabel, type Operator, type Program } from '../lib/catalog';
+import { finalPrice, operators, operatorStyle, simLabel, type Operator, type Program } from '../lib/catalog';
 import { fa, gb, toman } from '../lib/format';
 import { choices, resultLabels, warnings } from '../lib/planner/index';
 import type { OperatorResult, Plan, Preference, Profile, Result, Verdict } from '../lib/planner/types';
@@ -28,7 +28,7 @@ const verdictLabel: Record<Verdict, string> = {
   best: 'بهترین', good: 'خوب', fair: 'معمولی', avoid: 'نخر', partial: 'ساعت خاص',
 };
 const lastsLabel = (days: number) => days < 1 ? `${fa(Math.round(days * 24))} ساعت` : `${fa(Math.round(days * 10) / 10)} روز`;
-const color = (op: Operator) => ({ '--operator': operators[op].color }) as CSSProperties;
+const color = (op: Operator) => operatorStyle(op) as CSSProperties;
 const tag = (op: Operator) => <span className="operator-tag" style={color(op)}>{operators[op].name}</span>;
 
 function difference(base: number, value: number) {
@@ -175,7 +175,7 @@ function Winner({ ranked }: { ranked: OperatorResult[] }): ReactNode {
   return <div className="winner" style={color(best.operator)}>
     <Trophy size={22} aria-hidden="true" />
     <p><span>به‌صرفه‌ترین اپراتور برای مصرف تو</span>
-      <strong>{operators[best.operator].name} · ماهی حدود {toman(best.balanced!.monthly)}</strong>
+      <strong><span className="op-logo" aria-hidden="true" />{operators[best.operator].name} · ماهی حدود {toman(best.balanced!.monthly)}</strong>
       {gap >= 1000 && <small>تا {toman(gap)} در ماه ارزان‌تر از {operators[worst.operator].name}</small>}</p>
   </div>;
 }

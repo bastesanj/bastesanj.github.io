@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { ArrowUpLeft, Check, Copy, Gift, KeyRound, Moon, Phone, Router, Sparkles, Sunrise } from 'lucide-react';
-import type { Program } from '../lib/catalog';
+import { operatorStyle, type Program } from '../lib/catalog';
 import { dialHref } from '../lib/format';
 
 const icons = { personal: Sparkles, timed: Moon, code: KeyRound, gift: Gift, modem: Router };
@@ -27,10 +27,12 @@ function withCodes(text: string) {
   return text.split(/(\*[0-9*]+#)/).map((part, index) => index % 2 ? <bdi key={index} dir="ltr">{part}</bdi> : part);
 }
 
-export function Offer({ program, copyable = false }: { program: Program; copyable?: boolean }) {
+/** `badge` adds the operator's logo to the icon, for lists that mix operators. */
+export function Offer({ program, copyable = false, badge = false }: { program: Program; copyable?: boolean; badge?: boolean }) {
   const Icon = program.window === 'morning' ? Sunrise : icons[program.kind];
   return <li className={`offer offer-${program.kind}`}>
-    <span className="offer-icon"><Icon size={19} aria-hidden="true" /></span>
+    <span className="offer-icon"><Icon size={19} aria-hidden="true" />
+      {badge && <span className="op-logo offer-badge" style={operatorStyle(program.operator) as CSSProperties} aria-hidden="true" />}</span>
     <div>
       <strong>{program.name}</strong>
       <p>{withCodes(program.pitch)}</p>

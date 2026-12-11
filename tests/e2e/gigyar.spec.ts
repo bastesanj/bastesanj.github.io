@@ -26,6 +26,9 @@ test('static RTL pages, price chart and API remain consistent', async ({ page, r
   expect((await request.get('/sitemap-index.xml')).ok()).toBe(true);
   expect((await request.get('/robots.txt')).ok()).toBe(true);
   expect((await request.get('/social.png')).ok()).toBe(true);
+  for (const logo of ['mci.png', 'irancell.svg', 'rightel.svg', 'shatel.svg', 'aptel.png', 'samantel.png']) {
+    expect((await request.get(`/operators/${logo}`)).ok()).toBe(true);
+  }
   expect(errors).toEqual([]);
 });
 

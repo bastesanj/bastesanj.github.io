@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import { history } from '../lib/data';
-import { finalPrice, operators } from '../lib/catalog';
+import { finalPrice, operators, operatorStyle } from '../lib/catalog';
 import { fa, persianDate, toman } from '../lib/format';
 
 const events = [...history].reverse();
@@ -22,8 +22,8 @@ const types = { added: 'ثبت اولیه یا بسته جدید', changed: 'ت�
   <div class="wrap">
     {display.length ? <section class="panel">
       <h2>اندازه تغییرات اخیر قیمت</h2>
-      <div class="chart">{display.map(event => <div class="chart-row" style={`--operator:${operators[event.operator].color};--bar:${Math.abs(impact(event)) / max * 100}%`}>
-        <div class="chart-label"><span>{operators[event.operator].name} · {event.name}</span><strong>{fa(impact(event))}٪</strong></div>
+      <div class="chart">{display.map(event => <div class="chart-row" style={{ ...operatorStyle(event.operator), '--bar': `${Math.abs(impact(event)) / max * 100}%` }}>
+        <div class="chart-label"><span class="chart-name"><i aria-hidden="true"></i>{operators[event.operator].name} · {event.name}</span><strong>{fa(impact(event))}٪</strong></div>
         <div class="chart-track" aria-hidden="true"><span></span></div>
       </div>)}</div>
     </section> : <p class="notice">هنوز تغییر قیمت بعد از نخستین ثبت ثبت نشده است. نمودار با اولین تغییر تأییدشده نمایش داده می‌شود.</p>}

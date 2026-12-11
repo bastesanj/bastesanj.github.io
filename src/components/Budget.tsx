@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import { operators, type Operator, type Package, type Sim } from '../lib/catalog';
+import { operators, operatorStyle, type Operator, type Package, type Sim } from '../lib/catalog';
 import { arNumber, fa, toman, tomorrow } from '../lib/format';
 import type { BudgetRow } from '../lib/planner/index';
 import { runPlanner } from '../lib/run-planner';
@@ -71,7 +71,7 @@ export default function Budget({ packages }: { packages: Package[] }) {
     {found.length > 0 && <div className="budget-results" role="status">
       <ul className="budget-list">
         {found.map((row, index) => <li key={row.operator}>
-          <span className="operator-tag" style={{ '--operator': operators[row.operator].color } as CSSProperties}>{operators[row.operator].name}</span>
+          <span className="operator-tag" style={operatorStyle(row.operator) as CSSProperties}>{operators[row.operator].name}</span>
           <strong>حدود {fa(row.gb!)} گیگ در ماه</strong>
           <span>{toman(row.plan!.monthly)} در ماه{index === 0 && found.length > 1 && ' · بیشترین حجم با این بودجه'}</span>
           <details><summary>برنامه خرید</summary><PlanView plan={row.plan!} baseline={null} start={tomorrow()} /></details>

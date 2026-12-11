@@ -1,6 +1,6 @@
 import { useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowUpLeft, CalendarPlus, Copy, Download, Repeat, Send, TrendingDown } from 'lucide-react';
-import { operators, type Package } from '../lib/catalog';
+import { operators, operatorStyle, type Package } from '../lib/catalog';
 import { clockLabel, fa, gb, persianDate, toman } from '../lib/format';
 import { describeEvery } from '../lib/planner/index';
 import type { Baseline, Plan, Purchase, Step } from '../lib/planner/types';
@@ -82,9 +82,9 @@ export default function PlanView({ plan, baseline, start, intro }: { plan: Plan;
   }
 
   return <>
-    <div className="plan-hero" style={{ '--operator': operators[plan.operator].color } as CSSProperties}>
+    <div className="plan-hero" style={operatorStyle(plan.operator) as CSSProperties}>
       <div className="plan-hero-main">
-        <span className="plan-hero-label">هزینه اینترنتت با {operators[plan.operator].name}</span>
+        <span className="plan-hero-label"><span className="op-logo" aria-hidden="true" />هزینه اینترنتت با {operators[plan.operator].name}</span>
         <strong className="plan-hero-value">{toman(plan.monthly)}<small> در ماه</small></strong>
         {saved && <span className="saving-pill"><TrendingDown size={15} aria-hidden="true" /> {fa(saved.percent)}٪ ارزان‌تر از خرید معمولی</span>}
       </div>

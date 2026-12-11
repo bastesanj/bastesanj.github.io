@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowUpLeft, BarChart3, CalendarDays, CircleHelp, Gauge, Lay
 import Base from '../layouts/Base.astro';
 import PriceChart from '../components/PriceChart.astro';
 import { Offer } from '../components/Offers';
-import { finalPrice, operators, totalMb } from '../lib/catalog';
+import { finalPrice, operators, operatorStyle, totalMb } from '../lib/catalog';
 import { active, byUnitPrice, history, lastUpdated, metadata, operatorIds, programs, regular, statistics } from '../lib/data';
 import { fa, gb, persianDate, toman } from '../lib/format';
 
@@ -39,7 +39,7 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
       <div class="quick-start"><span>یا مستقیم از مصرفت شروع کن:</span>
         {quick.map(([value, label]) => <a href={`/quiz/?gb=${value}`}>{label} در ماه</a>)}</div>
       <p class="hero-note"><ShieldCheck size={16} aria-hidden="true" /> {fa(active.length)} بسته فعال از {fa(operatorIds.length)} اپراتور · حدود ۳۰ ثانیه · رایگان و بدون ثبت‌نام</p>
-      <div class="hero-operators">{operatorIds.map(op => <a class="operator-tag" href={`/operator/${op}/`} style={`--operator:${operators[op].color}`}>{operators[op].name}</a>)}</div>
+      <div class="hero-operators">{operatorIds.map(op => <a class="operator-tag" href={`/operator/${op}/`} style={operatorStyle(op)}>{operators[op].name}</a>)}</div>
     </div>
     <aside class="market" aria-labelledby="snapshot-title">
       <div class="market-top"><div class="market-icon"><BarChart3 size={23} aria-hidden="true" /></div><span><i></i> داده‌های عمومی اپراتورها</span></div>
@@ -61,7 +61,7 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
           <h3><a href={path}>{title}</a></h3>
           {item ? (
             <><div class="pick-price">{toman(finalPrice(item)!)}</div>
-              <p><span class="operator-tag" style={`--operator:${operators[item.operator].color}`}>{operators[item.operator].name}</span> <span>{gb(totalMb(item))} · {fa(item.durationDays!)} روز</span></p></>
+              <p><span class="operator-tag" style={operatorStyle(item.operator)}>{operators[item.operator].name}</span> <span>{gb(totalMb(item))} · {fa(item.durationDays!)} روز</span></p></>
           ) : <p>داده تأییدشده در این گروه موجود نیست.</p>}
         </article>
       ))}
@@ -71,13 +71,13 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
   {offers.length > 0 && <section class="wrap home-section home-offers" aria-labelledby="offers-title">
     <div class="section-heading"><div><h2 id="offers-title">قبل از هر خریدی، پیشنهاد اختصاصی خطت را ببین</h2>
       <p>این بسته‌ها برای هر شماره فرق می‌کنند و معمولاً از بسته‌های عمومی ارزان‌ترند. اگر نبودند، برنامه گیگ‌یار را بخر.</p></div></div>
-    <ul class="offer-list">{offers.map(item => <Offer program={item} />)}</ul>
+    <ul class="offer-list">{offers.map(item => <Offer program={item} badge />)}</ul>
   </section>}
 
   <section class="wrap home-section home-market" aria-labelledby="operators-title">
     <div class="section-heading"><div><h2 id="operators-title">وضعیت پوشش داده‌ها</h2><p>زمان بررسی هر اپراتور مستقل ثبت می‌شود.</p></div><a class="text-link" href="/history/">تاریخچه قیمت‌ها <ArrowLeft size={17} aria-hidden="true" /></a></div>
     <div class="operator-grid">
-      {operatorIds.map(op => <a class="operator-tile" href={`/operator/${op}/`} style={`--operator:${operators[op].color}`}>
+      {operatorIds.map(op => <a class="operator-tile" href={`/operator/${op}/`} style={operatorStyle(op)}>
         <span><span class="operator-tag">{operators[op].name}</span> <ArrowUpLeft size={17} aria-hidden="true" /></span>
         <strong>{fa(statistics[op].active)} بسته فعال ثبت‌شده</strong>
         <small>{metadata[op].lastSuccess ? persianDate(metadata[op].lastSuccess!) : 'منبع رسمی فعلاً در دسترس نیست'}</small>

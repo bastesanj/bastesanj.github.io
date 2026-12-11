@@ -25,7 +25,7 @@ const name = `قیمت بسته اینترنت ${op.name}`;
 const offers = programs.filter(item => item.operator === id);
 ---
 <Base title={`${name} | گیگ‌یار`} description={labels[id]} breadcrumb={op.name}>
-  <PageHead title={name} description={labels[id]} />
+  <PageHead title={name} description={labels[id]} operator={id} />
   <div class="wrap">
     <div class="panel">
       <p><strong>{fa(stat.active)} بسته فعال ثبت‌شده</strong>{stat.medianTomanPerGb !== null && ` · میانه قیمت هر گیگ بسته عادی ${toman(stat.medianTomanPerGb)}`}</p>

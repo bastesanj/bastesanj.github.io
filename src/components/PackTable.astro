@@ -1,5 +1,5 @@
 ---
-import { finalPrice, kindLabel, operators, simLabel, statusLabel, totalMb, type Package } from '../lib/catalog';
+import { finalPrice, kindLabel, operators, operatorStyle, simLabel, statusLabel, totalMb, type Package } from '../lib/catalog';
 import { gb, fa, toman, clockLabel, persianDate } from '../lib/format';
 import { beaten } from '../lib/data';
 interface Props { rows: Package[]; filters?: boolean }
@@ -32,7 +32,7 @@ const anyBeaten = rows.some(item => beaten.has(item.id));
             return (
               <tr data-beaten={better ? '' : undefined} data-operator={item.operator} data-kind={item.kind} data-status={item.status} data-sim={item.simTypes.join(' ')}
                 data-price={cost ?? Infinity} data-volume={mb} data-unit={cost !== null && mb ? cost / mb : Infinity} data-duration={item.durationDays ?? 0}>
-                <th scope="row"><span class="operator-tag" style={`--operator:${operators[item.operator].color}`}>{operators[item.operator].name}</span>
+                <th scope="row"><span class="operator-tag" style={operatorStyle(item.operator)}>{operators[item.operator].name}</span>
                   <strong>{item.name}</strong><small>{kindLabel[item.kind]} · {statusLabel[item.status]}</small>
                   {better && <span class="flag-avoid" title={`«${better.name}» با ${toman(finalPrice(better)!)} دست‌کم همین حجم و اعتبار را می‌دهد.`}>بهتره نخری</span>}
                   {better && <small>«{better.name}» با {toman(finalPrice(better)!)} دست‌کم همین حجم و اعتبار را می‌دهد.</small>}</th>

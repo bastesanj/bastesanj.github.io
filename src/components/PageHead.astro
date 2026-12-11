@@ -1,7 +1,9 @@
 ---
-const { title, description } = Astro.props;
+import { operatorStyle, type Operator } from '../lib/catalog';
+interface Props { title: string; description: string; operator?: Operator }
+const { title, description, operator } = Astro.props;
 ---
 <section class="wrap page-heading">
-  <h1>{title}</h1>
+  <h1>{operator && <span class="op-logo" style={operatorStyle(operator)} aria-hidden="true"></span>}{title}</h1>
   <p>{description}</p>
 </section>

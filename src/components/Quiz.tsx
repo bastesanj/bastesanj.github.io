@@ -4,7 +4,7 @@ import {
   MonitorPlay, PenLine, PiggyBank, Receipt, RotateCcw, Router, Scale, Shuffle, Smartphone, Sparkles, Video, Zap,
   type LucideIcon,
 } from 'lucide-react';
-import { operators, simLabel, type Operator, type Package, type Program, type Sim } from '../lib/catalog';
+import { operators, operatorStyle, simLabel, type Operator, type Package, type Program, type Sim } from '../lib/catalog';
 import { fa, gb, persianDate, toman, tomorrow } from '../lib/format';
 import { MAX_MONTHLY_GB } from '../lib/planner/index';
 import type { Preference, Profile, Result } from '../lib/planner/types';
@@ -51,13 +51,13 @@ function Options({ id, value, items, change, pick, withIcons = true }: {
   return <div className={items.some(item => item[2]) ? 'choices choices-hints' : 'choices'}>
     {items.map(([key, label, hint]) => {
       const Icon = icons[key];
-      const op = key in operators ? operators[key as Operator] : null;
+      const op = key in operators ? key as Operator : null;
       return <label className={op ? 'choice choice-operator' : 'choice'} key={key} onPointerUp={() => { pointer.current = true; }}
-        style={op ? { '--operator': op.color } as CSSProperties : undefined}>
+        style={op ? operatorStyle(op) as CSSProperties : undefined}>
         <input type="radio" name={id} checked={value === key} value={key} onChange={() => change(key)}
           onClick={() => { if (pointer.current) pick?.(key); pointer.current = false; }}
           onKeyDown={() => { pointer.current = false; }} />
-        {op ? <span className="choice-mark" aria-hidden="true">{op.short.slice(0, 1)}</span>
+        {op ? <span className="choice-mark" aria-hidden="true" />
           : withIcons && Icon && <span className="choice-icon" aria-hidden="true"><Icon size={18} /></span>}
         <span>{label}{hint && <small>{hint}</small>}</span>
       </label>;
@@ -256,10 +256,10 @@ export default function Quiz({ packages, programs = [] }: { packages: Package[];
       {a.operator === 'multi' && <fieldset className="sub-question">
         <legend>کدام سیم‌کارت‌ها؟</legend>
         <div className="choices">
-          {opChoices.map(([op, label]) => <label className="choice choice-operator" key={op} style={{ '--operator': operators[op].color } as CSSProperties}>
+          {opChoices.map(([op, label]) => <label className="choice choice-operator" key={op} style={operatorStyle(op) as CSSProperties}>
             <input type="checkbox" checked={a.selected.includes(op)} onChange={event =>
               update('selected', event.currentTarget.checked ? [...a.selected, op] : a.selected.filter(item => item !== op))} />
-            <span className="choice-mark" aria-hidden="true">{operators[op].short.slice(0, 1)}</span><span>{label}</span>
+            <span className="choice-mark" aria-hidden="true" /><span>{label}</span>
           </label>)}
         </div>
       </fieldset>}
