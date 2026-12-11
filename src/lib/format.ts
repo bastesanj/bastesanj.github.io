@@ -13,6 +13,8 @@ export const fa = (number: number) => numberFormat.format(number);
 export const toman = (number: number) => `${fa(number)} تومان`;
 export const gb = (mb: number) => mb < 1024 ? `${fa(mb)} مگابایت` : `${fa(mb / 1024)} گیگابایت`;
 export const persianDate = (value: string | number) => dateFormat.format(new Date(value));
+const yearFormat = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric' });
+export const persianYear = (value: string | number) => yearFormat.format(new Date(value));
 export const persianTime = (value: number) => timeFormat.format(value);
 export const isoDay = (value: number) => isoDate.format(value);
 export const tomorrow = () => isoDay(Date.now() + 86_400_000);

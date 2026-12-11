@@ -40,7 +40,7 @@ export default function Budget({ packages }: { packages: Package[] }) {
       });
       task.current.promise.then(data => {
         setRows(data);
-        setStatus(data.some(row => row.plan) ? '' : 'با این بودجه و نوع سیم‌کارت، بسته‌ای در داده‌های گیگ‌یار پیدا نشد.');
+        setStatus(data.some(row => row.plan) ? '' : 'با این بودجه و نوع سیم‌کارت، بسته‌ای در داده‌های بسته‌سنج پیدا نشد.');
       }).catch((error: Error) => setStatus(error.message)).finally(() => {
         task.current = null;
         setPending(false);

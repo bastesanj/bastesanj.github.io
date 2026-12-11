@@ -1,4 +1,4 @@
-name: GigYar Pages and catalog
+name: BasteSanj Pages and catalog
 
 on:
   push:
@@ -23,13 +23,13 @@ permissions:
   actions: read
 
 concurrency:
-  group: gigyar-pages
+  group: bastesanj-pages
   cancel-in-progress: false
 
 jobs:
   catalog:
     if: github.ref == 'refs/heads/main'
-    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.collector == 'iran-self-hosted') && fromJSON('["self-hosted","linux","gigyar-iran"]') || 'ubuntu-latest' }}
+    runs-on: ${{ (github.event_name == 'workflow_dispatch' && inputs.collector == 'iran-self-hosted') && fromJSON('["self-hosted","linux","bastesanj-iran"]') || 'ubuntu-latest' }}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v6
@@ -48,23 +48,23 @@ jobs:
           set -eu
           previous="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow pages.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')"
           if [ -n "$previous" ]; then
-            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name gigyar-catalog --dir "$RUNNER_TEMP/previous-catalog"
+            gh run download "$previous" --repo "$GITHUB_REPOSITORY" --name bastesanj-catalog --dir "$RUNNER_TEMP/previous-catalog"
             python -m scripts.catalog restore --input "$RUNNER_TEMP/previous-catalog/catalog.json"
           fi
       - name: Check public operator sources
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.collector != 'skip')
         env:
-          GIGYAR_OPERATOR: ${{ inputs.operator }}
+          BASTESANJ_OPERATOR: ${{ inputs.operator }}
         run: |
-          case "$GIGYAR_OPERATOR" in
-            mci|irancell|rightel|shatel|aptel|samantel) python -m scripts.catalog refresh --operator "$GIGYAR_OPERATOR" ;;
+          case "$BASTESANJ_OPERATOR" in
+            mci|irancell|rightel|shatel|aptel|samantel) python -m scripts.catalog refresh --operator "$BASTESANJ_OPERATOR" ;;
             ""|all) python -m scripts.catalog refresh ;;
             *) exit 2 ;;
           esac
       - run: python -m scripts.catalog validate
       - uses: actions/upload-artifact@v6
         with:
-          name: gigyar-catalog
+          name: bastesanj-catalog
           path: data/catalog.json
           if-no-files-found: error
           retention-days: 90
@@ -83,7 +83,7 @@ jobs:
           cache: npm
       - uses: actions/download-artifact@v7
         with:
-          name: gigyar-catalog
+          name: bastesanj-catalog
           path: data
       - run: npm ci
       - run: npm run check

@@ -2,6 +2,7 @@ import catalog from '../../data/catalog.json';
 import programsData from '../../data/programs.json';
 import { finalPrice, operators, totalMb, type History, type Operator, type OperatorState, type Package, type Program } from './catalog';
 import { dominated } from './planner/index';
+import { persianYear } from './format';
 
 export const packages = catalog.packages as Package[];
 export const metadata = catalog.operators as Record<Operator, OperatorState>;
@@ -38,4 +39,6 @@ export const statistics = Object.fromEntries((Object.keys(operators) as Operator
 }>;
 
 export const lastUpdated = Object.values(metadata).flatMap(state => state.lastSuccess ?? []).sort().at(-1);
+/** Persian year of the latest successful check, for titles people search with a year (قیمت بسته اینترنت ۱۴۰۵). */
+export const dataYear = persianYear(lastUpdated ?? Date.now());
 export const operatorIds = Object.keys(operators) as Operator[];

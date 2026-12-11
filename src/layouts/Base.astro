@@ -4,21 +4,34 @@ import persianFont from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-w
 import '../styles/main.css';
 import { ArrowUpLeft, Download, GitFork, Moon, Sun } from 'lucide-react';
 import Logo from '../components/Logo.astro';
+import { operators } from '../lib/catalog';
+import { operatorIds } from '../lib/data';
 
-interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean }
-const { title, description, breadcrumb, noindex = false } = Astro.props;
+interface Props { title: string; description: string; breadcrumb?: string; noindex?: boolean; schema?: Record<string, unknown> }
+const { title, description, breadcrumb, noindex = false, schema } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const path = Astro.url.pathname;
 const nav = [['/packages/', 'بسته‌ها'], ['/compare/', 'مقایسه'], ['/tools/', 'محاسبه‌گرها'], ['/guide/', 'راهنما']];
 const structured = breadcrumb ? {
   '@context': 'https://schema.org', '@type': 'BreadcrumbList',
   itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'گیگ‌یار', item: Astro.site?.href },
+    { '@type': 'ListItem', position: 1, name: 'بسته‌سنج', item: Astro.site?.href },
     { '@type': 'ListItem', position: 2, name: breadcrumb, item: canonical },
   ],
 } : {
-  '@context': 'https://schema.org', '@type': 'WebSite', name: 'گیگ‌یار', alternateName: 'GigYar',
-  url: Astro.site?.href, inLanguage: 'fa-IR',
+  // The home page tells search engines the site's name (shown above results) and who publishes it.
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebSite', '@id': `${Astro.site?.href}#website`, url: Astro.site?.href, inLanguage: 'fa-IR',
+      name: 'بسته‌سنج', alternateName: ['BasteSanj', 'بسته سنج'], publisher: { '@id': `${Astro.site?.href}#organization` },
+    },
+    {
+      '@type': 'Organization', '@id': `${Astro.site?.href}#organization`, url: Astro.site?.href,
+      name: 'بسته‌سنج', alternateName: 'BasteSanj', logo: new URL('/app/icon-512.png', Astro.site).href,
+      sameAs: ['https://github.com/bastesanj/bastesanj.github.io'],
+    },
+  ],
 };
 ---
 <!doctype html>
@@ -36,21 +49,26 @@ const structured = breadcrumb ? {
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="apple-touch-icon" href="/app/apple-touch-icon.png" />
-    <meta name="apple-mobile-web-app-title" content="گیگ‌یار" />
+    <meta name="apple-mobile-web-app-title" content="بسته‌سنج" />
+    <meta name="application-name" content="بسته‌سنج" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="fa_IR" />
-    <meta property="og:site_name" content="گیگ‌یار" />
+    <meta property="og:site_name" content="بسته‌سنج" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={new URL('/social.png', Astro.site).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="بسته‌سنج: مقایسه قیمت بسته اینترنت همه اپراتورها" />
     <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
     <script is:inline>
       try {
-        const stored = localStorage.getItem('gigyar-theme');
+        const stored = localStorage.getItem('bastesanj-theme');
         if (stored === 'dark' || stored === 'light') document.documentElement.dataset.theme = stored;
       } catch {}
       // data-app: 'installed' inside the installed app, 'installable' where an install button or guide helps.
@@ -82,7 +100,7 @@ const structured = breadcrumb ? {
           {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? 'page' : undefined}>{label}</a>)}
         </nav>
         <div class="top-actions">
-          <a class="install-button" href="/install/" data-install aria-label="نصب اپ گیگ‌یار"><Download size={18} aria-hidden="true" /><span>نصب اپ</span></a>
+          <a class="install-button" href="/install/" data-install aria-label="نصب اپ بسته‌سنج"><Download size={18} aria-hidden="true" /><span>نصب اپ</span></a>
           <button class="icon-button theme-button" type="button" aria-label="تغییر حالت روشن و تاریک" id="theme-toggle">
             <Moon size={19} className="moon-icon" aria-hidden="true" /><Sun size={19} className="sun-icon" aria-hidden="true" />
           </button>
@@ -97,9 +115,13 @@ const structured = breadcrumb ? {
     <footer>
       <div class="wrap footer-row">
         <div><Logo footer /><p>هوشمندانه و به صرفه بسته اینترنت بخر</p></div>
-        <nav aria-label="پیوندهای گیگ‌یار">
+        <nav aria-label="پیوندهای بسته‌سنج">
           <a href="/about/">درباره پروژه</a><a href="/install/">نصب اپ</a><a href="/api/">API داده‌ها</a><a href="/report/">گزارش و مشارکت</a>
-          <a href="https://github.com/gigyar/gigyar.github.io"><GitFork size={16} aria-hidden="true" /> گیت‌هاب</a>
+          <a href="https://github.com/bastesanj/bastesanj.github.io"><GitFork size={16} aria-hidden="true" /> گیت‌هاب</a>
+        </nav>
+        <nav class="footer-operators" aria-label="قیمت بسته اینترنت هر اپراتور">
+          <strong>قیمت بسته اینترنت</strong>
+          {operatorIds.map(op => <a href={`/operator/${op}/`}>{operators[op].name}</a>)}
         </nav>
       </div>
     </footer>
@@ -129,7 +151,7 @@ const structured = breadcrumb ? {
         const root = document.documentElement;
         const effective = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         root.dataset.theme = effective === 'dark' ? 'light' : 'dark';
-        try { localStorage.setItem('gigyar-theme', root.dataset.theme); } catch {}
+        try { localStorage.setItem('bastesanj-theme', root.dataset.theme); } catch {}
       });
     </script>
   </body>

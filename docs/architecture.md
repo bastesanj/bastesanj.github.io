@@ -21,7 +21,7 @@ Each operator is planned separately. Packages the SIM can buy become offers. Two
 A backward dynamic program over a time grid of 3 hours (6 hours above 120 days) then finds the cheapest sequence of bundles that covers the period: `V[s] = min(price + λ + V[s + lifetime])`. Non-repeatable offers are tracked exactly with a small mixed-radix state. Night-only and morning-only packs run as separate re-purchase tracks next to the main sequence, and every combination of tracks is evaluated. `λ` is the money one purchase occasion is worth:
 
 - **ارزان‌ترین (cheapest)**: `λ ≈ 0`, the exact minimum cost.
-- **پیشنهاد گیگ‌یار (recommended)**: `λ` is 5% of the cheapest monthly cost, clamped to 3,000–25,000 toman. The plan is also shaped as a routine (one bundle bought repeatedly, then the best tail) when that costs at most 1% more.
+- **پیشنهاد بسته‌سنج (recommended)**: `λ` is 5% of the cheapest monthly cost, clamped to 3,000–25,000 toman. The plan is also shaped as a routine (one bundle bought repeatedly, then the best tail) when that costs at most 1% more.
 - **کم‌دردسرترین (fewest purchases)**: `λ` doubles until the plan stops getting simpler or costs more than 25% above the cheapest plan.
 
 Only plans that differ meaningfully are shown. The cheapest plan is shown next to the recommendation only when it saves at least 2% (and 5,000 toman). Savings are reported against the obvious choice: the cheapest 30-day (7-day for short periods) package that covers the usage on its own, bought every month.
@@ -32,7 +32,7 @@ The budget calculator bisects the monthly usage whose cheapest plan fits a month
 
 ## Installable app and offline use
 
-`public/manifest.webmanifest` and the icons in `public/app/` let browsers install the site as an app; `node scripts/app-icons.mjs` renders the icons again from `public/icon.svg`. Chrome, Edge and Samsung Internet hand over their install prompt, so the header's install button and the one on `/install/` open it directly. Elsewhere the button is a link to `/install/`, which opens the steps for the visitor's device (Safari has no prompt, so iPhone and iPad users add the site from the share sheet). The header button shows on phones and tablets, and on desktop only once the browser offers to install; inside the installed app it is hidden.
+`public/manifest.webmanifest` and the icons in `public/app/` let browsers install the site as an app; `node scripts/app-icons.mjs` renders the icons again from `public/icon.svg`, and `node scripts/social-image.mjs` renders `public/social.png`, the preview shown when a page is shared. Chrome, Edge and Samsung Internet hand over their install prompt, so the header's install button and the one on `/install/` open it directly. Elsewhere the button is a link to `/install/`, which opens the steps for the visitor's device (Safari has no prompt, so iPhone and iPad users add the site from the share sheet). The header button shows on phones and tablets, and on desktop only once the browser offers to install; inside the installed app it is hidden.
 
 `public/sw.js` keeps the pages a visitor has opened available offline, for example when their package has just run out. It caches only what the visitor's own browser loaded, plus the planner worker, which pages that can plan hand over as soon as they open, so a quiz opened once can still compute plans offline. Nothing else is downloaded ahead of time.
 

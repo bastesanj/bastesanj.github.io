@@ -17,7 +17,7 @@ export const MAX_MONTHLY_GB = 2000;
 const CHEAP = 0.001;
 
 export const resultLabels: Record<Preference, string> = {
-  balanced: 'پیشنهاد گیگ‌یار', cheap: 'ارزان‌ترین', easy: 'کم‌دردسرترین',
+  balanced: 'پیشنهاد بسته‌سنج', cheap: 'ارزان‌ترین', easy: 'کم‌دردسرترین',
 };
 
 export function validProfile(profile: Profile) {

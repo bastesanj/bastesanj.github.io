@@ -77,7 +77,7 @@ export default function PlanView({ plan, baseline, start, intro }: { plan: Plan;
   }
 
   function telegram() {
-    const text = saved ? `با گیگ‌یار هزینه اینترنتم ${toman(saved.amount)} کمتر شد.` : 'برنامه خرید اینترنت من در گیگ‌یار';
+    const text = saved ? `با بسته‌سنج هزینه اینترنتم ${toman(saved.amount)} کمتر شد.` : 'برنامه خرید اینترنت من در بسته‌سنج';
     window.open(`https://t.me/share/url?url=${encodeURIComponent(link())}&text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
   }
 

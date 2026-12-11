@@ -115,7 +115,7 @@ function OperatorPlans({ data, profile, start, preference, programs, offer }: {
   const check = <CheckFirst data={data} plan={selected?.plan ?? null} profile={profile} programs={programs} offer={offer} />;
   if (!selected) {
     return <>
-      <p className="notice">برای {gb(profile.monthlyGb * 1024)} در ماه روی سیم‌کارت {simLabel[data.sim]} {name}، بسته مناسبی در داده‌های گیگ‌یار نیست.
+      <p className="notice">برای {gb(profile.monthlyGb * 1024)} در ماه روی سیم‌کارت {simLabel[data.sim]} {name}، بسته مناسبی در داده‌های بسته‌سنج نیست.
         {data.sim === 'data' && ' بسته‌های سیم‌کارت دیتا فعلاً فقط برای رایتل ثبت شده‌اند.'}</p>
       {check}
     </>;
@@ -213,7 +213,7 @@ export default function Results({ result, profile, start, preference, programs, 
           </tbody>
         </table>
       </div>
-      <p className="table-note">برای دیدن برنامه هر اپراتور روی نامش بزن. هزینه‌ها مال «پیشنهاد گیگ‌یار» هر اپراتور است.</p>
+      <p className="table-note">برای دیدن برنامه هر اپراتور روی نامش بزن. هزینه‌ها مال «پیشنهاد بسته‌سنج» هر اپراتور است.</p>
     </section>}
     <OperatorPlans key={operator} data={current} profile={profile} start={start} preference={preference} programs={programs} offer={offer} />
   </>;

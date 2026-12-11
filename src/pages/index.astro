@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PriceChart from '../components/PriceChart.astro';
 import { Offer } from '../components/Offers';
 import { finalPrice, operators, operatorStyle, totalMb } from '../lib/catalog';
-import { active, byUnitPrice, history, lastUpdated, metadata, operatorIds, programs, regular, statistics } from '../lib/data';
+import { active, byUnitPrice, dataYear, history, lastUpdated, metadata, operatorIds, programs, regular, statistics } from '../lib/data';
 import { fa, gb, persianDate, toman } from '../lib/format';
 
 const cheapest = [...regular].sort((a, b) => finalPrice(a)! - finalPrice(b)!)[0];
@@ -19,19 +19,19 @@ const picks = [
 ];
 const steps = [
   { icon: Signal, title: 'خط و مصرفت رو بگو', text: 'با چند سؤال کوتاه، حجم و ساعات مصرفت را مشخص کن.' },
-  { icon: Layers3, title: 'ترکیب‌ها رو بسنج', text: 'گیگ‌یار اعتبار بسته‌ها و مصرفت را در طول دوره شبیه‌سازی می‌کند.' },
+  { icon: Layers3, title: 'ترکیب‌ها رو بسنج', text: 'بسته‌سنج اعتبار بسته‌ها و مصرفت را در طول دوره شبیه‌سازی می‌کند.' },
   { icon: CalendarDays, title: 'برنامه خریدت رو بگیر', text: 'ببین چه بسته‌ای را چه روزی بخری و از کجا فعالش کنی.' },
 ];
 const changes = history.filter(item => item.type !== 'added').slice(-3).reverse();
 const quick = [['6', '۶ گیگ'], ['10', '۱۰ گیگ'], ['20', '۲۰ گیگ'], ['50', '۵۰ گیگ'], ['80', '۸۰ گیگ']];
 const offers = programs.filter(item => item.kind === 'personal' || item.kind === 'code');
 ---
-<Base title="گیگ‌یار | ارزان‌ترین بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل" description="بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل را مقایسه کن. گیگ‌یار بر اساس مصرف، ساعت و مدت، برنامه خرید بسته اینترنت می‌سازد.">
+<Base title={`ارزان‌ترین بسته اینترنت همراه اول، ایرانسل و رایتل ${dataYear} | بسته‌سنج`} description={`قیمت ${fa(active.length)} بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل را مقایسه کن. بسته‌سنج بر اساس مصرف، ساعت و مدت، ارزان‌ترین برنامه خرید را می‌سازد؛ رایگان و بدون ثبت‌نام.`}>
   <div class="hero-band"><section class="wrap hero">
     <div class="hero-copy">
       <div class="eyebrow"><Sparkles size={16} aria-hidden="true" /> انتخاب بسته اینترنت موبایل</div>
-      <h1>قبل از خرید بسته،<br/><em>هزینه رو حساب کن.</em></h1>
-      <p>به گیگ‌یار بگو چقدر و چه ساعتی اینترنت مصرف می‌کنی. بسته‌های {fa(operatorIds.length)} اپراتور را در طول دوره کنار هم می‌چینیم تا ببینی دقیقاً چه بخری، کی بخری و کدام بسته‌ها را اصلاً نخری.</p>
+      <h1>قبل از خرید اینترنت،<br/><em>هزینه رو حساب کن.</em></h1>
+      <p>به بسته‌سنج بگو چقدر و چه ساعتی اینترنت مصرف می‌کنی. بسته‌های {fa(operatorIds.length)} اپراتور را در طول دوره کنار هم می‌چینیم تا ببینی دقیقاً چه بخری، کی بخری و کدام بسته‌ها را اصلاً نخری.</p>
       <div class="hero-actions">
         <a href="/quiz/" class="button button-primary">پیدا کردن بسته مناسب <ArrowLeft size={20} aria-hidden="true" /></a>
         <a href="/packages/" class="button button-secondary">قیمت بسته‌ها <ArrowUpLeft size={17} aria-hidden="true" /></a>
@@ -70,7 +70,7 @@ const offers = programs.filter(item => item.kind === 'personal' || item.kind ===
 
   {offers.length > 0 && <section class="wrap home-section home-offers" aria-labelledby="offers-title">
     <div class="section-heading"><div><h2 id="offers-title">قبل از هر خریدی، پیشنهاد اختصاصی خطت را ببین</h2>
-      <p>این بسته‌ها برای هر شماره فرق می‌کنند و معمولاً از بسته‌های عمومی ارزان‌ترند. اگر نبودند، برنامه گیگ‌یار را بخر.</p></div></div>
+      <p>این بسته‌ها برای هر شماره فرق می‌کنند و معمولاً از بسته‌های عمومی ارزان‌ترند. اگر نبودند، برنامه بسته‌سنج را بخر.</p></div></div>
     <ul class="offer-list">{offers.map(item => <Offer program={item} badge />)}</ul>
   </section>}
 

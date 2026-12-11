@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "GigYar Catalog v1",
+  "title": "BasteSanj Catalog v1",
   "type": "object",
   "required": [
     "version",

@@ -40,7 +40,7 @@ def fetch(operator, url, query=False, **headers):
     if not official_url(operator, url, query):
         raise ValueError("Unexpected source URL")
     request = Request(url, headers={
-        "User-Agent": "GigYar/1.0 (+https://gigyar.github.io/about/)",
+        "User-Agent": "BasteSanj/1.0 (+https://bastesanj.github.io/about/)",
         "Accept-Language": "fa", **headers,
     })
     context = truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)

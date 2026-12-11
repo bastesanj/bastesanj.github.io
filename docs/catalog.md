@@ -30,7 +30,7 @@ python -m scripts.catalog refresh --operator rightel
 
 Refresh checks each operator independently and validates each candidate catalog before replacing its records. A timeout, blocked access, malformed feed or unexpectedly large drop keeps the previous valid list and last successful check timestamp. Deletion requires two healthy complete observations that are at least six hours apart. Manual imports are partial observations, preserve unseen rows and mark input as reviewed. Review provenance before importing. User issue submissions do not become source files automatically.
 
-Inspect the diff and verify representative entries before committing a manual snapshot. For copying the latest published catalog to a local branch, download the last successful workflow's `gigyar-catalog` artifact to a temporary location, run `python -m scripts.catalog restore --input /path/to/catalog.json`, validate, and review the diff before committing under your own identity. This preserves observed history across the artifact expiry window. Rights and attribution are covered in the [data policy](data-policy.md).
+Inspect the diff and verify representative entries before committing a manual snapshot. For copying the latest published catalog to a local branch, download the last successful workflow's `bastesanj-catalog` artifact to a temporary location, run `python -m scripts.catalog restore --input /path/to/catalog.json`, validate, and review the diff before committing under your own identity. This preserves observed history across the artifact expiry window. Rights and attribution are covered in the [data policy](data-policy.md).
 
 
 ## ورود دادهٔ تأییدشدهٔ رایتل

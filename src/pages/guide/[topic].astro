@@ -6,7 +6,7 @@ import { guides } from '../../lib/guides';
 export const getStaticPaths = () => Object.entries(guides).map(([topic, guide]) => ({ params: { topic }, props: { guide } }));
 const { guide } = Astro.props;
 ---
-<Base title={`${guide.title} | گیگ‌یار`} description={guide.intro} breadcrumb={guide.title}>
+<Base title={`${guide.title} | بسته‌سنج`} description={guide.intro} breadcrumb={guide.title}>
   <PageHead title={guide.title} description={guide.intro} />
   <section class="wrap prose">
     {guide.facts.map(([title, description]) => <><h2>{title}</h2><p>{description}</p></>)}

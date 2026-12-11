@@ -3,10 +3,10 @@ import Base from '../layouts/Base.astro';
 import PageHead from '../components/PageHead.astro';
 import PriceChart from '../components/PriceChart.astro';
 import DirectCompare from '../components/DirectCompare';
-import { active } from '../lib/data';
+import { active, dataYear } from '../lib/data';
 import { finalPrice } from '../lib/catalog';
 ---
-<Base title="مقایسه قیمت بسته اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل | گیگ‌یار" description="مقایسه میانگین و میانه قیمت هر گیگ، و بررسی حجم، اعتبار و قیمت نهایی دو بسته کنار هم." breadcrumb="مقایسه بسته‌ها">
+<Base title={`مقایسه قیمت بسته اینترنت همراه اول، ایرانسل و رایتل ${dataYear} | بسته‌سنج`} description="مقایسه میانه قیمت هر گیگ همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل، و مقایسه حجم، اعتبار و قیمت نهایی دو بسته کنار هم." breadcrumb="مقایسه بسته‌ها">
   <PageHead title="مقایسه بسته‌های اینترنت" description="قیمت هر گیگ بازار را ببین یا دو بسته را بر اساس اعتبار، حجم و قیمت نهایی مقایسه کن." />
   <div class="wrap split">
     <section class="panel"><h2>میانه قیمت هر گیگ به تومان</h2><PriceChart />

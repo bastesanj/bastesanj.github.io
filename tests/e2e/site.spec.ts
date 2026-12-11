@@ -38,7 +38,7 @@ test('catalog filters, comparison and missing source state', async ({ page }) =>
   await page.getByLabel('جست‌وجو').fill('۵۰');
   await expect(page.locator('tbody tr:visible').first()).toBeVisible();
   expect(await page.locator('tbody tr:visible:not([data-operator=irancell])').count()).toBe(0);
-  await page.getByLabel('جست‌وجو').fill('عبارت ناموجود گیگ‌یار');
+  await page.getByLabel('جست‌وجو').fill('عبارت ناموجود بسته‌سنج');
   await expect(page.getByText('بسته‌ای با این فیلترها پیدا نشد.')).toBeVisible();
   await page.goto('/compare/');
   await page.getByRole('combobox', { name: 'بسته اول' }).selectOption({ index: 1 });
@@ -71,7 +71,7 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   await next(page);
   await page.getByRole('radio', { name: /^تقریباً هیچ/ }).check();
   await next(page);
-  await expect(page.getByRole('radio', { name: /^پیشنهاد متعادل گیگ‌یار/ })).toBeChecked();
+  await expect(page.getByRole('radio', { name: /^پیشنهاد متعادل بسته‌سنج/ })).toBeChecked();
   await page.getByRole('button', { name: 'دیدن برنامه خرید' }).click();
   await expect(page.getByRole('heading', { name: 'برنامه خرید تو' })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole('heading', { name: 'چه بخری و کی' })).toBeVisible();
@@ -81,10 +81,10 @@ test('quiz restores state, plans purchases, warns, exports and shares results', 
   await expect(page.getByRole('heading', { name: 'این بسته‌ها را برای مصرفت نخر' })).toBeVisible();
   const calendar = page.waitForEvent('download');
   await page.getByRole('button', { name: 'یادآوری تقویم' }).click();
-  expect((await calendar).suggestedFilename()).toBe('gigyar-plan.ics');
+  expect((await calendar).suggestedFilename()).toBe('bastesanj-plan.ics');
   const image = page.waitForEvent('download');
   await page.getByRole('button', { name: 'کارت تصویری' }).click();
-  expect((await image).suggestedFilename()).toBe('gigyar-result.png');
+  expect((await image).suggestedFilename()).toBe('bastesanj-result.png');
   await page.getByRole('button', { name: 'کپی پیوند' }).click();
   await expect(page.getByText('پیوند نتیجه کپی شد.')).toBeVisible();
   const url = await page.evaluate(() => navigator.clipboard.readText());
@@ -126,14 +126,14 @@ test('usage estimate passes a volume and budget finds a real plan', async ({ pag
 
 test('installs as a web app and keeps visited pages working offline', async ({ page, context, request, isMobile }) => {
   const manifest = await (await request.get('/manifest.webmanifest')).json();
-  expect(manifest).toMatchObject({ short_name: 'گیگ‌یار', start_url: '/', display: 'standalone' });
+  expect(manifest).toMatchObject({ short_name: 'بسته‌سنج', start_url: '/', display: 'standalone' });
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok()).toBe(true);
   expect((await request.get('/sw.js')).ok()).toBe(true);
 
   await page.goto('/install/');
-  await expect(page.getByRole('heading', { name: 'نصب گیگ‌یار روی گوشی' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'نصب بسته‌سنج روی گوشی' })).toBeVisible();
   // Phones get the header button and their own steps opened; desktop browsers show the button only once they offer to install.
-  await expect(page.getByRole('link', { name: 'نصب اپ گیگ‌یار' })).toBeVisible({ visible: isMobile });
+  await expect(page.getByRole('link', { name: 'نصب اپ بسته‌سنج' })).toBeVisible({ visible: isMobile });
   await expect(page.locator(isMobile ? '#install-android' : '#install-desktop')).toHaveAttribute('open', '');
 
   await page.goto('/quiz/');

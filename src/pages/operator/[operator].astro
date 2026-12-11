@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
 import PackTable from '../../components/PackTable.astro';
 import { Offer } from '../../components/Offers';
-import { metadata, operatorIds, packages, programs, statistics } from '../../lib/data';
+import { dataYear, metadata, operatorIds, packages, programs, statistics } from '../../lib/data';
 import { operators, type Operator } from '../../lib/catalog';
 import { fa, persianDate, toman } from '../../lib/format';
 
@@ -22,9 +22,13 @@ const labels: Record<Operator, string> = {
   samantel: 'بسته‌های اینترنت عمومی، شبانه و نذر آب سامانتل برای سیم‌کارت اعتباری و دائمی، از یک‌روزه تا یک‌ساله، با قیمت نهایی همراه مالیات.',
 };
 const name = `قیمت بسته اینترنت ${op.name}`;
+// People search for an operator's packages with the year and the dial code («قیمت و کد بسته اینترنت ایرانسل ۱۴۰۵»).
+const hasCodes = packages.some(item => item.operator === id && item.ussd);
+const title = `${hasCodes ? 'قیمت و کد' : 'قیمت'} بسته اینترنت ${op.name} ${dataYear} | بسته‌سنج`;
+const description = `${labels[id]} ${fa(stat.active)} بسته فعال${state.lastSuccess ? `، آخرین بررسی ${persianDate(state.lastSuccess)}` : ''}.`;
 const offers = programs.filter(item => item.operator === id);
 ---
-<Base title={`${name} | گیگ‌یار`} description={labels[id]} breadcrumb={op.name}>
+<Base title={title} description={description} breadcrumb={op.name}>
   <PageHead title={name} description={labels[id]} operator={id} />
   <div class="wrap">
     <div class="panel">
@@ -41,6 +45,6 @@ const offers = programs.filter(item => item.operator === id);
     <div class="home-section">
       <PackTable rows={packages.filter(item => item.operator === id)} filters />
     </div>
-    <div class="hero-actions"><a class="button" href="/quiz/">برنامه خرید با گیگ‌یار</a><a class="button button-secondary" href="/compare/">مقایسه اپراتورها</a></div>
+    <div class="hero-actions"><a class="button" href="/quiz/">برنامه خرید با بسته‌سنج</a><a class="button button-secondary" href="/compare/">مقایسه اپراتورها</a></div>
   </div>
 </Base>

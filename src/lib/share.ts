@@ -83,7 +83,7 @@ export function calendarText(plan: Plan, start: string, generated = Date.now()) 
     const price = purchases.reduce((sum, item) => sum + item.price, 0);
     return [
       'BEGIN:VEVENT',
-      `UID:${plan.operator}-${at}-${index}@gigyar.github.io`,
+      `UID:${plan.operator}-${at}-${index}@bastesanj.github.io`,
       `DTSTAMP:${isoIcs(generated)}`,
       `DTSTART;VALUE=DATE:${isoDay(at).replace(/-/g, '')}`,
       `SUMMARY:${escapeIcs('خرید بسته اینترنت: ' + names)}`,
@@ -92,12 +92,12 @@ export function calendarText(plan: Plan, start: string, generated = Date.now()) 
       'END:VEVENT',
     ];
   });
-  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GigYar//Purchase planner//FA',
+  return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//BasteSanj//Purchase planner//FA',
     'CALSCALE:GREGORIAN', ...events, 'END:VCALENDAR'].map(foldIcs).join('\r\n') + '\r\n';
 }
 
 export function downloadCalendar(plan: Plan, start: string) {
-  download(new Blob([calendarText(plan, start)], { type: 'text/calendar;charset=utf-8' }), 'gigyar-plan.ics');
+  download(new Blob([calendarText(plan, start)], { type: 'text/calendar;charset=utf-8' }), 'bastesanj-plan.ics');
 }
 
 export async function downloadCard(plan: Plan, baseline: Baseline | null) {
@@ -116,7 +116,7 @@ export async function downloadCard(plan: Plan, baseline: Baseline | null) {
   ctx.textAlign = 'right';
   ctx.font = '800 52px "Vazirmatn Variable", sans-serif';
   ctx.fillStyle = '#ddf9e8';
-  ctx.fillText('گیگ‌یار', 949, 190);
+  ctx.fillText('بسته‌سنج', 949, 190);
   const saved = savings(plan, baseline);
   ctx.fillStyle = '#a5dcc0';
   ctx.font = '500 31px "Vazirmatn Variable", sans-serif';
@@ -125,14 +125,14 @@ export async function downloadCard(plan: Plan, baseline: Baseline | null) {
   ctx.font = '800 62px "Vazirmatn Variable", sans-serif';
   ctx.fillText(toman(saved ? saved.amount : plan.cost), 949, 370);
   ctx.font = '500 32px "Vazirmatn Variable", sans-serif';
-  ctx.fillText(`${gb(plan.demandMb)} در ${fa(plan.days)} روز · ${fa(plan.occasions)} بار خرید`, 949, 480);
+  ctx.fillText(`${gb(plan.demandMb)} در ${fa(plan.days)} روز، ${fa(plan.occasions)} بار خرید`, 949, 480);
   if (saved) ctx.fillText(`${fa(saved.percent)}٪ کمتر از خرید بسته ماهانه معمول`, 949, 540);
   ctx.textAlign = 'left';
   ctx.direction = 'ltr';
   ctx.fillStyle = '#b7e4ce';
   ctx.font = '500 25px sans-serif';
-  ctx.fillText('gigyar.github.io', 70, 666);
+  ctx.fillText('bastesanj.github.io', 70, 666);
   const blob = await new Promise<Blob | null>(resolve => canvas.toBlob(resolve, 'image/png'));
   if (!blob) throw new Error('Image export unavailable');
-  download(blob, 'gigyar-result.png');
+  download(blob, 'bastesanj-result.png');
 }

@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import PageHead from '../../components/PageHead.astro';
+import { lastUpdated } from '../../lib/data';
 const endpoints = [
   ['packages', 'همه رکوردهای بسته‌ها'], ['mci', 'بسته‌ها و وضعیت داده همراه اول'],
   ['irancell', 'بسته‌ها و وضعیت داده ایرانسل'], ['rightel', 'بسته‌ها و وضعیت داده رایتل'],
@@ -8,18 +9,30 @@ const endpoints = [
   ['statistics', 'آمار بسته‌های عادی'], ['history', 'رویدادهای ثبت و تغییر'], ['metadata', 'تازگی داده‌ها و برنامه‌های اختصاصی'],
   ['catalog.schema', 'طرح JSON Schema مجموعه داده'],
 ];
+const site = Astro.site!;
+const dataset = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'قیمت بسته‌های اینترنت همراه در ایران', alternateName: 'Iran mobile internet package prices',
+  description: 'قیمت نهایی، حجم، مدت اعتبار، ساعت مصرف، مالیات و منبع رسمی بسته‌های اینترنت همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل، با تاریخ آخرین بررسی هر اپراتور و تاریخچه تغییر قیمت‌ها. داده هر شش ساعت با فهرست رسمی اپراتورها بررسی می‌شود.',
+  url: new URL('/api/', site).href, inLanguage: 'fa-IR', isAccessibleForFree: true,
+  keywords: ['بسته اینترنت', 'قیمت اینترنت همراه', 'همراه اول', 'ایرانسل', 'رایتل', 'شاتل موبایل', 'آپتل', 'سامانتل'],
+  spatialCoverage: { '@type': 'Place', name: 'ایران' },
+  creator: { '@type': 'Organization', name: 'بسته‌سنج', url: site.href },
+  ...(lastUpdated && { dateModified: lastUpdated }),
+  distribution: [{ '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: new URL('/api/v1/packages.json', site).href }],
+};
 ---
-<Base title="API رایگان قیمت بسته اینترنت موبایل | گیگ‌یار" description="مستندات Static JSON API بسته‌های اینترنت موبایل همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل با مثال استفاده." breadcrumb="API داده‌ها">
-  <PageHead title="API داده‌های گیگ‌یار" description="داده نسخه ۱ از مسیرهای ثابت JSON در دسترس است. همان داده‌ای که سایت با آن ساخته می‌شود." />
+<Base schema={dataset} title="API رایگان قیمت بسته اینترنت موبایل | بسته‌سنج" description="مستندات Static JSON API بسته‌های اینترنت موبایل همراه اول، ایرانسل، رایتل، شاتل موبایل، آپتل و سامانتل با مثال استفاده." breadcrumb="API داده‌ها">
+  <PageHead title="API داده‌های بسته‌سنج" description="داده نسخه ۱ از مسیرهای ثابت JSON در دسترس است. همان داده‌ای که سایت با آن ساخته می‌شود." />
   <section class="wrap prose">
     <ul>{endpoints.map(([id, label]) => <li><a href={`/api/v1/${id}.json`} dir="ltr">/api/v1/{id}.json</a> · {label}</li>)}</ul>
     <h2>نمونه با جاوااسکریپت</h2>
-    <pre><code>{`const res = await fetch('https://gigyar.github.io/api/v1/packages.json');
+    <pre><code>{`const res = await fetch('https://bastesanj.github.io/api/v1/packages.json');
 if (!res.ok) throw new Error('Catalog unavailable');
 const { packages } = await res.json();
 const publicPlans = packages.filter(p => p.status === 'active' && p.kind === 'regular');`}</code></pre>
     <h2>واحدها و تازگی داده</h2>
     <p>قیمت‌ها به تومان‌اند. برای قیمت نهایی، <code>taxStatus</code> و <code>taxBasisPoints</code> را بررسی کن. زمان‌های API به UTC و حجم‌ها به مگابایت‌اند. وضعیت و زمان بررسی از <code>metadata.json</code> قابل دریافت است.</p>
-    <p>GitHub Pages برای این مسیرها دسترسی CORS عمومی می‌دهد، پس می‌توانی JSON را از یک سایت دیگر هم دریافت کنی. <a href="https://github.com/gigyar/gigyar.github.io/blob/main/docs/data-policy.md">شرایط استفاده از داده‌ها</a></p>
+    <p>GitHub Pages برای این مسیرها دسترسی CORS عمومی می‌دهد، پس می‌توانی JSON را از یک سایت دیگر هم دریافت کنی. <a href="https://github.com/bastesanj/bastesanj.github.io/blob/main/docs/data-policy.md">شرایط استفاده از داده‌ها</a></p>
   </section>
 </Base>

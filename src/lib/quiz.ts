@@ -4,7 +4,7 @@ import { MAX_MONTHLY_GB } from './planner/index';
 import type { Preference, Profile } from './planner/types';
 
 const all = Object.keys(operators) as Operator[];
-export const STORAGE = 'gigyar-quiz-v2';
+export const STORAGE = 'bastesanj-quiz-v2';
 
 export const defaultAnswers = {
   step: 0,
@@ -52,7 +52,7 @@ export const mornings: readonly Choice[] = [
   ['0', 'مهم نیست یا کم'], ['15', 'کمی'], ['30', 'حدود یک‌سوم'], ['50', 'حدود نصف'],
 ];
 export const preferences: readonly Choice[] = [
-  ['balanced', 'پیشنهاد متعادل گیگ‌یار', 'هزینه کم بدون خریدهای پشت سر هم'],
+  ['balanced', 'پیشنهاد متعادل بسته‌سنج', 'هزینه کم بدون خریدهای پشت سر هم'],
   ['cheap', 'کمترین هزینه', 'حتی اگر لازم باشد بیشتر بسته بخرم'],
   ['easy', 'کمترین دفعات خرید', 'کمی گران‌تر، ولی با خیال راحت'],
 ];

@@ -82,7 +82,6 @@ export default function Quiz({ packages, programs = [] }: { packages: Package[];
     let stored: Answers;
     try {
       stored = parseStored(localStorage.getItem(STORAGE));
-      localStorage.removeItem('gigyar-quiz-v1');
     } catch {
       stored = { ...defaultAnswers };
     }
@@ -225,7 +224,7 @@ export default function Quiz({ packages, programs = [] }: { packages: Package[];
     return <section className="panel quiz quiz-result">
       <div className="result-top">
         <div>
-          <p className="kicker"><Sparkles size={15} aria-hidden="true" /> نتیجه گیگ‌یار</p>
+          <p className="kicker"><Sparkles size={15} aria-hidden="true" /> نتیجه بسته‌سنج</p>
           <h2 ref={heading} tabIndex={-1}>برنامه خرید تو</h2>
           <p className="result-sub">{gb(result.monthlyGb * 1024)} در ماه · {fa(result.days)} روز از {persianDate(`${start}T12:00:00+03:30`)}
             {profile.nightShare > 0 && ` · ${fa(Math.round(profile.nightShare * 100))}٪ ساعت ۲ تا ۷ صبح`}</p>
@@ -283,7 +282,7 @@ export default function Quiz({ packages, programs = [] }: { packages: Package[];
           </label>)}
         </div>
       </details>}
-      {a.sim === 'data' && <p className="notice">در داده‌های فعلی گیگ‌یار فقط رایتل بسته مخصوص سیم‌کارت دیتا و مودم دارد. برای بقیه اپراتورها، پیشنهادهای ویژه مودم را در نتیجه نشانت می‌دهیم.</p>}
+      {a.sim === 'data' && <p className="notice">در داده‌های فعلی بسته‌سنج فقط رایتل بسته مخصوص سیم‌کارت دیتا و مودم دارد. برای بقیه اپراتورها، پیشنهادهای ویژه مودم را در نتیجه نشانت می‌دهیم.</p>}
     </>,
     <>
       <Options id="volume" value={a.volume} items={volumes} change={value => update('volume', value)}

@@ -1,9 +1,9 @@
-// GigYar's service worker keeps the pages a visitor has opened available offline, for example when their
+// BasteSanj's service worker keeps the pages a visitor has opened available offline, for example when their
 // internet package has just run out. Pages and data come from the network first; only when it fails, or gives
 // no answer within a few seconds, is the copy from the visitor's last visit shown (and the fresh one stored for
 // next time). Build assets have hashed names, never change and come from the cache.
-const PAGES = 'gigyar-pages-v1';
-const ASSETS = 'gigyar-assets-v1';
+const PAGES = 'bastesanj-pages-v1';
+const ASSETS = 'bastesanj-assets-v1';
 const LIMITS = { [PAGES]: 80, [ASSETS]: 150 };
 // A line whose package ran out often leaves requests hanging instead of failing.
 const SLOW_MS = 6000;
@@ -24,7 +24,7 @@ async function store(url, response) {
 }
 
 const offline = () => new Response(`<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width"><title>بدون اینترنت | گیگ‌یار</title><style>
+<meta name="viewport" content="width=device-width"><title>بدون اینترنت | بسته‌سنج</title><style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;box-sizing:border-box;font-family:system-ui,sans-serif;
 line-height:1.9;text-align:center;background:#f7f9f5;color:#14241c}a{color:#047956;font-weight:700}
 button{margin-top:10px;padding:10px 18px;border-radius:12px;border:1px solid #cfe3d6;background:#fff;color:inherit;font:inherit;cursor:pointer}
@@ -37,7 +37,7 @@ button{margin-top:10px;padding:10px 18px;border-radius:12px;border:1px solid #cf
 self.addEventListener('install', () => self.skipWaiting());
 
 self.addEventListener('activate', event => event.waitUntil((async () => {
-  for (const name of await caches.keys()) if (name.startsWith('gigyar-') && !(name in LIMITS)) await caches.delete(name);
+  for (const name of await caches.keys()) if (name.startsWith('bastesanj-') && !(name in LIMITS)) await caches.delete(name);
   await self.clients.claim();
 })()));
 

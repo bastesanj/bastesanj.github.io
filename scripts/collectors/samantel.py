@@ -34,7 +34,7 @@ EXTRA = {
 # packages double, and the list keeps the plain volume, so badged packages are
 # kept out of plans (promo) instead of being planned or warned about wrongly.
 DOUBLED = ("سامانتل در صفحه خرید روی این بسته نشان «دو برابر» گذاشته، ولی در فهرستش همین حجم را ثبت کرده است. "
-           "چون حجم نهایی روشن نیست، گیگ‌یار آن را در برنامه خرید حساب نمی‌کند؛ موقع خرید حجم را ببین.")
+           "چون حجم نهایی روشن نیست، بسته‌سنج آن را در برنامه خرید حساب نمی‌کند؛ موقع خرید حجم را ببین.")
 NAMES = {"": "", "nazr": " نذر آب", "night": " شبانه"}
 
 

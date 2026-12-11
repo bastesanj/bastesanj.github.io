@@ -6,7 +6,7 @@ const manifest = JSON.parse(readFileSync('public/manifest.webmanifest', 'utf8'))
 
 describe('installable web app', () => {
   it('has the manifest fields browsers need to offer installation', () => {
-    expect(manifest).toMatchObject({ short_name: 'گیگ‌یار', start_url: '/', scope: '/', display: 'standalone', lang: 'fa-IR', dir: 'rtl' });
+    expect(manifest).toMatchObject({ short_name: 'بسته‌سنج', start_url: '/', scope: '/', display: 'standalone', lang: 'fa-IR', dir: 'rtl' });
     expect(manifest.name.length).toBeGreaterThan(manifest.short_name.length);
     for (const color of [manifest.theme_color, manifest.background_color]) expect(color).toMatch(/^#[0-9a-f]{6}$/);
   });
@@ -31,6 +31,6 @@ describe('installable web app', () => {
   it('has a service worker that parses and only clears its own caches', () => {
     const source = readFileSync('public/sw.js', 'utf8');
     expect(() => new Script(source)).not.toThrow();
-    expect(source).toContain("name.startsWith('gigyar-')");
+    expect(source).toContain("name.startsWith('bastesanj-')");
   });
 });

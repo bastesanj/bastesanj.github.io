@@ -84,6 +84,7 @@ svg { flex: none; }
 .eyebrow { display: inline-flex; gap: 8px; align-items: center; color: var(--brand); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 13px; font-weight: 750; font-size: .83rem; }
 .hero h1 { margin-block: 16px 13px; font-size: clamp(2.38rem, 5.0vw, 4.30rem); font-weight: 900; line-height: 1.2; letter-spacing: -.045em; }
 .hero h1 em { font-style: normal; color: var(--brand); }
+@media (max-width: 359px) { .hero h1 { font-size: 2.1rem; } }
 .hero-copy > p:not(.hero-note) { max-width: 53ch; color: var(--muted); font-size: clamp(.97rem, 1.5vw, 1.10rem); line-height: 1.95; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-block: 23px 13px; }
 .hero-note { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .80rem; }
@@ -141,6 +142,10 @@ footer { border-top: 1px solid var(--line); padding-block: 23px; margin-block-st
 .footer-row p { margin-block-start: 8px; }
 .footer-row nav { display: flex; flex-wrap: wrap; gap: 11px; align-items: center; }
 .footer-row nav a { display: flex; align-items: center; gap: 5px; color: var(--brand); font-size: .84rem; font-weight: 680; }
+.footer-operators { flex-basis: 100%; gap: 6px 15px !important; padding-block-start: 12px; border-top: 1px dashed var(--line); }
+.footer-operators strong { color: var(--muted); font-size: .84rem; font-weight: 720; }
+.footer-row .footer-operators a { color: var(--text); font-weight: 620; }
+.footer-row .footer-operators a:hover { color: var(--brand); }
 .breadcrumbs { display: flex; gap: 10px; margin-block-start: 19px; font-size: .81rem; color: var(--muted); }
 .breadcrumbs a { color: var(--brand); }
 .page-heading { padding-block: 18px 25px; }
